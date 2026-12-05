@@ -1,0 +1,344 @@
+:root{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#261e3f;background:#1e1740;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,.shelf:focus-visible,.flying-book:focus-visible{outline:4px solid #ffda6b;outline-offset:3px}.hidden{display:none!important}#app{min-height:100svh;background:linear-gradient(90deg,rgba(15,35,34,.22),rgba(15,35,34,.02) 42%,rgba(15,35,34,.22)),url('assets/school-library-night-v2.png') center/cover fixed;position:relative;overflow:hidden}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(18px,3.5vw,56px);color:#fff;background:linear-gradient(180deg,rgba(20,12,49,.92),rgba(20,12,49,.4));position:relative;z-index:3}.brand{font-size:clamp(18px,2vw,25px);font-weight:900;letter-spacing:.07em}.brand-mark{color:#ffd76e;margin-right:10px}.chapter{font-size:14px;color:#e9dffe}.screen{display:none;min-height:calc(100svh - 72px);position:relative;padding:clamp(18px,3vw,42px)}.screen.active{display:flex}.paper{background:#fff9e9;border:4px solid #f1cf89;box-shadow:0 14px 0 rgba(46,28,91,.75),0 25px 60px rgba(15,8,37,.36);border-radius:28px}.eyebrow{font-size:15px;font-weight:900;letter-spacing:.13em;color:#7652a5;margin-bottom:10px}h1,h2,p{margin-top:0}h1{font-size:clamp(29px,4.5vw,55px);line-height:1.27}h2{font-size:clamp(28px,3.4vw,43px);line-height:1.3}p,li{font-size:clamp(17px,1.7vw,22px);line-height:1.8}button.primary,button.secondary{border:0;border-radius:16px;padding:15px 26px;min-height:56px;font-weight:900;font-size:19px;box-shadow:0 6px 0 #492383;transition:transform .12s,box-shadow .12s}button.primary{color:white;background:#8650cc}button.secondary{color:#543184;background:#e3d3fa}button:hover{filter:brightness(1.06)}button:active{transform:translateY(5px);box-shadow:0 1px 0 #492383}.story-art{flex:0 0 35%;display:flex;align-items:flex-end;justify-content:center}.story-art img{display:block;max-width:min(100%,330px);max-height:75vh;object-fit:contain;filter:drop-shadow(7px 14px 7px rgba(15,8,35,.5))}.story-panel{align-self:center;max-width:730px;padding:clamp(28px,4vw,52px);margin:auto 3vw auto 0}.story-panel p{max-width:610px}.wide-panel{width:min(100%,980px);padding:clamp(26px,4vw,52px);margin:auto}.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}.rule{background:#f4eafa;border:2px solid #d9bdf6;border-radius:18px;padding:17px}.rule b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#8353c0;color:#fff;font-size:24px}.rule p{font-size:18px;margin:12px 0 0}.small-note{font-size:15px!important;color:#655879;line-height:1.6!important}.game-screen{display:none;flex-direction:column;padding:18px clamp(14px,2vw,30px) 22px;overflow:hidden}.game-screen.active{display:flex}.game-hud{background:rgba(29,16,67,.9);color:#fff;border:2px solid #d9bbf7;border-radius:22px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:2}.game-hud h2{font-size:clamp(20px,2.5vw,32px);margin:0}.game-hud .eyebrow{color:#ffdc78;margin:0}.hud-stats{display:flex;align-items:center;gap:12px;white-space:nowrap}.timer{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:#ffda76;border:4px solid #fff;color:#3c2464;font-size:30px;font-weight:900}.score{font-size:17px}.game-message{position:relative;z-index:2;align-self:center;color:#fff;background:rgba(29,16,67,.78);border-radius:999px;padding:5px 20px;margin:14px 0;font-size:16px;text-align:center}.flight-area{flex:1;position:relative;min-height:220px}.flying-book{position:absolute;left:var(--x);top:var(--y);width:116px;height:83px;padding:8px;border:3px solid #fff4ce;border-radius:10px 20px 18px 8px;background:var(--book-color);color:#32204c;box-shadow:5px 8px 0 #41236d,0 12px 26px #130b39a8;transform:rotate(var(--rotation));animation:float 2.3s ease-in-out infinite alternate;touch-action:none;z-index:2;user-select:none}.flying-book strong{display:block;font-size:25px;line-height:1.2}.flying-book small{font-size:12px;font-weight:900}.flying-book.selected{outline:5px solid #ffda6b;z-index:5}.flying-book.dragging{animation:none;opacity:.9;cursor:grabbing;z-index:10}.flying-book::after{content:'';position:absolute;left:48%;top:4px;height:calc(100% - 8px);border-right:2px solid #ffffff99}.flying-book:nth-child(2n){animation-delay:-.8s}.flying-book:nth-child(3n){animation-duration:3s}@keyframes float{from{translate:0 -6px}to{translate:8px 11px}}.shelves{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.shelf{border:4px solid #d09c5e;border-radius:14px;background:linear-gradient(#72533d,#432d3d);color:#fff8df;min-height:104px;box-shadow:0 8px 0 #26172d;padding:10px 4px;text-align:center}.shelf strong{display:block;font-size:clamp(19px,2.4vw,30px)}.shelf small{font-size:13px}.shelf.target{border-color:#ffea91;transform:translateY(-3px)}.choda-ambush{position:absolute;right:3%;bottom:145px;z-index:4;display:none;align-items:flex-end;flex-direction:column;pointer-events:none}.choda-ambush.show{display:flex;animation:pop-in .5s cubic-bezier(.2,1.5,.5,1)}.choda-ambush img{height:min(42vh,290px);filter:drop-shadow(6px 10px 3px #1c0b3d)}.choda-ambush span{order:-1;background:#fff9e9;border:3px solid #8a53c5;border-radius:20px;padding:8px 15px;color:#4e287e;font-weight:900;font-size:21px}@keyframes pop-in{from{transform:scale(.3) rotate(18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}.dialogue-characters{display:flex;align-items:flex-end;justify-content:space-evenly;width:100%;max-width:900px;margin:auto auto 20px}.dialogue-characters img{object-fit:contain;max-height:35vh;filter:drop-shadow(4px 7px 3px #1b0c39)}.librarian-small{width:24%}.choda-large{width:30%}#dialogue.active{flex-direction:column}.dialogue-panel{margin:0 auto auto;width:min(100%,820px);padding:25px 34px}.dialogue-panel h2{font-size:clamp(23px,3vw,37px);margin:0 0 10px}.dialogue-panel p{margin:0 0 18px}.intro-layout{display:flex;align-items:center;justify-content:center;gap:4vw;margin:auto;max-width:1100px;width:100%}.intro-layout>img{width:min(32vw,300px);max-height:65vh;object-fit:contain;filter:drop-shadow(8px 12px 4px #1d1048)}.intro-card{padding:clamp(24px,4vw,43px);max-width:690px}.intro-card ul{padding-left:1.4em}.intro-card li{font-size:17px}.quiz-card{width:min(100%,740px);margin:auto;padding:clamp(20px,3vw,38px)}.quiz-top{display:flex;justify-content:space-between}.quiz-progress{font-size:24px;color:#8650cc}.quiz-card h2{margin:0 0 10px}.book-display{display:flex;justify-content:center;margin:10px 0 18px}.book-cover{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;width:min(100%,370px);min-height:220px;background:linear-gradient(145deg,#5a358c,#8d60c0 54%,#553282);border:8px solid #e5b76c;border-left-width:24px;border-radius:9px 22px 22px 9px;box-shadow:12px 12px 0 #d4b982,18px 20px 20px #3c255b66;color:white;padding:14px}.book-stars{align-self:flex-end;color:#ffe29a}.book-cover strong{font-size:clamp(22px,3vw,34px);line-height:1.4}.book-spine{font-size:13px;color:#fbe6be}.quiz-instruction{font-size:17px;margin:0 0 12px}.answer-row{display:flex;gap:12px;margin-top:8px}.answer-row input{width:170px;min-height:58px;border-radius:14px;border:3px solid #a984d4;padding:8px 14px;font-size:28px;letter-spacing:.1em;font-weight:900;text-align:center}.answer-row button{flex:1}.quiz-feedback{min-height:48px;padding-top:13px;font-size:17px;font-weight:700;line-height:1.5}.quiz-feedback.good{color:#286343}.quiz-feedback.try-again{color:#8b3e66}.reward-card{width:min(100%,850px);margin:auto;padding:clamp(24px,4vw,48px);text-align:center}.puzzle{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,510px);aspect-ratio:3/2.6;margin:18px auto 24px;gap:5px}.puzzle-cell{border:4px solid #ac86d1;border-radius:9px;overflow:hidden;position:relative}.puzzle-cell.first img{height:100%;width:300%;max-width:none;object-fit:fill}.puzzle-cell.missing{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#e7d9f2,#e7d9f2 12px,#f4eafa 12px,#f4eafa 24px);color:#6e5a83;font-weight:900}.reward-card .small-note{margin-top:10px}@media(max-width:720px){.topbar{height:60px}.chapter{display:none}.screen{min-height:calc(100svh - 60px)}#story.active{flex-direction:column}.story-art{flex:0 0 auto;height:34vh}.story-art img{max-height:34vh}.story-panel{margin:-12px auto auto;padding:24px}.rules-grid{grid-template-columns:1fr;gap:8px;margin:12px 0}.rule{display:flex;align-items:center;gap:15px;padding:8px 12px}.rule b{flex:0 0 38px;width:38px;height:38px}.rule p{font-size:15px;margin:0}.wide-panel{padding:22px}.intro-layout{flex-direction:column}.intro-layout>img{max-height:24vh;width:auto}.intro-card{padding:22px}.dialogue-characters{margin:auto auto 10px}.dialogue-characters img{max-height:28vh}.librarian-small{width:33%}.choda-large{width:39%}.dialogue-panel{padding:20px}.shelves{gap:4px}.shelf{min-height:80px;padding:5px 2px;border-width:2px}.shelf small{font-size:10px}.flying-book{width:86px;height:67px}.flying-book strong{font-size:21px}.flying-book small{font-size:10px}.choda-ambush{bottom:105px}.choda-ambush img{height:24vh}.choda-ambush span{font-size:15px}.game-hud{padding:8px 12px}.timer{width:53px;height:53px;font-size:23px}.score{font-size:13px}.game-message{font-size:13px}.quiz-card{padding:21px}.book-cover{min-height:180px}.answer-row input{width:120px}.answer-row button{font-size:16px;padding:10px}.puzzle{aspect-ratio:3/2.2}}@media(max-height:650px) and (min-width:721px){.screen{padding-top:12px;padding-bottom:12px}.story-art img{max-height:68vh}.game-message{margin:5px}.shelf{min-height:77px}.dialogue-characters img{max-height:28vh}.book-cover{min-height:155px}.quiz-card{padding:20px}.book-display{margin:5px 0}}
+
+/* 任務一使用實際書封；每片獎勵以互補的 SVG 拼圖輪廓裁切。 */
+.real-book{display:flex;align-items:center;gap:20px;width:min(100%,540px);min-height:205px;padding:15px 20px;border:3px solid #c9acd9;border-radius:20px;background:#f4ecfa;box-shadow:0 7px 0 #d9c8e5}
+.real-book img{display:block;flex:0 0 auto;width:145px;height:190px;object-fit:contain;background:white;border-radius:6px;box-shadow:4px 7px 14px #2c1a493d}
+.real-book strong{font-size:clamp(20px,2.6vw,29px);line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.puzzle-board{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,345px);aspect-ratio:1;margin:15px auto 4px;isolation:isolate}
+.puzzle-slot{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;background:transparent;overflow:visible}
+.puzzle-slot svg,.puzzle-piece svg{width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(2px 3px 2px #38275350)}
+.puzzle-slot.placed{z-index:2}
+.puzzle-message{min-height:30px;margin:5px auto 8px;color:#5b397e;font-size:16px!important;font-weight:800;line-height:1.4!important}
+.puzzle-tray{display:flex;justify-content:center;gap:14px;min-height:96px;margin:0 auto 15px}
+.puzzle-tray:empty{min-height:0;margin-bottom:0}
+.puzzle-piece{width:90px;height:90px;padding:0;border:0;background:transparent;touch-action:manipulation;transition:transform .15s;cursor:grab}
+.puzzle-piece:hover,.puzzle-piece.selected{transform:translateY(-8px) scale(1.05)}
+.puzzle-piece.selected svg{filter:drop-shadow(0 0 8px #e7a829)}
+@media(max-width:720px){.real-book{gap:13px;min-height:165px;padding:10px}.real-book img{width:108px;height:150px}.real-book strong{font-size:19px}.puzzle-board{width:min(100%,285px)}.puzzle-piece{width:72px;height:72px}.puzzle-tray{min-height:76px}}
+/* 左側角色與右側學生交談，對白框依說話者改變方向。 */
+#story.active{align-items:stretch}
+.student-story{align-self:flex-end;width:min(22vw,270px);max-height:73vh;object-fit:contain;margin:0 1vw 0 auto;filter:drop-shadow(7px 14px 7px rgba(15,8,35,.5))}
+#dialogue.active{align-items:center;justify-content:center}
+.dialogue-stage{display:grid;grid-template-columns:minmax(110px,23%) minmax(0,1fr) minmax(110px,23%);gap:clamp(8px,2vw,28px);align-items:end;width:min(100%,1200px);margin:auto}
+.dialogue-figure{display:block;max-width:100%;max-height:65vh;object-fit:contain;filter:drop-shadow(5px 10px 4px #1b0c39)}
+.choda-figure{justify-self:end}
+.student-figure{justify-self:start}
+.dialogue-stage .dialogue-panel{align-self:center;width:100%;margin:0;padding:clamp(18px,2.6vw,34px);position:relative}
+.dialogue-stage .dialogue-panel::before{content:'';position:absolute;left:-19px;top:42%;width:30px;height:30px;background:#fff9e9;border-left:4px solid #f1cf89;border-bottom:4px solid #f1cf89;transform:rotate(45deg)}
+#dialogue.student-turn .dialogue-panel::before{left:auto;right:-19px;border:0;border-right:4px solid #28766c;border-top:4px solid #28766c}
+#dialogue:not(.student-turn) .choda-figure{filter:drop-shadow(0 0 13px #ffdc78)}
+@media(max-width:720px){.student-story{position:absolute;right:2%;top:12px;width:31%;max-height:29vh;margin:0}.story-art{width:64%;justify-content:flex-start}.story-panel{position:relative;z-index:1}.dialogue-stage{grid-template-columns:18% minmax(0,64%) 18%;gap:0}.dialogue-figure{max-height:34vh}.dialogue-stage .dialogue-panel{padding:15px}.dialogue-stage .dialogue-panel p{font-size:15px;line-height:1.5}.dialogue-stage .dialogue-panel h2{font-size:21px}.dialogue-stage .dialogue-panel::before{display:none}}
+/* 飛書風暴：書本橫向衝刺，後半段加速。 */
+.flight-area .flying-book:nth-child(n){animation-name:book-swoop;animation-duration:var(--flight-speed);animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.flight-area.storm .flying-book:nth-child(n){animation-duration:.9s}
+.flying-book.selected{animation-play-state:paused!important}
+.flight-area.ambushed{animation:library-shake .7s linear}
+.timer.urgent{animation:timer-pulse .7s ease-in-out infinite alternate;background:#ff8b8b}
+@keyframes book-swoop{from{translate:0 0}to{translate:var(--travel-x) var(--travel-y)}}
+@keyframes library-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes timer-pulse{to{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.flight-area .flying-book:nth-child(n),.timer.urgent{animation-duration:3s}.flight-area.ambushed{animation:none}}
+/* SVG 留出 15% 給拼圖凸榫，主體仍恰好占滿每一格。 */
+.puzzle-slot svg,.puzzle-piece svg{position:absolute;left:-15%;top:-15%;width:130%;height:130%}
+.puzzle-piece{position:relative}
+/* 開場改為角色對話：館員的話指向左側，學生的回應貼近右側角色。 */
+#story.active{display:grid;grid-template-columns:minmax(220px,28%) minmax(0,1fr) minmax(180px,20%);gap:clamp(10px,1.3vw,26px);align-items:end}
+#story .story-art{grid-column:1;align-self:end;width:100%;height:auto;justify-content:flex-end}
+#story .story-art img{max-width:min(100%,420px);max-height:64vh}
+#story .story-panel{grid-column:2;align-self:center;justify-self:start;width:100%;max-width:780px;margin:0;padding:clamp(26px,3vw,48px);position:relative;background:#fff9e9;border:4px solid #f1cf89;border-radius:38px 38px 38px 12px;box-shadow:0 12px 0 rgba(46,28,91,.58),0 22px 48px rgba(15,8,37,.3)}
+#story .story-panel::before{content:'';position:absolute;left:-23px;bottom:25%;width:36px;height:36px;background:#fff9e9;border-left:4px solid #f1cf89;border-bottom:4px solid #f1cf89;transform:rotate(45deg)}
+#story .story-panel h1{font-size:clamp(29px,3.5vw,50px);margin-bottom:18px}
+#story .story-panel p{margin-bottom:0;line-height:1.7}
+#story .student-side{grid-column:3;align-self:end;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+#story .student-story{position:static;display:block;width:min(100%,280px);max-height:47vh;margin:0;object-fit:contain}
+#story .student-reply{position:relative;z-index:2;align-self:stretch;margin:0 0 17px;padding:12px 16px;background:#eee3ff;border:3px solid #bf9be3;border-radius:24px 24px 8px 24px;box-shadow:0 7px 0 #56367c99;transform:rotate(-3deg);text-align:center}
+#story .student-reply::after{content:'';position:absolute;bottom:-16px;right:28%;width:23px;height:23px;background:#eee3ff;border-right:3px solid #bf9be3;border-bottom:3px solid #bf9be3;transform:rotate(45deg)}
+#story .student-reply span{display:block;margin-bottom:2px;color:#75509c;font-size:14px;font-weight:900}
+#story .student-reply button{display:block;width:100%;padding:6px 0;border:0;background:transparent;color:#4e2d82;font-size:clamp(17px,1.6vw,23px);font-weight:900;line-height:1.3}
+#story .student-reply button:focus-visible{outline:4px solid #ffda6b;outline-offset:4px;border-radius:8px}
+#story .student-reply:hover{filter:brightness(1.07)}
+@media(max-width:900px){
+  #story.active{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:10px}
+  #story .story-panel{grid-column:1/-1;grid-row:1;max-width:680px;justify-self:center;padding:clamp(20px,3vw,28px)}
+  #story .story-panel::before{left:18%;bottom:-20px}
+  #story .story-art{grid-column:1;grid-row:2;justify-content:flex-start;align-self:end}
+  #story .story-art img{max-height:31vh}
+  #story .student-side{grid-column:2;grid-row:2;flex-direction:row;align-items:center}
+  #story .student-reply{flex:1;margin:0 8px 20px 0;padding:8px}
+  #story .student-story{position:static;width:min(45%,160px);max-height:31vh;margin:0}
+}
+@media(max-width:520px){
+  #story.active{padding:12px;gap:5px}
+  #story .story-panel{padding:19px;border-radius:26px 26px 26px 8px}
+  #story .story-panel h1{font-size:27px;margin-bottom:8px}
+  #story .story-panel p{font-size:16px;line-height:1.55}
+  #story .story-art{height:auto}
+  #story .story-art img{max-height:25vh}
+  #story .student-story{width:48%;max-height:25vh}
+  #story .student-reply{margin-bottom:10px}
+  #story .student-reply button{font-size:15px}
+}
+/* 2026 開場重製：校園圖書館內的半身特寫對話。 */
+.topbar{background:linear-gradient(180deg,rgba(20,45,43,.96),rgba(20,45,43,.76))}
+#story.active{display:block;height:calc(100svh - 72px);min-height:500px;padding:0;overflow:hidden;background:url('assets/school-library-night-v2.png') center/cover no-repeat}
+#story .story-stage{position:relative;width:100%;height:100%;overflow:hidden}
+#story .story-scene-shade{position:absolute;inset:0;z-index:0;pointer-events:none;backdrop-filter:blur(3px) saturate(.95);-webkit-backdrop-filter:blur(3px) saturate(.95);background:linear-gradient(0deg,rgba(12,34,34,.32),transparent 47%),linear-gradient(90deg,rgba(15,34,34,.08),transparent 35%,transparent 65%,rgba(15,34,34,.08))}
+#story .story-figure{position:absolute;z-index:2;bottom:-22vh;height:90vh;width:auto;max-width:none;object-fit:contain;pointer-events:none;filter:drop-shadow(10px 14px 8px rgba(11,28,27,.42));transition:filter .35s ease,transform .35s ease}
+#story .story-librarian{left:clamp(-78px,-1.4vw,-18px)}
+#story .story-student{right:clamp(-78px,-1.4vw,-18px)}
+#story[data-speaker="librarian"] .story-librarian{transform:translateX(0) scale(1.02)}
+#story[data-speaker="librarian"] .story-student{filter:brightness(.8) drop-shadow(8px 13px 7px rgba(11,28,27,.38));transform:translateX(3%)}
+#story[data-speaker="student"] .story-student{transform:translateX(0) scale(1.03)}
+#story[data-speaker="student"] .story-librarian{filter:brightness(.82) drop-shadow(8px 13px 7px rgba(11,28,27,.38));transform:translateX(-3%)}
+#story .story-dialogue{position:absolute;z-index:4;left:28%;bottom:20vh;width:min(46vw,750px);max-width:calc(100% - 32px);padding:clamp(22px,2.5vw,38px);background:rgba(255,253,244,.97);border:3px solid #45655d;border-radius:28px 28px 28px 9px;box-shadow:0 15px 35px rgba(9,28,30,.34);transition:left .3s ease,right .3s ease,background .3s ease}
+#story .story-dialogue::after{content:'';position:absolute;left:-18px;top:47%;width:30px;height:30px;background:#fffdf4;border-left:3px solid #45655d;border-bottom:3px solid #45655d;transform:rotate(45deg)}
+#story[data-speaker="student"] .story-dialogue{left:auto;right:27%;background:rgba(242,250,248,.97);border-color:#426777;border-radius:28px 28px 9px 28px}
+#story[data-speaker="student"] .story-dialogue::after{left:auto;right:-18px;background:#f2faf8;border:0;border-top:3px solid #426777;border-right:3px solid #426777}
+#story .story-speaker{display:inline-block;margin-bottom:10px;padding:5px 16px;background:#dbe9dc;border-radius:999px;color:#25473d;font-size:16px;font-weight:900;letter-spacing:.1em}
+#story[data-speaker="student"] .story-speaker{background:#d5e9ee;color:#2a5362}
+#story .story-dialogue h1{margin:0 0 12px;font-size:clamp(28px,3vw,46px);line-height:1.25}
+#story .story-dialogue p{margin:0;font-size:clamp(18px,1.55vw,23px);line-height:1.65}
+#story .story-continue{display:block;margin:18px 0 0 auto;min-width:145px;min-height:48px;padding:8px 20px;border:0;border-radius:12px;background:#2d6558;color:#fff;font-size:18px;font-weight:900;box-shadow:0 5px 0 #1a4038}
+#story .story-continue:hover,#story .story-reply:hover{filter:brightness(1.08)}
+#story .story-continue:active,#story .story-reply:active{transform:translateY(3px)}
+#story .story-reply{position:relative;display:block;margin:18px 0 0 auto;min-width:230px;padding:10px 22px;border:3px solid #c8decb;border-radius:18px;background:#f4fff0;color:#234b3f;box-shadow:0 5px 0 #9bbda2;text-align:left}
+#story .story-reply span{display:block;font-size:14px;font-weight:800;color:#4d765f}
+#story .story-reply strong{display:block;font-size:22px}
+#story .story-progress{position:absolute;z-index:5;top:16px;left:50%;transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:rgba(20,47,45,.84);color:white;font-size:15px;font-weight:900;letter-spacing:.06em}
+#story .story-loose-book{position:absolute;z-index:1;right:26%;top:14%;width:clamp(130px,15vw,240px);height:auto;opacity:0;pointer-events:none}
+#story[data-step="3"] .story-loose-book,#story[data-step="4"] .story-loose-book,#story[data-step="5"] .story-loose-book{opacity:1;animation:story-book-drift 2.5s ease-in-out infinite alternate}
+@keyframes story-book-drift{from{transform:translate(-20px,25px) rotate(-14deg)}to{transform:translate(15px,-17px) rotate(5deg)}}
+@media(max-width:900px){
+  #story .story-figure{height:66vh;bottom:13vh}
+  #story .story-librarian{left:-13vw}
+  #story .story-student{right:-13vw}
+  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{left:50%;right:auto;bottom:15vh;width:min(88vw,640px);transform:translateX(-50%);padding:22px}
+  #story .story-dialogue::after{left:8%;top:-17px;transform:rotate(135deg)}
+  #story[data-speaker="student"] .story-dialogue::after{left:auto;right:8%;top:-17px;transform:rotate(-45deg)}
+  #story .story-loose-book{right:24%;top:17%;width:150px}
+}
+@media(max-width:600px){
+  #story.active{height:calc(100svh - 60px);min-height:550px}
+  #story .story-figure{height:55vh;bottom:19vh}
+  #story .story-librarian{left:-19vw}
+  #story .story-student{right:-19vw}
+  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{bottom:10vh;width:92vw;padding:16px 18px}
+  #story .story-dialogue h1{font-size:clamp(23px,5vw,30px);margin-bottom:7px}
+  #story .story-dialogue p{font-size:16px;line-height:1.5}
+  #story .story-speaker{margin-bottom:7px;font-size:13px}
+  #story .story-continue{margin-top:10px;min-height:42px;font-size:16px}
+  #story .story-reply{min-width:0;margin-top:10px;padding:7px 14px}
+  #story .story-reply strong{font-size:17px}
+  #story .story-loose-book{right:21%;top:18%;width:95px}
+}
+@media(prefers-reduced-motion:reduce){#story .story-loose-book{animation:none!important}#story .story-figure,#story .story-dialogue{transition:none}}
+.brand-mark{display:inline-flex;vertical-align:middle;color:#d8ecd9}
+.brand-mark svg{display:block;width:25px;height:25px}
+
+/* 夜晚門口保留為靜態插畫；進館後才切到館內場景。 */
+#entrance,#arrival{--arrival-height:max(500px,calc(100svh - 72px))}
+#entrance.active{display:block;height:var(--arrival-height);padding:0;overflow:hidden;background:url('assets/school-library-night-v2.png') center/cover no-repeat}
+.entrance-stage{position:relative;width:100%;height:100%;background:url('assets/library-entrance-night.png') center/100% 100% no-repeat;transition:opacity .7s ease}
+.entrance-stage.departing{opacity:0}
+#arrival.active{display:block;height:var(--arrival-height);padding:0;overflow:hidden}
+.arrival-stage{position:relative;width:100%;height:100%;overflow:hidden;background:#d8d2c4}
+.arrival-library{position:absolute;inset:0;background:url('assets/school-library-night-v2.png') center/cover no-repeat;transform:scale(1)}
+.arrival-stage.entering .arrival-library{animation:library-arrive 3.2s ease-out both}
+.arrival-librarian{position:absolute;z-index:2;left:clamp(-78px,-1.4vw,-18px);bottom:-22vh;height:90vh;width:auto;max-width:none;object-fit:contain;opacity:0;transform:translate(-12vw,3vh) scale(.9);filter:drop-shadow(10px 14px 8px rgba(11,28,27,.42))}
+.arrival-stage.entering .arrival-librarian{animation:librarian-glide 2.2s .95s ease-out both}
+.entrance-caption{position:absolute;z-index:3;left:50%;bottom:clamp(15px,3vh,35px);transform:translateX(-50%);width:min(92vw,620px);padding:16px 24px 19px;border:2px solid rgba(255,255,255,.75);border-radius:20px;background:rgba(18,47,45,.88);box-shadow:0 12px 30px rgba(5,23,24,.35);backdrop-filter:blur(5px);color:#fff;text-align:center}
+.entrance-caption p{margin:0 0 12px;font-size:clamp(15px,1.35vw,19px);line-height:1.5}
+.arrival-enter{min-height:52px;padding:9px 25px;border:2px solid #f9f2d1;border-radius:13px;background:#f9f2d1;color:#1c4d44;font-size:19px;font-weight:900;box-shadow:0 5px 0 #ad986f}
+.arrival-enter:hover{background:#fff9df;transform:translateY(-2px)}
+@keyframes library-arrive{from{filter:brightness(.98);transform:scale(1)}to{filter:brightness(1);transform:scale(1.04)}}
+@keyframes librarian-glide{from{opacity:0;transform:translate(-12vw,3vh) scale(.9)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@media(max-width:900px){#entrance,#arrival{--arrival-height:max(500px,calc(100svh - 60px))}.entrance-caption{bottom:12px;padding:14px 17px}.arrival-librarian{height:66vh;bottom:13vh;left:-13vw}}
+@media(max-width:600px){.arrival-librarian{height:55vh;bottom:19vh;left:-19vw}}
+@media(prefers-reduced-motion:reduce){.entrance-stage{transition:none}.arrival-stage.entering .arrival-library,.arrival-stage.entering .arrival-librarian{animation:none}.arrival-stage.entering .arrival-librarian{opacity:1;transform:none}}
+@media(max-width:900px){#story[data-step="4"] .story-dialogue{bottom:22vh}}
+
+/* 飛書連擊：手繪飛書、連線軌跡與巧達搗亂效果。 */
+#game .flight-area{min-height:260px;touch-action:none;isolation:isolate;border:2px solid rgba(255,248,218,.65);border-radius:20px;background:rgba(13,45,45,.25)}
+#game .flying-book{width:clamp(78px,8vw,116px);height:clamp(60px,5.8vw,84px);padding:0;border:0;border-radius:0;background:url('assets/flying-book-combo.png') center/contain no-repeat;box-shadow:none;color:#194c46;transform:none;filter:drop-shadow(3px 5px 3px rgba(12,31,33,.45));animation:combo-book-hover var(--float-duration,2.1s) ease-in-out infinite alternate;transition:left .35s ease,top .35s ease;touch-action:none}
+#game .flying-book::after{content:none}
+#game .flight-area.storm .flying-book:not(.returning){animation-duration:1.35s}
+#game .flying-book.chained{animation-play-state:paused!important;filter:drop-shadow(0 0 10px #fff0a0) drop-shadow(3px 5px 3px rgba(12,31,33,.4))}
+#game .flying-book.returning{animation:none!important;transition:none;z-index:8;pointer-events:none}
+#game .book-code{position:absolute;top:38%;left:54%;transform:translate(-50%,-50%) rotate(-7deg);font-size:clamp(18px,2vw,26px);font-weight:1000;line-height:1;letter-spacing:-.04em;pointer-events:none;text-shadow:0 1px 0 #fff}
+@keyframes combo-book-hover{from{translate:var(--drift-x,-6px) -7px}to{translate:7px 7px}}
+#game .combo-trail{position:absolute;inset:0;width:100%;height:100%;z-index:5;overflow:visible;pointer-events:none}
+#game .combo-trail polyline{fill:none;stroke:#ffe998;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #ffb23a)}
+#game .combo-badge{position:absolute;z-index:6;padding:5px 12px;border:2px solid #fff4c9;border-radius:999px;background:#2a675f;color:#fffbe4;font-weight:900;font-size:19px;box-shadow:0 5px 10px #10292370;pointer-events:none;white-space:nowrap}
+#game .shelves{--shelf-columns:3;grid-template-columns:repeat(var(--shelf-columns),minmax(0,1fr));width:min(100%,1000px);align-self:center;gap:0 7px;margin-top:4px}
+#game .shelf{position:relative;justify-self:center;width:min(100%,145px);height:clamp(64px,9.5vh,92px);min-height:0;padding:0;border:0;border-radius:0;background:url('assets/classification-shelf.png') center/100% 100% no-repeat;box-shadow:none;color:#294b3f;pointer-events:none;transition:transform .2s,filter .2s}
+#game .shelf strong{position:absolute;top:17%;left:50%;transform:translateX(-50%);font-size:clamp(18px,2.3vw,28px);line-height:1.1;letter-spacing:.02em}
+#game .shelf.highlight{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 0 10px #ffe271)}
+#game .game-message{max-width:95%;border-radius:14px;line-height:1.45}
+#game .choda-ambush{right:1%;bottom:auto;top:125px;z-index:7}
+#game .choda-ambush img{height:min(35vh,240px)}
+@media(max-width:900px){#game .shelf{width:min(100%,125px);height:clamp(60px,8vh,80px)}#game .choda-ambush img{height:24vh}}
+@media(max-width:600px){#game .flight-area{min-height:255px}#game .flying-book{width:76px;height:58px}#game .book-code{font-size:19px}#game .shelves{gap:0 2px}#game .shelf{height:61px}#game .shelf strong{font-size:18px}#game .combo-badge{font-size:15px}}
+@media(max-height:650px){#game .flight-area{min-height:180px}#game .shelf{height:55px}#game .flying-book{width:68px;height:52px}#game .book-code{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#game .flying-book{animation-duration:4s!important}#game .flight-area.storm .flying-book:not(.returning){animation-duration:4s!important}}
+
+/* 巧達與學生的對話使用各自的角色色；指向和目前說話者同步切換。 */
+#dialogue .dialogue-stage .dialogue-panel{background:#f4eafa;border-color:#7943a1;color:#30213f;box-shadow:0 12px 0 #4c286d,0 23px 45px #142b2d55;transition:background .25s,border-color .25s,box-shadow .25s}
+#dialogue .dialogue-stage .dialogue-panel::before{background:#f4eafa;border-left-color:#7943a1;border-bottom-color:#7943a1}
+#dialogue .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#dialogue .dialogue-panel h2,#dialogue .dialogue-panel p{color:#30213f}
+#dialogue .dialogue-panel .primary{display:block;margin-left:auto;background:#793cab;box-shadow:0 6px 0 #4a226b}
+#dialogue.student-turn .dialogue-stage .dialogue-panel{background:#eaf8f4;border-color:#28766c;box-shadow:0 12px 0 #1d514b,0 23px 45px #142b2d55}
+#dialogue.student-turn .dialogue-stage .dialogue-panel::before{background:#eaf8f4;border-right-color:#28766c;border-top-color:#28766c}
+#dialogue.student-turn .dialogue-panel .primary{background:#287a70;box-shadow:0 6px 0 #17534c}
+#dialogue .dialogue-figure{transition:opacity .25s,filter .25s}
+#dialogue:not(.student-turn) .student-figure,#dialogue.student-turn .choda-figure{opacity:.73;filter:brightness(.76) saturate(.7) drop-shadow(4px 7px 3px #1b0c39)}
+#dialogue:not(.student-turn) .choda-figure{opacity:1;filter:drop-shadow(0 0 15px #d79dff) drop-shadow(5px 10px 4px #1b0c39)}
+#dialogue.student-turn .student-figure{opacity:1;filter:drop-shadow(0 0 15px #8be8d7) drop-shadow(5px 10px 4px #1b0c39)}
+
+/* 第二波縮小飛書，方便學生辨識隨機散落的 24 本書。 */
+#game .flight-area[data-phase="1"] .flying-book{width:clamp(72px,8vw,104px);height:clamp(54px,6vw,72px)}
+#game .flight-area[data-phase="2"] .flying-book{width:clamp(64px,7vw,82px);height:clamp(48px,5.2vw,62px);animation-name:combo-book-hover-tight}
+@keyframes combo-book-hover-tight{from{translate:-3px -3px}to{translate:3px 3px}}
+@media(max-width:720px){#game .flight-area[data-phase="1"] .flying-book,#game .flight-area[data-phase="2"] .flying-book{width:52px;height:42px}#game .flight-area[data-phase="1"] .book-code,#game .flight-area[data-phase="2"] .book-code{font-size:14px}}
+@media(max-height:650px){#game .flight-area[data-phase="0"] .flying-book{height:48px;width:68px}#game .flight-area[data-phase="1"] .flying-book{height:46px;width:64px}#game .flight-area[data-phase="2"] .flying-book{height:39px;width:53px}}
+
+/* 規則頁使用現有手繪書與歸書箱，自動示範三本同號碼折線連擊。 */
+#rules .wide-panel{text-align:center}
+#rules .rules-demo{--demo-top:17%;position:relative;isolation:isolate;width:min(100%,800px);height:270px;margin:22px auto 16px;overflow:hidden;border:3px solid #cfb4e7;border-radius:24px;background:linear-gradient(#173d3bcc,#173d3bba),url('assets/school-library-night-v2.png') center/cover;box-shadow:inset 0 0 35px #112d36aa,0 12px 24px #291a4b36}
+#rules .demo-book{position:absolute;z-index:2;left:var(--demo-x);top:var(--demo-y);display:block;width:90px;height:68px;background:url('assets/flying-book-combo.png') center/contain no-repeat;filter:drop-shadow(3px 6px 3px #0c2727aa);animation:demo-book-return 6s ease-in-out infinite}
+#rules .demo-book span{position:absolute;left:54%;top:38%;transform:translate(-50%,-50%) rotate(-7deg);color:#194c46;font-size:22px;font-weight:1000;text-shadow:0 1px #fff}
+#rules .demo-trail{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#rules .demo-trail path{fill:none;stroke:#ffdf74;stroke-width:13;stroke-linecap:round;stroke-dasharray:1300;stroke-dashoffset:1300;filter:drop-shadow(0 0 7px #ffdc6c);animation:demo-draw 6s linear infinite}
+#rules .demo-pointer{position:absolute;z-index:4;top:24%;left:19%;width:34px;height:34px;border:5px solid #fff9da;border-radius:50%;background:#f6ad46bb;box-shadow:0 0 0 6px #fff1a54d,0 0 16px #ffdf75;transform:translate(-50%,-50%);animation:demo-pointer-move 6s linear infinite}
+#rules .demo-shelf{position:absolute;z-index:1;left:50%;bottom:7px;width:145px;height:116px;transform:translateX(-50%);background:url('assets/classification-shelf.png') center/100% 100% no-repeat;animation:demo-shelf-glow 6s ease-in-out infinite}
+#rules .demo-shelf strong{position:absolute;left:50%;top:17%;transform:translateX(-50%);color:#294b3f;font-size:24px;line-height:1}
+#rules .demo-instruction{margin:0 auto 20px;font-size:clamp(17px,1.7vw,21px);font-weight:800;line-height:1.5}
+#rules #rulesTitle{margin:0 0 4px;color:#7b3db7;font-size:clamp(32px,4vw,48px);line-height:1.2;letter-spacing:.025em}
+@keyframes demo-draw{0%,12%{stroke-dashoffset:1300;opacity:0}15%{opacity:1}48%,54%{stroke-dashoffset:0;opacity:1}60%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes demo-pointer-move{0%,12%{left:19%;top:24%;opacity:0}15%{opacity:1}30%{left:81%;top:33%}48%{left:19%;top:69%;opacity:1}55%,100%{left:19%;top:69%;opacity:0}}
+@keyframes demo-book-return{0%,51%{left:var(--demo-x);top:var(--demo-y);transform:none;opacity:1}72%,89%{left:50%;top:62%;transform:translateX(-50%) scale(.25);opacity:0}90%{left:var(--demo-x);top:var(--demo-y);transform:none;opacity:0}100%{opacity:1}}
+@keyframes demo-shelf-glow{0%,55%,85%,100%{filter:none}70%{filter:drop-shadow(0 0 17px #ffe08a)}}
+@media(max-width:720px){#rules .rules-demo{--demo-top:19%;height:220px;margin:14px auto 12px}#rules .demo-book{width:60px;height:46px}#rules .demo-book span{font-size:15px}#rules .demo-shelf{width:105px;height:85px}#rules .demo-shelf strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#rules .demo-book,#rules .demo-trail path,#rules .demo-pointer,#rules .demo-shelf{animation:none}#rules .demo-trail path{stroke-dashoffset:0;opacity:1}#rules .demo-pointer{left:81%;opacity:1}}
+
+/* 學生在獨立的一句對話中答應幫忙，末尾按鈕只負責前往示範。 */
+#story .story-reply{min-width:160px;min-height:48px;padding:8px 20px;border:0;border-radius:12px;background:#2d6558;color:#fff;box-shadow:0 5px 0 #1a4038;text-align:center}
+#story .story-reply strong{font-size:18px;line-height:1.3}
+
+/* 題目先呈現分類表提示，輸入區保持單列。 */
+#quiz .quiz-instruction{margin:0 0 18px;font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.5}
+#quiz .answer-row{display:grid;grid-template-columns:max-content minmax(90px,170px) minmax(140px,1fr);align-items:center;gap:12px;margin-top:8px}
+#quiz .answer-row label{font-size:clamp(16px,1.7vw,19px);font-weight:800;white-space:nowrap}
+#quiz .answer-row input,#quiz .answer-row button{width:100%;min-width:0}
+#quiz .answer-row button{white-space:nowrap}
+@media(max-width:600px){#quiz .answer-row{grid-template-columns:max-content minmax(70px,105px) minmax(105px,1fr);gap:6px}#quiz .answer-row label{font-size:15px}#quiz .answer-row input{min-height:52px;padding:5px;font-size:22px}#quiz .answer-row button{min-height:52px;padding:5px;font-size:14px}}
+
+/* 門口提示框上移約 1 公分。 */
+#entrance .entrance-caption{bottom:calc(clamp(15px,3vh,35px) + 38px)}
+@media(max-width:900px){#entrance .entrance-caption{bottom:50px}}
+
+/* 三本同號碼飛書連起後送進歸書箱；巧達在 20 秒時搗亂。 */
+#game .return-zone{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;height:clamp(92px,15vh,132px);margin-top:3px}
+#game .return-box{position:relative;width:clamp(135px,18vw,198px);height:clamp(88px,12vh,130px);background:url('assets/book-return-box.png') center/100% 100% no-repeat;transition:filter .2s,transform .2s}
+#game .return-box strong{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);color:#2c4d40;font-size:clamp(16px,1.6vw,22px);white-space:nowrap}
+#game .return-box.highlight{transform:scale(1.06);filter:drop-shadow(0 0 15px #ffe08a)}
+#game .flight-area[data-phase="1"] .flying-book{width:clamp(64px,7vw,82px);height:clamp(48px,5.2vw,62px);animation-name:combo-book-hover-tight}
+#game .game-over{position:absolute;z-index:10;inset:0;display:grid;place-items:center;border-radius:18px;background:#1d123caa;color:#fff4d7;font-size:clamp(44px,8vw,112px);font-weight:1000;letter-spacing:.08em;text-align:center;text-shadow:0 5px 0 #713a9a,0 0 25px #ffdf8b;pointer-events:none;animation:game-over-pop .55s cubic-bezier(.2,1.4,.45,1)}
+#game .choda-ambush{z-index:11}
+@keyframes game-over-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+#rules .demo-shelf{background-image:url('assets/book-return-box.png')}
+#rules .demo-shelf strong{top:55%;font-size:17px;white-space:nowrap}
+@media(max-width:600px){#game .flight-area[data-phase="1"] .flying-book,#game .flight-area[data-phase="2"] .flying-book{width:38px;height:30px}#game .flight-area[data-phase="1"] .book-code,#game .flight-area[data-phase="2"] .book-code{font-size:11px}#game .return-zone{height:92px}#game .return-box{width:135px;height:88px}#rules .demo-shelf strong{font-size:13px}}
+@media(max-height:650px) and (min-width:601px){#game .flight-area[data-phase="1"] .flying-book,#game .flight-area[data-phase="2"] .flying-book{width:60px;height:42px}}
+
+/* 巧達現身後切到陰森的校園圖書館，角色與對話保持明亮。 */
+#dialogue.active{background:linear-gradient(90deg,#06101b38,transparent 38%,#06101b38),url('assets/choda-library-night.png') center/cover no-repeat}
+#dialogue .dialogue-panel p{white-space:pre-line;line-height:1.6}
+#missionIntro .intro-card .primary{display:block;margin-left:auto}
+#missionIntro{background:linear-gradient(90deg,#071b29a6,#071b295c),url('assets/choda-task-aisle.png') center/cover no-repeat}
+#missionIntro .intro-card{background:#fff9e9f5}
+
+/* 飛書隨機散落，不按分類排成固定路線。 */
+#game .flying-book{rotate:var(--scatter-tilt,0deg)}
+#game .flight-area[data-phase="1"] .flying-book{width:clamp(64px,7vw,82px);height:clamp(48px,5.2vw,62px)}
+
+/* 索書號題目：書封獨立顯示，右側三列置中。 */
+#quiz .quiz-card{width:min(100%,880px)}
+#quiz .book-display{display:block;margin:18px 0 14px}
+#quiz .real-book{display:grid;grid-template-columns:minmax(190px,42%) minmax(0,1fr);align-items:stretch;gap:clamp(16px,3vw,30px);width:100%;min-height:350px;padding:0;border:0;background:transparent;box-shadow:none}
+#quiz .book-image-pane{display:grid;place-items:center;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#quiz .book-image-pane img{display:block;width:min(100%,260px);height:330px;object-fit:contain;border-radius:0;background:transparent;box-shadow:7px 10px 16px #30224242}
+#quiz .book-answer-pane{display:block;min-width:0}
+#quiz .book-answer-pane form{display:grid;grid-template-rows:1fr 1fr 1fr;align-items:center;width:100%;height:100%}
+#quiz #bookTitle{display:block;align-self:center;font-size:clamp(23px,2.8vw,34px);line-height:1.35;text-align:center;overflow-wrap:anywhere}
+#quiz .book-answer-pane .answer-row{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;align-self:center;gap:10px;margin:0}
+#quiz .book-answer-pane .answer-row label{font-size:clamp(17px,1.7vw,21px)}
+#quiz .book-answer-pane .answer-row input{width:100%;min-width:0}
+#quiz .book-answer-pane form .primary{display:block;align-self:center;width:100%;margin:0}
+@media(max-width:600px){#quiz .real-book{grid-template-columns:minmax(105px,40%) minmax(0,1fr);gap:10px;min-height:250px}#quiz .book-image-pane img{width:100%;height:245px}#quiz #bookTitle{font-size:clamp(18px,4vw,23px)}#quiz .book-answer-pane .answer-row{gap:4px}#quiz .book-answer-pane .answer-row label{font-size:14px}#quiz .book-answer-pane .answer-row input{min-height:48px;padding:4px;font-size:20px}#quiz .book-answer-pane form .primary{min-height:48px;padding:5px;font-size:15px}}
+
+/* 答對提示與下一步按鈕同列，窄螢幕時自動換行。 */
+#quiz .quiz-result-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-top:12px}
+#quiz .quiz-result-row .quiz-feedback{display:flex;align-items:center;flex:1 1 310px;min-width:0;min-height:56px;padding-top:0}
+#quiz #nextQuestion{flex:0 0 auto;margin-left:auto;white-space:nowrap}
+
+/* 館員與學生的開場對白在句號、驚嘆號後分行。 */
+#story .story-dialogue p{white-space:pre-line}
+
+/* 巧達先掀動歸書箱，再讓已歸位的書帶著亮光飛回連線區。 */
+#game .return-box.ambush{z-index:5;animation:ambush-box-throw 1.65s cubic-bezier(.2,.7,.25,1) both;filter:drop-shadow(0 0 22px #ffd66d) drop-shadow(0 0 28px #c46bff)}
+#game .return-box.ambush::after{content:'';position:absolute;inset:-18px;border:5px solid #ffe986;border-radius:50%;box-shadow:0 0 22px 8px #bd69ffad;pointer-events:none;animation:ambush-box-ring 1.25s ease-out .32s both}
+#game .flying-book.box-released{z-index:8;filter:drop-shadow(0 0 16px #ffef9d) drop-shadow(0 0 20px #ba5fff)}
+@keyframes ambush-box-throw{0%,12%{transform:translateY(0) rotate(0) scale(1)}22%{transform:translate(-12px,5px) rotate(-9deg) scale(1.05)}34%{transform:translate(12px,-3px) rotate(8deg) scale(1.1)}48%{transform:translateY(-48px) rotate(-14deg) scale(1.24)}68%{transform:translateY(-20px) rotate(8deg) scale(1.12)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes ambush-box-ring{0%{opacity:0;transform:scale(.45)}30%{opacity:1}100%{opacity:0;transform:scale(2.5)}}
+@media(prefers-reduced-motion:reduce){#game .return-box.ambush{animation:none}#game .return-box.ambush::after{animation:none;opacity:.7;transform:scale(1.3)}}
+
+/* 任務二：離線教學影片與觸控式索書號排序。 */
+#sortLesson,#sortGame{height:calc(100svh - 72px);min-height:0;overflow-y:auto;background:linear-gradient(90deg,#071b29b3,#071b296e),url('assets/choda-task-aisle.png') center/cover no-repeat}
+#sortLesson .sort-lesson-card,#sortGame .sort-game-card{width:min(100%,1000px);margin:auto;padding:clamp(22px,3.5vw,42px)}
+#sortLesson .sort-lesson-card{text-align:center}
+#sortLesson .sort-lesson-card p{margin-bottom:14px}
+#sortVideo{display:block;width:min(100%,810px,85svh);max-height:48svh;aspect-ratio:16/9;margin:18px auto;border:4px solid #b991d6;border-radius:18px;background:#102534;box-shadow:0 10px 25px #160b3180}
+#sortLesson .sort-lesson-note{font-weight:800;color:#4d3974}
+#sortLesson #startSortGame{margin-top:5px}
+#sortGame .sort-instruction{margin-bottom:18px}
+.sort-shelf{display:flex;gap:12px;align-items:stretch;width:100%;min-height:310px;overflow-x:auto;padding:16px;border:4px solid #71508e;border-radius:16px;background:linear-gradient(180deg,#d6b78c,#9a7049 91%,#674227 91%);scrollbar-color:#8759ba #e8d0aa}
+.sort-book{display:flex;flex:0 0 clamp(132px,16vw,160px);flex-direction:column;align-items:center;gap:8px;min-height:268px;padding:18px 8px 12px;border:5px solid #724390;border-radius:8px 8px 4px 4px;background:#fffef7;color:#221b38;box-shadow:5px 5px 0 #48295f88;touch-action:manipulation;transition:transform .15s,box-shadow .15s}
+.sort-book:hover{transform:translateY(-5px)}
+.sort-book.selected{transform:translateY(-13px);border-color:#f1a71f;box-shadow:0 0 0 6px #ffdf70,5px 10px 0 #48295f88}
+.sort-classification{font-size:clamp(26px,2.8vw,35px);font-weight:900;color:#653d91}
+.sort-author{font-size:clamp(25px,2.7vw,33px);font-weight:800}
+.sort-volume{font-size:18px;font-weight:800}
+.sort-book small{margin-top:auto;font-size:17px;color:#56506a}
+.sort-feedback{min-height:40px;margin:14px 0;color:#5a347d;font-weight:800}
+.sort-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.reward-card #nextMission{display:block;margin:14px auto}
+.reward-card .mission-teaser{margin:10px 0;color:#5a347d;font-weight:800}
+@media(max-width:720px){#sortLesson,#sortGame{height:calc(100svh - 60px)}}
+@media(max-width:600px){#sortLesson .sort-lesson-card,#sortGame .sort-game-card{padding:20px}#sortLesson .sort-lesson-card h2,#sortGame .sort-game-card h2{font-size:28px}.sort-shelf{min-height:260px}.sort-book{flex-basis:125px;min-height:232px}.sort-classification{font-size:25px}.sort-author{font-size:24px}}
+@media(max-height:700px){#sortLesson .sort-lesson-card,#sortGame .sort-game-card{padding:18px}.sort-shelf{min-height:246px}.sort-book{min-height:218px}#sortVideo{margin:10px auto;max-height:42svh}}
+
+/* 巧達站在歸書箱旁，視線與掀箱動作連在一起。 */
+#game .return-zone .choda-ambush{left:auto;right:calc(50% + clamp(70px,9vw,100px) + 12px);top:auto;bottom:0;align-items:flex-end;z-index:8}
+@media(max-width:600px){#game .return-zone .choda-ambush{left:auto;right:calc(50% + 45px);bottom:2px}#game .return-zone .choda-ambush img{height:min(21vh,130px)}#game .return-zone .choda-ambush span{max-width:145px;padding:5px 8px;font-size:12px;line-height:1.3}}
+
+/* 任務三：看得見新書陳列區，但書名須由學生到現場尋找。 */
+#newBooksIntro,#newBooksGame{height:calc(100svh - 72px);min-height:0;overflow-y:auto;background:linear-gradient(90deg,#122c2845,#122c2815),url('assets/new-books-display.png') center/cover no-repeat}
+#newBooksIntro .new-books-stage{display:grid;grid-template-columns:minmax(120px,1fr) minmax(390px,680px) minmax(120px,1fr);align-items:end;gap:clamp(8px,2vw,26px);width:100%;min-height:100%;margin:auto}
+#newBooksIntro .new-books-stage>img{display:block;width:100%;max-height:min(70vh,540px);object-fit:contain;object-position:bottom;filter:drop-shadow(5px 10px 8px #1b173e88)}
+#newBooksIntro .new-books-dialogue{align-self:center;padding:clamp(24px,3vw,40px);background:#fff9eaf2}
+#newBooksIntro .new-books-dialogue p{line-height:1.7}
+#newBooksIntro .new-books-dialogue .primary{display:block;margin-left:auto}
+#newBooksGame .new-books-task{width:min(100%,650px);align-self:flex-start;margin:clamp(20px,8vh,85px) clamp(10px,7vw,120px) auto auto;padding:clamp(24px,3vw,40px);background:#fff9eaf3}
+#newBooksGame .new-books-task p{line-height:1.65}
+#newBookForm{display:grid;gap:12px}
+#newBookForm label{font-size:20px;font-weight:900;color:#4c3574}
+#newBookForm input{width:100%;min-height:62px;padding:10px 18px;border:3px solid #9d77c4;border-radius:14px;background:#fff;color:#2b2048;font-size:22px}
+#newBookForm .primary{justify-self:end}
+.new-book-feedback{min-height:30px;margin:8px 0 0;color:#914264;font-size:17px;font-weight:800}
+.reward-card #nextMission3,.reward-card #finishStory{display:block;margin:14px auto}
+#ending{background:linear-gradient(90deg,#10383b4d,#10383b14),url('assets/school-library-night-v2.png') center/cover no-repeat}
+#ending .ending-card{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px);width:min(100%,920px);margin:auto;padding:clamp(25px,4vw,48px)}
+#ending .ending-snack{display:block;width:100%;max-height:470px;object-fit:contain;filter:drop-shadow(5px 9px 8px #24153b55)}
+#ending .ending-card p{line-height:1.65}
+@media(max-width:720px){#newBooksIntro,#newBooksGame{height:calc(100svh - 60px)}#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;align-content:start;gap:8px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;padding:22px;margin:12px auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;max-height:25vh}#newBooksGame .new-books-task{margin:18px auto auto}#ending .ending-card{grid-template-columns:1fr;text-align:center}#ending .ending-snack{max-width:200px;max-height:200px;margin:auto}}
