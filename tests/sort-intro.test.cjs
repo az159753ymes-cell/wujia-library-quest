@@ -23,6 +23,7 @@ const fields = ['special','classification','author','year','volume','copy','acce
 }));
 fields.forEach(field => {field.classList.owner = field;});
 const nodes = Object.fromEntries(['sortIntroProgress','sortIntroTitle','sortIntroText','sortIntroNext'].map(id => [id,{textContent:'',focus(){this.focused=true;}}]));
+nodes.sortIntro = {dataset:{}};
 let shown = '';
 const context = vm.createContext({
   $: selector => nodes[selector.slice(1)],
@@ -34,23 +35,33 @@ vm.runInContext(introBlock,context);
 vm.runInContext('startCallNumberIntro()',context);
 assert.equal(shown,'sortIntro');
 assert.equal(nodes.sortIntroNext.focused,true);
-assert.equal(nodes.sortIntroProgress.textContent,'1／6');
+assert.equal(nodes.sortIntroProgress.textContent,'1／7');
 assert.equal(fields[0].classes.has('spotlight'),true);
 assert.match(nodes.sortIntroText.textContent,/R 是特藏號/);
 
 const expectedHighlights = [
-  ['special'],['classification'],['author'],['year','volume','copy'],['accession'],['classification','author']
+  ['special'],['classification'],['author'],['year'],['volume','copy'],['accession'],['classification','author']
 ];
 for (let index=1;index<expectedHighlights.length;index++) {
   vm.runInContext('advanceCallNumberIntro()',context);
-  assert.equal(nodes.sortIntroProgress.textContent,`${index+1}／6`);
+  assert.equal(nodes.sortIntroProgress.textContent,`${index+1}／7`);
   assert.deepEqual(fields.filter(field => field.classes.has('spotlight')).map(field => field.dataset.callField),expectedHighlights[index]);
-  if (index === 3) assert.match(nodes.sortIntroText.textContent,/2024 示範年代版本號/);
+  if (index === 3) {
+    assert.equal(nodes.sortIntroTitle.textContent,'年代版本號');
+    assert.match(nodes.sortIntroText.textContent,/2024 是年代版本號/);
+  }
+  if (index === 4) {
+    assert.equal(nodes.sortIntroTitle.textContent,'冊次號與複本號');
+    assert.match(nodes.sortIntroText.textContent,/v\.1 是冊次號/);
+    assert.match(nodes.sortIntroText.textContent,/c\.2 是複本號/);
+  }
+  if (index === 5) assert.match(nodes.sortIntroText.textContent,/登錄號，\n是屬於五誥棧圖書館的專屬標記/);
 }
-assert.match(nodes.sortIntroText.textContent,/相同時再比作者號/);
+assert.equal(nodes.sortIntroText.textContent,'先看示範影片，再開始書架秩序戰。\n記住！先比分類號，由小到大；相同時再比作者號。');
+assert.equal(nodes.sortIntro.dataset.line,'final');
 assert.equal(nodes.sortIntroNext.textContent,'看示範影片　→');
 vm.runInContext('advanceCallNumberIntro()',context);
 assert.equal(shown,'sortLesson');
 vm.runInContext('startCallNumberIntro()',context);
-assert.equal(nodes.sortIntroProgress.textContent,'1／6');
+assert.equal(nodes.sortIntroProgress.textContent,'1／7');
 console.log('PASS: Choda explains each call-number field before the existing lesson video');

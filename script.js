@@ -4,7 +4,7 @@ const BOOK_BANK = {
     { title:'螞蟻雄兵的路標', answer:'387', category:'昆蟲學', hints:['書名中的主角是螞蟻，先找自然科學。','再找研究昆蟲的分類。'], cover:'0010095534', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=31668' },
     { title:'世界地圖旅行', answer:'716', category:'世界地理', hints:['從「世界地圖」找主題。','這本書帶我們認識世界各地的地理。'], cover:'0010761106', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=9361' },
     { title:'漫畫中國歷史關鍵時刻．3', answer:'610', category:'中國歷史', hints:['先看「中國歷史」，漫畫只是呈現方式。','找中國歷史相關分類。'], cover:'0010899030', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=85699' },
-    { title:'漫畫成語故事（上）', answer:'802', category:'漢語、成語', hints:['這本書用漫畫介紹成語。','找語言文字中的漢語、成語。'], cover:'0010755603', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=8395' },
+    { title:'漫畫成語故事（上）', answer:'802', category:'漢語、成語', hints:['這本書用漫畫介紹成語。','找語言文字中的漢語、成語。'], cover:'0010755603-large', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=8395' },
     { title:'了不起的人體', answer:'397', category:'人體學', hints:['這本書介紹我們的身體。','找自然科學中的人體相關分類。'], cover:'0010927864', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=91906' },
     { title:'宗教是怎麼改變世界的？', answer:'200', category:'宗教概論', hints:['書名直接說到「宗教」，先找宗教類。','它介紹多種宗教與世界的關係；找宗教概論。'], cover:'0010922303', coverExt:'jpg', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=87216' },
     { title:'藝術的故事', answer:'909', category:'藝術史', hints:['看書名中的「藝術」。','找藝術類。'], cover:'0011029348', source:'https://www.ntl.edu.tw/public/Attachment/64610483728.pdf' },
@@ -17,8 +17,8 @@ const BOOK_BANK = {
     { title:'在世界地圖上找到自己', answer:'078', category:'言論集', hints:['書名有「世界地圖」，它卻不是地圖集。','作者談社會、人生與臺灣的定位；找論集、雜著。'], cover:'0010739767', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=37279' },
     { title:'作家的祕密地圖', answer:'870', category:'西洋文學研究', hints:['這些地圖不會教你認路。','它們通往《魔戒》等故事中的想像世界；找文學研究。'], cover:'0010887141', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=78871' },
     { title:'漫畫天才巧克力', answer:'529', category:'教育', hints:['「漫畫」和「巧克力」都可能讓你猜錯。','這本書關心孩子的學習與成長；找教育。'], cover:'0010435217', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=19339' },
-    { title:'昆蟲知己李淳陽', answer:'782', category:'人物傳記', hints:['主角研究昆蟲，但這本書的主題是李淳陽這個人。','它記述李淳陽的一生；找傳記。'], cover:'0010491944', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=71278' },
-    { title:'美的歷史', answer:'180', category:'美學', hints:['想放到 900 藝術架？它並非教人畫畫。','它追問不同時代的人如何理解「美」；找哲學中的美學。'], cover:'0010331984', source:'https://www.ntl.edu.tw/public/Attachment/9351013794.pdf' },
+    { title:'昆蟲知己李淳陽', answer:'782', category:'人物傳記', hints:['主角研究昆蟲，但這本書的主題是李淳陽這個人。','它記述李淳陽的一生；找傳記。'], cover:'0010491944-large', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=71278' },
+    { title:'美的歷史', answer:'180', category:'美學', hints:['想放到 900 藝術架？它並非教人畫畫。','它追問不同時代的人如何理解「美」；找哲學中的美學。'], cover:'0010331984-large', source:'https://www.ntl.edu.tw/public/Attachment/9351013794.pdf' },
     { title:'漫畫大英百科【歷史1】古文明', answer:'040', category:'百科全書', hints:['「歷史」是這一冊的主題，先看整套書的身分。','這是一套百科；找百科全書。'], cover:'0010775868', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=24711' },
     { title:'從前從前有個質數……文學中隱藏的數學之美', answer:'810', category:'文學研究', hints:['「質數」讓人想到數學，但書名也提到了文學。','作者用數學觀察小說與詩歌；找文學研究。'], cover:'0010978516', source:'https://www.lib.nkust.edu.tw/portal/custom/bookex/?btId=644' },
     { title:'餐桌上的世界史', answer:'538', category:'飲食風俗', hints:['「世界史」很顯眼，卻不是它唯一的分類線索。','它從食物看人們的飲食與生活風俗；找民俗。'], cover:'0010797979', source:'https://isbn.ncl.edu.tw/FCKEDITOR_UploadFiles/1533539706.pdf' },
@@ -28,7 +28,7 @@ const BOOK_BANK = {
 
 const $ = selector => document.querySelector(selector);
 const screens = ['entrance','arrival','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
-const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'25 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
+const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'22 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
 let gameTimer = null;
 let gameStart = 0;
 let ambushed = false;
@@ -48,6 +48,7 @@ let quizIndex = 0;
 let mistakes = 0;
 let solved = false;
 let openingIndex = 0;
+let sortLessonAutoplayTimer = null;
 
 const openingLines = [
   { speaker:'館員', side:'librarian', title:'「歡迎來圖書館！」', text:'咦，你們還在學校呀？今天想找什麼書？我可以幫你們。' },
@@ -79,9 +80,24 @@ function advanceOpening() {
 }
 
 function show(id) {
+  if (sortLessonAutoplayTimer !== null) {
+    window.clearTimeout(sortLessonAutoplayTimer);
+    sortLessonAutoplayTimer = null;
+  }
+  if (id !== 'sortLesson') $('#sortVideo').pause();
   screens.forEach(name => document.getElementById(name).classList.toggle('active', name === id));
   $('#chapterLabel').textContent = chapterNames[id];
   window.scrollTo(0, 0);
+  if (id === 'sortLesson') {
+    const video = $('#sortVideo');
+    video.pause();
+    video.currentTime = 0;
+    sortLessonAutoplayTimer = window.setTimeout(() => {
+      sortLessonAutoplayTimer = null;
+      if (!$('#sortLesson').classList.contains('active') || !video.paused) return;
+      video.play().catch(() => {});
+    }, 2000);
+  }
 }
 
 let introPlaying = false;
@@ -118,17 +134,11 @@ $('#nextSort').addEventListener('click', nextSortRound);
 $('#visitNewBooks').addEventListener('click', () => show('newBooksGame'));
 $('#newBookForm').addEventListener('submit', completeNewBookMission);
 $('#finishStory').addEventListener('click', finishStory);
-$('#restartEnding').addEventListener('click', restartStory);
-function restartStory() {
-  openingIndex = 0;
-  introPlaying = false;
-  $('#enterLibrary').disabled = false;
-  $('#sortVideo').pause();
-  $('#entranceStage').classList.remove('departing');
-  $('#arrivalStage').classList.remove('entering');
-  renderOpening();
-  show('entrance');
-}
+$('#endingNext').addEventListener('click', advanceEnding);
+$('#brandRestart').addEventListener('click', () => {
+  if (endingStep !== 2 || !$('#ending').classList.contains('active')) return;
+  window.location.reload();
+});
 renderOpening();
 
 const ALL_CODES = Array.from({length:10}, (_,i) => `${i}00`);
@@ -278,7 +288,6 @@ function finishStroke(interrupted=false) {
   $('#comboLine').setAttribute('points','');
   $('#comboBadge').classList.add('hidden');
   if (!interrupted && books.length === 3) rescueChain(books);
-  else if (!ambushed) $('#gameMessage').textContent = '要連滿同號碼的 3 本書，才會進歸書箱。';
 }
 
 function rescueChain(books) {
@@ -289,9 +298,6 @@ function rescueChain(books) {
   activeCodes = activeCodes.filter(item => item !== code);
   score += 3;
   $('#score').textContent = String(score);
-  $('#gameMessage').textContent = activeCodes.length
-    ? `${code} 的 3 本書進書箱了！繼續找其他號碼。`
-    : '目前的書都整理好了，看看接下來會發生什麼……';
   const box = $('#returnBox');
   box.classList.add('highlight');
   setTimeout(() => box.classList.remove('highlight'),650);
@@ -348,7 +354,6 @@ function setGamePhase(nextPhase) {
     activeCodes.push(...newCodes);
     spawnTriples(newCodes,true);
     $('#waveLabel').textContent = '第 2 波｜新增 5 種分類';
-    $('#gameMessage').textContent = '又飛來 5 種新號碼！繼續連起同號碼的 3 本書。';
   }
 }
 
@@ -362,7 +367,6 @@ function chodaAmbush() {
   box.classList.remove('highlight');
   box.classList.add('ambush');
   $('#waveLabel').textContent = '巧達打開了歸書箱！';
-  $('#gameMessage').textContent = '小心！歸書箱裡的書要飛回來了！';
   $('#chodaAmbush').classList.add('show');
   $('#chodaAmbush').setAttribute('aria-hidden','false');
   ambushBurstTimer = setTimeout(() => {
@@ -376,7 +380,6 @@ function chodaAmbush() {
     spawnTriples(codeOrder,true,booksFromBox);
     flightArea.classList.add('storm','ambushed');
     $('#waveLabel').textContent = '巧達把書全放出來了！';
-    $('#gameMessage').textContent = '歸書箱裡的書也全部飛回來了！';
     ambushBurstTimer = null;
   },450);
   gameOverTimer = setTimeout(() => {
@@ -405,9 +408,8 @@ function startGame() {
   $('#returnBox').classList.remove('ambush','highlight');
   flightArea.classList.remove('storm','ambushed');
   $('#timer').classList.remove('urgent');
-  $('#timer').textContent = '25';
+  $('#timer').textContent = '22';
   $('#score').textContent = '0';
-  $('#gameMessage').textContent = '連滿同號碼的 3 本書，就能送進歸書箱！';
   score = 0; bookSerial = 0; activeStroke = null; ambushed = false;
   completedCodes = new Set();
   codeOrder = shuffleCodes().slice(0,8);
@@ -419,10 +421,10 @@ function startGame() {
 
 function tick() {
   const elapsed = (performance.now() - gameStart) / 1000;
-  const remaining = Math.max(0,Math.ceil(25 - elapsed));
+  const remaining = Math.max(0,Math.ceil(22 - elapsed));
   $('#timer').textContent = String(remaining);
   $('#timer').classList.toggle('urgent',remaining <= 5);
-  if (elapsed >= 25) { chodaAmbush(); return; }
+  if (elapsed >= 22) { chodaAmbush(); return; }
   if (elapsed >= 6 && gamePhase === 0) setGamePhase(1);
 }
 
@@ -430,7 +432,7 @@ const dialogue = [
   { speaker:'巧達', title:'嘿嘿，來不及了！', text:'你們忙著收書，我卻把八種書全放出來了！這場飛書風暴本來就是我弄的。' },
   { speaker:'學生', title:'原來是你！', text:'我們一直在整理，你卻又把書弄亂了！巧達，拜託你停下來！' },
   { speaker:'巧達', title:'我肚子餓了！', text:'要我乖乖停手？可以呀，先給我零食！可是我把零食的圖案拆成 9 片拼圖了。' },
-  { speaker:'學生', title:'那要怎麼辦？', text:'只要把拼圖找齊、拼出零食給你，你就會讓書本歸位，打開圖書館的大門嗎？' },
+  { speaker:'學生', title:'那要怎麼辦？', text:'只要把拼圖找齊、拼出零食給你，\n你就會讓書本歸位，打開圖書館的大門嗎？' },
   { speaker:'巧達', title:'一言為定！', text:'完成 3 個任務，每個任務拿到 3 片。把 9 片拼成零食圖案交給我，我就讓你們離開！先來破解索書號吧！' }
 ];
 
@@ -440,7 +442,7 @@ function renderDialogue() {
   $('#speaker').textContent = line.speaker;
   $('#dialogueTitle').textContent = line.title;
   $('#dialogueText').textContent = line.text.replace(/([。！？])\s*(?=\S)/g,'$1\n');
-  $('#dialogueNext').textContent = dialogueIndex === dialogue.length - 1 ? '接受任務　→' : '繼續　→';
+  $('#dialogueNext').textContent = dialogueIndex === dialogue.length - 1 ? '接受任務' : '繼續　→';
 }
 
 function nextDialogue() {
@@ -528,12 +530,13 @@ function nextQuestion() {
 }
 
 const callNumberIntro = [
-  {title:'書背上的密碼',text:'書背上的索書號像書的地址。這張書標最上面的 R 是特藏號，表示特別收藏；不是每本書都有。',fields:['special']},
-  {title:'先找分類號',text:'接下來的 855 才是分類號，告訴我們這本書屬於哪一類。有特藏號時，分類號會在下一行。',fields:['classification']},
-  {title:'再看作者號',text:'8966 是作者號。同一分類的書，還要看作者號，才能排出先後。',fields:['author']},
-  {title:'版本、冊次與複本',text:'這裡用 2024 示範年代版本號，實際標法要看館內書標。v.1 表示第一冊；c.2 表示第二本複本。',fields:['year','volume','copy']},
-  {title:'每本書的登錄號',text:'最下方的 0011234 是登錄號，方便圖書館辨認這一本書。',fields:['accession']},
-  {title:'準備進入第二關！',text:'第二關先比分類號，由小到大；相同時再比作者號。其他標記這一關先不用比。先看示範影片，再開始書架秩序戰！',fields:['classification','author']}
+  {title:'書背上的密碼',text:'書背上的索書號像書的地址。這張書標最上面的 R 是特藏號，\n表示特別收藏；不是每本書都有。',fields:['special']},
+  {title:'先找分類號',text:'接下來的 855 才是分類號，\n告訴我們這本書屬於哪一類。\n有特藏號時，分類號會在下一行。',fields:['classification']},
+  {title:'再看作者號',text:'8966 是作者號。\n同分類的書，要看作者號，再排先後。',fields:['author']},
+  {title:'年代版本號',text:'2024 是年代版本號，\n表示這本書的版本年代。',fields:['year']},
+  {title:'冊次號與複本號',text:'v.1 是冊次號，表示第一冊。c.2 是複本號，表示同一本書的第二本。',fields:['volume','copy']},
+  {title:'每本書的登錄號',text:'最下方的 0011234 是登錄號，\n是屬於五誥棧圖書館的專屬標記。\n每一本實體書都有自己的登錄號。',fields:['accession']},
+  {title:'準備進入第二關！',text:'先看示範影片，再開始書架秩序戰。\n記住！先比分類號，由小到大；相同時再比作者號。',fields:['classification','author'],autoBreak:false}
 ];
 let callNumberIntroIndex = 0;
 
@@ -546,9 +549,10 @@ function startCallNumberIntro() {
 
 function renderCallNumberIntro() {
   const line = callNumberIntro[callNumberIntroIndex];
+  $('#sortIntro').dataset.line = line.autoBreak === false ? 'final' : '';
   $('#sortIntroProgress').textContent = `${callNumberIntroIndex + 1}／${callNumberIntro.length}`;
   $('#sortIntroTitle').textContent = line.title;
-  $('#sortIntroText').textContent = line.text.replace(/([。！？])\s*(?=\S)/g,'$1\n');
+  $('#sortIntroText').textContent = line.autoBreak === false ? line.text : line.text.replace(/([。！？])\s*(?=\S)/g,'$1\n');
   document.querySelectorAll('#sortIntro [data-call-field]').forEach(field => {
     field.classList.toggle('spotlight',line.fields.includes(field.dataset.callField));
   });
@@ -566,37 +570,60 @@ function advanceCallNumberIntro() {
 
 const sortRounds = [
   {
-    instruction:'先看第一行的分類號，從小到大排好。',
-    hint:'先比較第一行；有小數點時，也要看小數點後的數字。',
+    instruction:'先依第一行的分類號，從小到大排好（按住書卡，拖到想放的位置）。',
+    hint:'這一輪先比較分類號；小數點後只有一位，作者號暫時不用比。',
     books:[
-      {id:'a',classification:'011.6',author:'8476',barcode:'0011234'},
-      {id:'b',classification:'011.8',author:'863',volume:'V.2',barcode:'00123567'},
-      {id:'c',classification:'012.6',author:'8321',barcode:'0010531'},
-      {id:'d',classification:'019',author:'833',barcode:'0003236'}
+      {id:'a',classification:'012.4',author:'527',barcode:'0011234'},
+      {id:'b',classification:'215.7',author:'416',barcode:'00123567'},
+      {id:'c',classification:'387.2',author:'873',barcode:'0010531'},
+      {id:'d',classification:'529.6',author:'302',barcode:'0003236'},
+      {id:'i',classification:'748.3',author:'645',barcode:'0016082'}
     ]
   },
   {
-    instruction:'第一行都相同，再看第二行的數字。',
-    hint:'分類號都是 019，改比第二行；最下方的登錄號不用比較。',
+    instruction:'第一行的分類號都相同。依第二行作者號，從小到大排好。',
+    hint:'分類號都是 550.4，改比第二行的作者號；最下方的登錄號不用比較。',
     books:[
-      {id:'e',classification:'019',author:'21',barcode:'0013518'},
-      {id:'f',classification:'019',author:'405',barcode:'0008172'},
-      {id:'g',classification:'019',author:'822',barcode:'0016240'},
-      {id:'h',classification:'019',author:'1103',barcode:'0009365'}
+      {id:'e',classification:'550.4',author:'207',barcode:'0013518'},
+      {id:'f',classification:'550.4',author:'498',barcode:'0008172'},
+      {id:'g',classification:'550.4',author:'631',barcode:'0016240'},
+      {id:'h',classification:'550.4',author:'924',barcode:'0009365'},
+      {id:'j',classification:'550.4',author:'756',barcode:'0015729'}
     ]
   },
   {
-    instruction:'先比第一行；相同時才往下比第二行。',
-    hint:'先排分類號；三本 019 再依第二行由小排到大。',
-    books:[
-      {id:'i',classification:'011.6',author:'8476',barcode:'0012281'},
-      {id:'j',classification:'018.8',author:'941',barcode:'0007189'},
-      {id:'k',classification:'019',author:'14',barcode:'0013058'},
-      {id:'l',classification:'019',author:'54',barcode:'0009274'},
-      {id:'m',classification:'019',author:'833',barcode:'0014206'}
-    ]
+    instruction:'最後一輪是隨機書卡。先比分類號；相同時再比作者號。',
+    hint:'小數位可以補 0 來比較，例如 012.12 小於 012.9（012.900）。第一行完全相同時，才比較第二行作者號。',
+    books:[]
   }
 ];
+const finalSortFillers = {
+  nearTwelve: [
+    {classification:'012.09',author:'451',barcode:'0007189'},
+    {classification:'012.119',author:'386',barcode:'0013058'},
+    {classification:'012.13',author:'825',barcode:'0009274'},
+    {classification:'012.2',author:'579',barcode:'0014206'}
+  ],
+  nearNine: [
+    {classification:'012.89',author:'628',barcode:'0012281'},
+    {classification:'012.901',author:'304',barcode:'0016625'},
+    {classification:'012.91',author:'742',barcode:'0012679'},
+    {classification:'012.99',author:'467',barcode:'0009532'}
+  ]
+};
+
+function buildFinalSortBooks() {
+  const nearTwelve = finalSortFillers.nearTwelve[Math.floor(Math.random() * finalSortFillers.nearTwelve.length)];
+  const nearNine = finalSortFillers.nearNine[Math.floor(Math.random() * finalSortFillers.nearNine.length)];
+  const sameClassAuthor = ['247','531','902'][Math.floor(Math.random() * 3)];
+  return [
+    {id:'t1',classification:'012.12',author:'764',barcode:'0017340'},
+    {id:'t2',classification:'012.9',author:'195',barcode:'0008426'},
+    {id:'t3',classification:'012.12',author:sameClassAuthor,barcode:'0015283'},
+    {...nearTwelve,id:'t4'},
+    {...nearNine,id:'t5'}
+  ];
+}
 let sortRoundIndex = 0;
 let sortOrder = [];
 let sortDrag = null;
@@ -609,6 +636,7 @@ function compareCallNumbers(a,b) {
 function startSortGame() {
   $('#sortVideo').pause();
   sortRoundIndex = 0;
+  sortRounds[2].books = buildFinalSortBooks();
   renderSortRound();
   show('sortGame');
 }
@@ -620,14 +648,18 @@ function renderSortRound() {
     const j = Math.floor(Math.random() * (i+1));
     [sortOrder[i],sortOrder[j]] = [sortOrder[j],sortOrder[i]];
   }
-  if (sortOrder.every((book,index) => book.id === round.books[index].id)) {
+  const sorted = [...round.books].sort(compareCallNumbers);
+  if (sortOrder.every((book,index) => book.id === sorted[index].id)) {
     [sortOrder[0],sortOrder[1]] = [sortOrder[1],sortOrder[0]];
   }
   sortDrag = null;
   sortLocked = false;
   $('#sortRound').textContent = `第 ${sortRoundIndex+1} 輪／${sortRounds.length}`;
-  $('#sortInstruction').textContent = `${round.instruction}按住書卡，拖到想放的位置。`;
+  $('#sortInstruction').textContent = sortRoundIndex === 0 ? round.instruction : '';
+  if (sortRoundIndex === 0) $('#sortInstruction').classList.remove('hidden');
+  else $('#sortInstruction').classList.add('hidden');
   $('#sortFeedback').textContent = '';
+  $('#sortPassStamp').classList.remove('visible');
   $('#checkSort').classList.remove('hidden');
   $('#nextSort').classList.add('hidden');
   renderSortBooks();
@@ -641,7 +673,7 @@ function renderSortBooks() {
     card.type = 'button';
     card.className = 'sort-book';
     card.setAttribute('aria-label',`第 ${index+1} 本：分類號 ${book.classification}，第二行 ${book.author}。按住拖曳排序；鍵盤可用左右方向鍵移動`);
-    card.innerHTML = `<span class="sort-classification">${book.classification}</span><span class="sort-author">${book.author}</span>${book.volume ? `<span class="sort-volume">${book.volume}</span>` : ''}<small>${book.barcode}</small>`;
+    card.innerHTML = `<span class="sort-classification${book.classification.length > 6 ? ' compact' : ''}">${book.classification}</span><span class="sort-author">${book.author}</span>${book.volume ? `<span class="sort-volume">${book.volume}</span>` : ''}<small>${book.barcode}</small>`;
     card.addEventListener('pointerdown', event => startSortDrag(event,index,card));
     card.addEventListener('pointermove', event => moveSortDrag(event,card));
     card.addEventListener('pointerup', event => finishSortDrag(event,card));
@@ -693,7 +725,7 @@ function finishSortDrag(event,card) {
   if (!moved || targetIndex === null || targetIndex === index) return;
   const [book] = sortOrder.splice(index,1);
   sortOrder.splice(targetIndex,0,book);
-  $('#sortFeedback').textContent = '書已移到新位置。排好後按「確認順序」。';
+  $('#sortFeedback').textContent = '';
   renderSortBooks();
 }
 
@@ -713,7 +745,7 @@ function moveSortByKeyboard(event,index) {
   if (target < 0 || target >= sortOrder.length) return;
   const [book] = sortOrder.splice(index,1);
   sortOrder.splice(target,0,book);
-  $('#sortFeedback').textContent = '書已移到新位置。排好後按「確認順序」。';
+  $('#sortFeedback').textContent = '';
   renderSortBooks();
   $('#sortShelf').children[target].focus();
 }
@@ -725,7 +757,8 @@ function checkSort() {
     sortLocked = true;
     sortDrag = null;
     renderSortBooks();
-    $('#sortFeedback').textContent = '排序正確！書架又整齊了一排。';
+    $('#sortFeedback').textContent = '';
+    $('#sortPassStamp').classList.add('visible');
     $('#checkSort').classList.add('hidden');
     $('#nextSort').textContent = sortRoundIndex === sortRounds.length-1 ? '領取 3 片拼圖　→' : '下一輪　→';
     $('#nextSort').classList.remove('hidden');
@@ -746,6 +779,7 @@ function nextSortRound() {
 }
 
 let observedNewBookTitle = '';
+let endingStep = 0;
 
 function startNewBooksMission() {
   $('#newBookTitle').value = '';
@@ -768,8 +802,41 @@ function completeNewBookMission(event) {
 
 function finishStory() {
   if (placedPieces.size !== 9) return;
-  $('#endingBook').textContent = `你在新書陳列區找到了《${observedNewBookTitle}》。`;
+  endingStep = 0;
+  renderEnding();
   show('ending');
+}
+
+function renderEnding() {
+  const stage = $('#endingStage');
+  const speaker = $('#endingSpeaker');
+  const title = $('#endingTitle');
+  const dialogue = $('#endingBook');
+  const next = $('#endingNext');
+  stage.dataset.phase = ['handover','choda','librarian'][endingStep];
+  if (endingStep === 0) {
+    speaker.textContent = '學生';
+    title.textContent = '巧達，這是我們拼好的零食！';
+    dialogue.textContent = '';
+    next.textContent = '交給巧達　→';
+  } else if (endingStep === 1) {
+    speaker.textContent = '巧達';
+    title.textContent = '下次再來玩！';
+    dialogue.textContent = `你在新書陳列區找到《${observedNewBookTitle}》，\n五誥棧圖書館還有許多好書供你閱覽，\n歡迎下次再來五誥棧圖書館找我玩喔！`;
+    next.textContent = '繼續　→';
+  } else {
+    speaker.textContent = '館員';
+    title.textContent = '準備休館了';
+    dialogue.innerHTML = '要休館了，請把平板拿給<strong class="librarian-name">藍琳老師</strong>檢查！';
+  }
+  next.classList.toggle('hidden', endingStep === 2);
+  $('#brandRestart').disabled = endingStep !== 2;
+}
+
+function advanceEnding() {
+  if (endingStep >= 2) return;
+  endingStep++;
+  renderEnding();
 }
 
 let selectedPiece = null;
@@ -908,7 +975,7 @@ function placePiece(index) {
   selectedPiece = null;
   const count = placedPieces.size;
   const goal = puzzleStage * 3;
-  $('#puzzleMessage').textContent = count === goal ? '拼好了！' : `已放好 ${count} 片。`;
+  $('#puzzleMessage').textContent = count === goal ? '' : `已放好 ${count} 片。`;
   if (count === 3 && puzzleStage === 1) $('#nextMission').classList.remove('hidden');
   if (count === 6 && puzzleStage === 2) $('#nextMission3').classList.remove('hidden');
   if (count === 9 && puzzleStage === 3) {

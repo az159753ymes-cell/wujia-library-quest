@@ -58,5 +58,6 @@ for (let index = 0; index < 5; index++) {
   context.dialogueIndex = index;
   vm.runInContext('renderDialogue()', context);
   assert.doesNotMatch(nodes.dialogueText.textContent, /[。！？](?!\n|$)/, 'sentence-ending punctuation should start a new line');
+  if (index === 3) assert.match(nodes.dialogueText.textContent,/零食給你，\n你就會讓書本歸位/);
 }
 console.log('PASS: student reply, dialogue sentence breaks, compact quiz layout');

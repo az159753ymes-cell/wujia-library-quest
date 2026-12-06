@@ -37,9 +37,9 @@ assert.match(html, /id="sortVideo"[^>]*controls[^>]*playsinline/);
 assert.match(html, /src="assets\/sort-lesson\.mp4" type="video\/mp4"/);
 assert.ok(fs.statSync(path.join(__dirname, '..', 'assets', 'sort-lesson.mp4')).size > 100000);
 assert.doesNotMatch(html, /id="restart"/);
-assert.match(html, /按住書卡拖到正確位置/);
+assert.match(html, /先依第一行的分類號，從小到大排好（按住書卡，拖到想放的位置）。/);
 const block = source.slice(source.indexOf('const sortRounds = ['), source.indexOf('let selectedPiece = null;'));
-const ids = ['sortVideo','sortRound','sortInstruction','sortFeedback','checkSort','nextSort','sortShelf'];
+const ids = ['sortVideo','sortRound','sortInstruction','sortFeedback','sortPassStamp','checkSort','nextSort','sortShelf'];
 const nodes = Object.fromEntries(ids.map(id => [id,new Element()]));
 let shown = '';
 let rewards = 0;
@@ -51,22 +51,51 @@ const context = vm.createContext({
 });
 vm.runInContext(block, context);
 assert.equal(vm.runInContext('sortRounds.length', context), 3);
-assert.equal(vm.runInContext('compareCallNumbers({classification:"011.6",author:"8476"},{classification:"011.8",author:"14"}) < 0', context), true);
-assert.equal(vm.runInContext('compareCallNumbers({classification:"019",author:"14"},{classification:"019",author:"833"}) < 0', context), true);
+assert.equal(vm.runInContext('compareCallNumbers({classification:"012.12",author:"764"},{classification:"012.9",author:"195"}) < 0', context), true);
+assert.equal(vm.runInContext('compareCallNumbers({classification:"012.119",author:"386"},{classification:"012.12",author:"247"}) < 0', context), true);
+assert.equal(vm.runInContext('compareCallNumbers({classification:"012.901",author:"304"},{classification:"012.9",author:"195"}) > 0', context), true);
+assert.equal(vm.runInContext('compareCallNumbers({classification:"550.4",author:"207"},{classification:"550.4",author:"924"}) < 0', context), true);
+const firstTwo = JSON.parse(vm.runInContext('JSON.stringify(sortRounds.slice(0,2).map(round => round.books))',context));
+assert.equal(firstTwo[0].length,5);
+assert.equal(firstTwo[1].length,5);
+assert.equal(new Set(firstTwo[0].map(book => book.classification)).size,5);
+assert.equal(new Set(firstTwo[0].map(book => book.author)).size,5);
+assert.ok(firstTwo[0].every(book => /^\d{3}\.\d$/.test(book.classification)));
+assert.equal(new Set(firstTwo[1].map(book => book.classification)).size,1);
+assert.equal(new Set(firstTwo[1].map(book => book.author)).size,5);
+assert.ok(firstTwo.flat().every(book => !['011.6','011.8','012.6','019'].includes(book.classification)));
+assert.equal(vm.runInContext('finalSortFillers.nearTwelve.length',context),4);
+assert.equal(vm.runInContext('finalSortFillers.nearNine.length',context),4);
+
+const finalVariants = new Set();
+for (let attempt=0;attempt<20;attempt++) {
+  const books = JSON.parse(vm.runInContext('JSON.stringify(buildFinalSortBooks())',context));
+  assert.equal(books.length,5);
+  assert.ok(books.some(book => book.classification === '012.12'));
+  assert.ok(books.some(book => book.classification === '012.9'));
+  assert.ok(books[3].classification.startsWith('012.'));
+  assert.ok(books[4].classification.startsWith('012.'));
+  assert.ok(books[3].classification !== books[4].classification);
+  assert.ok(books.every(book => !['011.6','011.8','012.6','019'].includes(book.classification)));
+  finalVariants.add(books.map(book => `${book.classification}/${book.author}`).join(','));
+}
+assert.ok(finalVariants.size > 1, 'the final wave should draw different book cards');
 
 vm.runInContext('startSortGame()', context);
 assert.equal(shown, 'sortGame');
 assert.equal(nodes.sortVideo.paused, true);
-assert.equal(nodes.sortShelf.children.length, 4);
+assert.equal(nodes.sortShelf.children.length, 5);
+const thirdOnThisPlay = JSON.parse(vm.runInContext('JSON.stringify(sortRounds[2].books)',context));
+assert.equal(thirdOnThisPlay.length,5);
 const beforeDrag = vm.runInContext('sortOrder.map(book => book.id).join(",")', context);
 const first = nodes.sortShelf.children[0];
 assert.equal(first.events.click, undefined);
 first.events.pointerdown({button:0,pointerId:1,clientX:150,clientY:100,preventDefault(){}});
-first.events.pointermove({pointerId:1,clientX:800,clientY:100});
-assert.equal(nodes.sortShelf.children[3].classList.contains('drop-after'), true);
-first.events.pointerup({pointerId:1,clientX:800,clientY:100});
+first.events.pointermove({pointerId:1,clientX:900,clientY:100});
+assert.equal(nodes.sortShelf.children[4].classList.contains('drop-after'), true);
+first.events.pointerup({pointerId:1,clientX:900,clientY:100});
 assert.notEqual(vm.runInContext('sortOrder.map(book => book.id).join(",")', context), beforeDrag);
-assert.equal(vm.runInContext('sortOrder[3].id', context), beforeDrag.split(',')[0]);
+assert.equal(vm.runInContext('sortOrder[4].id', context), beforeDrag.split(',')[0]);
 
 for (let round=0;round<3;round++) {
   vm.runInContext('sortOrder = [...sortRounds[sortRoundIndex].books].sort(compareCallNumbers).reverse()', context);
@@ -74,7 +103,8 @@ for (let round=0;round<3;round++) {
   assert.match(nodes.sortFeedback.textContent, /再看看/);
   vm.runInContext('sortOrder = [...sortRounds[sortRoundIndex].books].sort(compareCallNumbers)', context);
   vm.runInContext('checkSort()', context);
-  assert.match(nodes.sortFeedback.textContent, /排序正確/);
+  assert.equal(nodes.sortFeedback.textContent, '');
+  assert.equal(nodes.sortPassStamp.classList.contains('visible'), true);
   assert.equal(nodes.nextSort.classList.contains('hidden'), false);
   vm.runInContext('nextSortRound()', context);
 }

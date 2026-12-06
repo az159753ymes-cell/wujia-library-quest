@@ -11,7 +11,7 @@
 <body>
   <main id="app">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M14 7C10.7 5 6.8 4.5 3 5.6v16c3.8-1.1 7.7-.6 11 1.4 3.3-2 7.2-2.5 11-1.4v-16C21.2 4.5 17.3 5 14 7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 7v16" stroke="currentColor" stroke-width="2.2"/></svg></span><span>五誥棧圖書館</span></div>
+      <button class="brand" id="brandRestart" type="button" disabled aria-label="五誥棧圖書館"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M14 7C10.7 5 6.8 4.5 3 5.6v16c3.8-1.1 7.7-.6 11 1.4 3.3-2 7.2-2.5 11-1.4v-16C21.2 4.5 17.3 5 14 7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 7v16" stroke="currentColor" stroke-width="2.2"/></svg></span><span>五誥棧圖書館</span></button>
       <span class="chapter">午夜飛書事件　<span id="chapterLabel">走進圖書館</span></span>
     </header>
 
@@ -50,7 +50,7 @@
 
     <section class="screen" id="rules" aria-labelledby="rulesTitle">
       <div class="wide-panel paper">
-        <h2 class="eyebrow" id="rulesTitle">25 秒飛書挑戰</h2>
+        <h2 class="eyebrow" id="rulesTitle">22 秒飛書挑戰</h2>
         <div class="rules-demo" role="img" aria-label="示範動畫：按住編號 300 的第一本書，劃過另外兩本 300，三本一起進入歸書箱。">
           <svg class="demo-trail" viewBox="0 0 1000 270" preserveAspectRatio="none" aria-hidden="true"><path d="M 190 65 L 810 90 L 190 185"></path></svg>
           <span class="demo-pointer" aria-hidden="true"></span>
@@ -60,16 +60,15 @@
           <span class="demo-shelf" aria-hidden="true"><strong>歸書箱</strong></span>
         </div>
         <p class="demo-instruction">連起 3 本同號碼的書，就能一起放進歸書箱。</p>
-        <button class="primary" id="startGame" type="button">開始挑戰　→</button>
+        <button class="primary" id="startGame" type="button">開始挑戰</button>
       </div>
     </section>
 
     <section class="screen game-screen" id="game" aria-labelledby="gameTitle">
       <div class="game-hud">
         <div><div class="eyebrow" id="waveLabel">第 1 波｜3 種分類</div><h2 id="gameTitle">劃過相同號碼，挑戰三連擊！</h2></div>
-        <div class="hud-stats"><span class="timer" id="timer" aria-live="off">25</span><span class="score">已歸位 <strong id="score">0</strong> 本</span></div>
+        <div class="hud-stats"><span class="timer" id="timer" aria-live="off">22</span><span class="score">已歸位 <strong id="score">0</strong> 本</span></div>
       </div>
-      <p class="game-message" id="gameMessage" role="status">連滿同號碼的 3 本書，就能送進歸書箱！</p>
       <div class="flight-area" id="flightArea" aria-label="飛書連擊區"><svg class="combo-trail" id="comboTrail" aria-hidden="true"><polyline id="comboLine" points=""></polyline></svg><div class="combo-badge hidden" id="comboBadge" aria-hidden="true"></div><div class="game-over hidden" id="gameOver" role="status" aria-live="assertive">GAME OVER</div></div>
       <div class="return-zone"><div class="return-box" id="returnBox" role="img" aria-label="歸書箱"><strong>歸書箱</strong></div><div class="choda-ambush" id="chodaAmbush" aria-hidden="true"><img src="assets/choda-cutout.png" alt=""><span>嘿嘿！全部飛起來吧！</span></div></div>
     </section>
@@ -90,7 +89,7 @@
     <section class="screen" id="missionIntro" aria-labelledby="missionTitle">
         <div class="intro-layout">
         <img src="assets/choda-cutout.png" alt="等待零食的巧達">
-        <div class="paper intro-card"><div class="eyebrow">巧達的第一個考驗</div><h2 id="missionTitle">任務一：索書號解碼</h2><p>有些書的分類，跟書名給人的第一印象不一樣。拿出學校發的中文分類表，看看自己能不能識破巧達的陷阱！</p><ul><li>輸入 3 位數，只看百位和十位；例如館藏號 784，輸入 780 就正確。</li><li>答錯可以再試，巧達會逐步給提示；兩題答對可拿到 3 片拼圖。</li></ul><button class="primary" id="startMission" type="button">接受考驗　→</button></div>
+        <div class="paper intro-card"><div class="eyebrow">巧達的第一個考驗</div><h2 id="missionTitle">任務一：索書號解碼</h2><p>有些書的分類，跟書名給人的第一印象不一樣。拿出學校發的中文分類表，看看自己能不能識破巧達的陷阱！</p><ul><li>輸入 3 位數，只看百位和十位；例如館藏號 784，輸入 780 就正確。</li><li>答錯可以再試，巧達會逐步給提示；兩題答對可拿到 3 片拼圖。</li></ul><button class="primary" id="startMission" type="button">接受考驗</button></div>
       </div>
     </section>
 
@@ -103,7 +102,7 @@
     </section>
 
     <section class="screen" id="reward" aria-labelledby="rewardTitle">
-      <div class="reward-card paper"><h2 id="rewardTitle">取得 3 片拼圖！</h2><div class="puzzle-board" id="puzzleBoard" aria-label="九片拼圖的拼圖板，目前可放入三片"></div><p class="puzzle-message" id="puzzleMessage" role="status">點選拼圖，再放到正確位置。</p><div class="puzzle-tray" id="puzzleTray" aria-label="已取得、尚未放好的拼圖"></div><button class="primary hidden" id="nextMission" type="button">前往任務二　→</button><button class="primary hidden" id="nextMission3" type="button">前往新書陳列區　→</button><button class="primary hidden" id="finishStory" type="button">把拼圖交給巧達　→</button></div>
+      <div class="reward-card paper"><h2 id="rewardTitle">取得 3 片拼圖！</h2><div class="puzzle-board" id="puzzleBoard" aria-label="九片拼圖的拼圖板，目前可放入三片"></div><p class="puzzle-message" id="puzzleMessage" role="status">點選拼圖，再放到正確位置。</p><div class="puzzle-tray" id="puzzleTray" aria-label="已取得、尚未放好的拼圖"></div><button class="primary hidden" id="nextMission" type="button">前往任務二</button><button class="primary hidden" id="nextMission3" type="button">前往新書陳列區　→</button><button class="primary hidden" id="finishStory" type="button">把拼圖交給巧達　→</button></div>
     </section>
 
     <section class="screen" id="sortIntro" aria-labelledby="sortIntroTitle">
@@ -116,7 +115,7 @@
             </div>
           </div>
           <div class="sort-intro-speech">
-            <div class="eyebrow" id="sortIntroProgress">1／6</div>
+            <div class="eyebrow" id="sortIntroProgress">1／7</div>
             <h2 id="sortIntroTitle">書背上的密碼</h2>
             <p id="sortIntroText">書背上的索書號像書的地址。</p>
             <button class="primary" id="sortIntroNext" type="button">繼續聽　→</button>
@@ -126,24 +125,24 @@
       </div>
     </section>
 
-    <section class="screen" id="sortLesson" aria-labelledby="sortLessonTitle">
-      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><h2 id="sortLessonTitle">任務二：書架秩序戰</h2><video id="sortVideo" controls playsinline preload="metadata" poster="assets/sort-lesson-poster.png" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><p class="sort-lesson-note">先比分類號；相同時，再比第二行的號碼。</p><button class="primary" id="startSortGame" type="button">開始排序挑戰　→</button></div>
+    <section class="screen" id="sortLesson" aria-label="任務二教學影片">
+      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><video id="sortVideo" controls playsinline muted preload="metadata" poster="assets/sort-lesson-poster.png" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><button class="primary" id="startSortGame" type="button">開始排序挑戰　→</button></div>
     </section>
 
     <section class="screen" id="sortGame" aria-labelledby="sortGameTitle">
-      <div class="sort-game-card paper"><div class="eyebrow" id="sortRound">第 1 輪／3</div><h2 id="sortGameTitle">書架秩序戰</h2><p id="sortInstruction">按住書卡拖到正確位置，從左到右由小排到大。</p><div class="sort-shelf" id="sortShelf" aria-label="待排序的書籍"></div><p class="sort-feedback" id="sortFeedback" role="status" aria-live="polite"></p><div class="sort-actions"><button class="primary" id="checkSort" type="button">確認順序</button><button class="secondary hidden" id="nextSort" type="button">下一輪　→</button></div></div>
+      <div class="sort-game-card paper"><div class="eyebrow" id="sortRound">第 1 輪／3</div><div class="sort-heading"><h2 id="sortGameTitle">書架秩序戰</h2><span class="sort-pass-stamp" id="sortPassStamp" aria-hidden="true">通過</span></div><p id="sortInstruction">先依第一行的分類號，從小到大排好（按住書卡，拖到想放的位置）。</p><div class="sort-shelf" id="sortShelf" aria-label="待排序的書籍"></div><p class="sort-feedback" id="sortFeedback" role="status" aria-live="polite"></p><div class="sort-actions"><button class="primary" id="checkSort" type="button">確認順序</button><button class="secondary hidden" id="nextSort" type="button">下一輪　→</button></div></div>
     </section>
 
     <section class="screen" id="newBooksIntro" aria-labelledby="newBooksIntroTitle">
-      <div class="new-books-stage"><img class="new-books-choda" src="assets/choda-cutout.png" alt="巧達站在新書陳列區旁"><div class="new-books-dialogue paper"><div class="eyebrow">巧達的最後一個任務</div><h2 id="newBooksIntroTitle">這次來了好多新書！</h2><p>圖書館最近進了不少新書。去新書陳列區逛一逛，回來告訴我一本你看到的新書名稱，就把最後 3 片拼圖給你！</p><button class="primary" id="visitNewBooks" type="button">去看看新書　→</button></div><img class="new-books-student" src="assets/student-cutout-v5.png" alt="準備參觀新書的學生"></div>
+      <div class="new-books-stage"><img class="new-books-choda" src="assets/choda-cutout.png" alt="巧達站在新書陳列區旁"><div class="new-books-dialogue paper"><div class="eyebrow">巧達的最後一個任務</div><h2 id="newBooksIntroTitle">這次來了好多新書！</h2><p>圖書館最近進了不少新書。<br>去新書區逛一逛，告訴我你看到的新書名稱。<br>要寫正確！我才會把最後 3 片拼圖給你。</p><button class="primary" id="visitNewBooks" type="button">去看看新書　→</button></div><img class="new-books-student" src="assets/student-cutout-v5.png" alt="準備參觀新書的學生"></div>
     </section>
 
-    <section class="screen" id="newBooksGame" aria-labelledby="newBooksGameTitle">
-      <div class="new-books-task paper"><div class="eyebrow">任務三：新書巡禮</div><h2 id="newBooksGameTitle">到新書陳列區看看</h2><p>請先去圖書館的新書陳列區參觀。回來後，輸入一本你親眼看到的新書名稱。</p><form id="newBookForm" novalidate><label for="newBookTitle">我看到的新書是</label><input id="newBookTitle" name="newBookTitle" type="text" maxlength="80" autocomplete="off" placeholder="請輸入一本新書名稱" aria-describedby="newBookFeedback"><button class="primary" type="submit">告訴巧達　→</button></form><p class="new-book-feedback" id="newBookFeedback" role="status" aria-live="polite"></p></div>
+    <section class="screen" id="newBooksGame" aria-label="任務三：新書巡禮">
+      <div class="new-books-task paper"><div class="eyebrow">任務三：新書巡禮</div><form id="newBookForm" novalidate><input id="newBookTitle" name="newBookTitle" type="text" maxlength="80" autocomplete="off" placeholder="輸入一本新書名稱" aria-label="新書名稱" aria-describedby="newBookFeedback"><button class="primary" type="submit">告訴巧達</button></form><p class="new-book-feedback" id="newBookFeedback" role="status" aria-live="polite"></p></div>
     </section>
 
     <section class="screen" id="ending" aria-labelledby="endingTitle">
-      <div class="ending-card paper"><img class="ending-snack" src="assets/snack.png" alt="拼圖揭曉的乖乖造句包零食"><div><div class="eyebrow">九片拼圖完成</div><h2 id="endingTitle">圖書館恢復原狀！</h2><p id="endingBook">你參觀了新書陳列區。</p><p>巧達看見完整的零食圖案，開心地把飛書送回書架。館員打開圖書館的大門，大家終於能離開了！</p><button class="secondary" id="restartEnding" type="button">從故事重新體驗</button></div></div>
+      <div class="ending-stage" id="endingStage" data-phase="handover"><img class="ending-choda" src="assets/choda-cutout.png" alt="巧達等待學生送來零食"><img class="ending-student" src="assets/student-offering-snack.png" alt="學生拿著去背的零食包裝，遞給巧達"><img class="ending-student-return" src="assets/student-cutout-v5.png" alt="學生聽館員提醒休館"><img class="ending-librarian" src="assets/librarian-cutout.png" alt="館員走來提醒大家休館"><div class="ending-dialogue paper" aria-live="polite"><div class="eyebrow" id="endingSpeaker">學生</div><h2 id="endingTitle">零食送到了！</h2><p id="endingBook">巧達，這是我們拼好的零食！</p><button class="primary" id="endingNext" type="button">交給巧達　→</button></div></div>
     </section>
   </main>
 </body>

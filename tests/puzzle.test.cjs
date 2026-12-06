@@ -71,7 +71,7 @@ for (const piece of pieces) {
 }
 assert.equal(all('.puzzle-slot.placed').length, 3);
 assert.equal(nodes.puzzleTray.children.length, 0);
-assert.equal(nodes.puzzleMessage.textContent, '拼好了！');
+assert.equal(nodes.puzzleMessage.textContent, '');
 assert.equal(nodes.nextMission.classList.contains('hidden'), false);
 vm.runInContext('awardSecondPuzzle()', context);
 assert.equal(nodes.puzzleBoard.children.length, 9);
