@@ -427,10 +427,10 @@ button{touch-action:manipulation}
 #sortGame .sort-actions button{touch-action:manipulation}
 @media(max-height:650px){#sortGame .sort-game-card{padding:14px}#sortGame .sort-heading{min-height:56px}#sortGame .sort-instruction{margin-bottom:8px}#sortGame .sort-shelf{min-height:210px;padding:10px}#sortGame .sort-book{min-height:185px;padding-top:10px}#sortGame .sort-feedback{min-height:30px;margin:7px 0}#sortGame .sort-actions{padding:4px 0}}
 
-/* 休館對話置於兩個角色之間，學生的臉留在對話框外。 */
-#ending [data-phase="librarian"] .ending-dialogue{top:4%;left:50%;right:auto;transform:translateX(-50%);width:min(42vw,500px)}
+/* 休館對話貼近左側館員，學生的臉留在對話框外。 */
+#ending [data-phase="librarian"] .ending-dialogue{top:14%;left:26%;right:auto;transform:none;width:max-content;max-width:min(46vw,520px)}
 #ending [data-phase="librarian"] .ending-student-return{right:0;height:58%}
-@media(max-width:900px){#ending [data-phase="librarian"] .ending-dialogue{width:min(58vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:42%}}
+@media(max-width:900px){#ending [data-phase="librarian"] .ending-dialogue{top:5%;left:50%;transform:translateX(-50%);width:min(82vw,520px)}#ending [data-phase="librarian"] .ending-student-return{height:42%}}
 @media(max-width:600px){#ending [data-phase="librarian"] .ending-dialogue{top:2%;width:min(88vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:37%}}
 
 /* 排序提示和操作按鈕並排，整張卡片在平板高度內呈現。 */
