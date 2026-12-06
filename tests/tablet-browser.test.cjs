@@ -125,8 +125,12 @@ async function main() {
         for (let other=0;other<3;other++) if (positions[other].visibility!=='hidden') assert.deepEqual([positions[other].x,positions[other].y],[reward.pieces[other].rect.x,reward.pieces[other].rect.y],`放置拼圖後其他拼圖片移位：${width}×${height}`);
         assert.equal(positions[position].visibility,'hidden');
       }
-      await wait(1350);
-      assert.equal((await metrics()).screen,'sortIntro','三片放好後應自動進入下一關');
+      await wait(300);
+      assert.equal((await metrics()).screen,'reward','三片放好後不應自動跳頁');
+      assert.equal(await evaluate(`document.querySelector('#puzzleDone').classList.contains('hidden')`),false,'三片放好後應顯示拼好了按鈕');
+      assert.equal(await evaluate(`document.querySelector('#puzzleDone').textContent`),'拼好了！');
+      await evaluate(`document.querySelector('#puzzleDone').click()`);
+      assert.equal((await metrics()).screen,'sortIntro','點按拼好了後應進入下一關');
       const tapPoint=await evaluate(`(() => {const r=document.querySelector('#sortIntroNext').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
       await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[tapPoint]});
       await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});

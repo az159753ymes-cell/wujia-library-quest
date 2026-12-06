@@ -33,7 +33,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 assert.match(html, /id="reward" aria-label="拼圖獎勵"[\s\S]*class="puzzle-workspace"><div class="puzzle-board"/);
 assert.doesNotMatch(html, /取得三片拼圖！/);
 const block = source.slice(source.indexOf('let selectedPiece = null;'));
-const nodes = {puzzleBoard: new Element(), puzzleTray: new Element(), puzzleMessage: new Element()};
+const nodes = {puzzleBoard: new Element(), puzzleTray: new Element(), puzzleMessage: new Element(), puzzleDone: new Element()};
 const all = selector => {
   if (selector === '.puzzle-piece') return nodes.puzzleTray.children;
   if (selector === '.puzzle-slot.placed') return nodes.puzzleBoard.children.filter(el => el.classList.contains('placed'));
@@ -82,31 +82,36 @@ assert.equal(all('.puzzle-slot.placed').length, 3);
 assert.equal(nodes.puzzleTray.children.length, 3);
 assert.ok(nodes.puzzleTray.children.every(piece => piece.classList.contains('placed')));
 assert.equal(nodes.puzzleMessage.textContent, '');
-assert.equal(typeof pendingAdvance, 'function');
-pendingAdvance();
+assert.equal(pendingAdvance, null, '拼好三片後不應自動跳頁');
+assert.equal(nodes.puzzleDone.classList.contains('hidden'), false, '拼好三片後應顯示拼好了按鈕');
+nodes.puzzleDone.events.click();
 assert.deepEqual(visits, ['sortIntro']);
 vm.runInContext('awardSecondPuzzle()', context);
 assert.equal(nodes.puzzleBoard.children.length, 9);
 assert.equal(nodes.puzzleTray.children.length, 3);
 assert.equal(all('.puzzle-slot.placed').length, 3);
 assert.equal(vm.runInContext('awardedPieces.size', context), 6);
+assert.equal(nodes.puzzleDone.classList.contains('hidden'), true);
 for (const piece of [...nodes.puzzleTray.children]) {
   piece.events.click();
   vm.runInContext(`placePiece(${piece.dataset.index})`, context);
 }
 assert.equal(all('.puzzle-slot.placed').length, 6);
-pendingAdvance();
+assert.equal(nodes.puzzleDone.classList.contains('hidden'), false);
+nodes.puzzleDone.events.click();
 assert.deepEqual(visits, ['sortIntro','newBooksIntro']);
 vm.runInContext('awardThirdPuzzle()', context);
 assert.equal(nodes.puzzleBoard.children.length, 9);
 assert.equal(nodes.puzzleTray.children.length, 3);
 assert.equal(all('.puzzle-slot.placed').length, 6);
 assert.equal(vm.runInContext('awardedPieces.size', context), 9);
+assert.equal(nodes.puzzleDone.classList.contains('hidden'), true);
 for (const piece of [...nodes.puzzleTray.children]) {
   piece.events.click();
   vm.runInContext(`placePiece(${piece.dataset.index})`, context);
 }
 assert.equal(all('.puzzle-slot.placed').length, 9);
-pendingAdvance();
+assert.equal(nodes.puzzleDone.classList.contains('hidden'), false);
+nodes.puzzleDone.events.click();
 assert.deepEqual(visits, ['sortIntro','newBooksIntro','ending']);
 console.log('PASS: random rewards preserve placed pieces across all three missions, reaching 9 of 9');

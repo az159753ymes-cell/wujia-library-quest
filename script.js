@@ -1077,6 +1077,11 @@ function renderPuzzleBoard() {
     puzzleAdvanceTimer = null;
   }
   selectedPiece = null;
+  const doneBtn = $('#puzzleDone');
+  if (doneBtn) {
+    doneBtn.classList.add('hidden');
+    doneBtn.disabled = true;
+  }
   const board = $('#puzzleBoard');
   const tray = $('#puzzleTray');
   board.replaceChildren();
@@ -1180,13 +1185,26 @@ function placePiece(index) {
   const goal = puzzleStage * 3;
   $('#puzzleMessage').textContent = count === goal ? '' : `已放好 ${count} 片。`;
   if (count === goal) {
-    const completedStage = puzzleStage;
-    puzzleAdvanceTimer = window.setTimeout(() => {
-      puzzleAdvanceTimer = null;
-      if (puzzleStage !== completedStage || placedPieces.size !== goal) return;
-      if (completedStage === 1) startCallNumberIntro();
-      else if (completedStage === 2) startNewBooksMission();
-      else finishStory();
-    }, 1200);
+    const doneBtn = $('#puzzleDone');
+    if (doneBtn) {
+      doneBtn.classList.remove('hidden');
+      doneBtn.disabled = false;
+    }
   }
+}
+
+function advanceFromPuzzle() {
+  const goal = puzzleStage * 3;
+  if (placedPieces.size !== goal) return;
+  const doneBtn = $('#puzzleDone');
+  if (doneBtn) {
+    doneBtn.classList.add('hidden');
+    doneBtn.disabled = true;
+  }
+  if (puzzleStage === 1) startCallNumberIntro();
+  else if (puzzleStage === 2) startNewBooksMission();
+  else finishStory();
+}
+if (typeof $ === 'function' && $('#puzzleDone')) {
+  $('#puzzleDone').addEventListener('click', advanceFromPuzzle);
 }

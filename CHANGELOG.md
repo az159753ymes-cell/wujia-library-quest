@@ -1,5 +1,21 @@
 # 版本更新紀錄（CHANGELOG）
 
+## v1.2.0（2026-12-07）
+
+### 新增功能
+- 拼圖獎勵頁每輪拼好 3 片後，不再自動跳頁，改於原本下方 3 片拼圖的空位正中央顯示「拼好了！」按鈕，由學生點擊後再進入下一關（或結局）。
+
+### 修復問題
+- 同步更新拼圖單元測試、平板版面測試與 `index.html` 版本參數（`puzzle-done-20261207g`）。
+
+### 異動檔案清單
+- `index.html`
+- `styles.css`
+- `script.js`
+- `tests/puzzle.test.cjs`
+- `tests/tablet-browser.test.cjs`
+- `CHANGELOG.md`
+
 ## v1.1.5（2026-12-07）
 
 ### 新增功能
