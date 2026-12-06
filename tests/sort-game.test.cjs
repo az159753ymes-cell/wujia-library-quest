@@ -34,26 +34,41 @@ class Element {
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const bindTapSource = source.slice(source.indexOf('function bindSortTap('),source.indexOf("bindSortTap($('#checkSort')"));
+const bindTapSource = source.slice(source.indexOf('let lastHandledTouchTap = 0;'),source.indexOf("bindSortTap($('#checkSort')")).replace("bindSortTap($('#sortIntroNext'), advanceCallNumberIntro);",'').replace("$('#startSortGame').addEventListener('click', startSortGame);",'');
 const touchButton = new Element();
+const nextButton = new Element();
 let touchActions = 0;
+let nextActions = 0;
 let tapTime = 1000;
-vm.runInNewContext(`${bindTapSource} bindSortTap(button, () => { onAction(); });`, {
-  button: touchButton, onAction: () => { touchActions++; }, Date: {now: () => tapTime}, Math
+vm.runInNewContext(`${bindTapSource} bindSortTap(button, () => { onAction(); }); bindSortTap(nextButton, () => { onNextAction(); });`, {
+  button: touchButton, nextButton, onAction: () => { touchActions++; }, onNextAction: () => { nextActions++; }, Date: {now: () => tapTime}, Math
 });
 touchButton.events.pointerdown({pointerType:'touch',pointerId:7,clientX:10,clientY:10});
 touchButton.events.pointerup({pointerType:'touch',pointerId:7,clientX:10,clientY:10});
 assert.equal(touchActions, 1, 'one touch must activate the sort button');
 touchButton.events.click();
 assert.equal(touchActions, 1, 'synthetic click must not activate it twice');
+nextButton.events.click();
+assert.equal(nextActions, 0, 'synthetic click retargeted to the replacement button must be suppressed');
 tapTime = 1800;
 touchButton.events.click();
 assert.equal(touchActions, 2, 'keyboard and mouse clicks still activate once');
-assert.match(html, /id="sortVideo"[^>]*controls[^>]*playsinline/);
+tapTime = 2600;
+touchButton.events.pointerdown({pointerType:'touch',pointerId:8,clientX:10,clientY:10});
+touchButton.events.pointerup({pointerType:'touch',pointerId:8,clientX:27,clientY:10});
+assert.equal(touchActions, 3, 'slight finger movement must still activate on pointerup');
+tapTime = 3400;
+touchButton.events.pointerdown({pointerType:'touch',pointerId:9,clientX:10,clientY:10});
+touchButton.events.pointerup({pointerType:'touch',pointerId:9,clientX:35,clientY:10});
+touchButton.events.click();
+assert.equal(touchActions, 4, 'a browser click after finger movement must not be suppressed');
+assert.match(html, /id="sortVideo"[^>]*playsinline[^>]*muted[^>]*disablepictureinpicture/);
+assert.doesNotMatch(html, /id="sortVideo"[^>]*\scontrols(?:\s|>)/);
 assert.match(html, /src="assets\/sort-lesson\.mp4" type="video\/mp4"/);
 assert.ok(fs.statSync(path.join(__dirname, '..', 'assets', 'sort-lesson.mp4')).size > 100000);
 assert.doesNotMatch(html, /id="restart"/);
-assert.match(html, /先依第一行的分類號，從小到大排好（按住書卡，拖到想放的位置）。/);
+assert.match(html, /先依第一行的分類號，從小到大排好。/);
+assert.doesNotMatch(html, /按住書卡，拖到想放的位置/);
 assert.doesNotMatch(html, /id="sortRound"/);
 assert.match(html, /class="sort-result-row"><p class="sort-feedback"[^>]*><\/p><div class="sort-actions">/);
 const block = source.slice(source.indexOf('const sortRounds = ['), source.indexOf('let selectedPiece = null;'));
@@ -117,6 +132,8 @@ assert.equal(vm.runInContext('sortOrder[4].id', context), beforeDrag.split(',')[
 
 for (let round=0;round<3;round++) {
   assert.equal(nodes.sortPassStamp.dataset.round, String(round+1));
+  assert.equal(nodes.sortInstruction.textContent, '先依第一行的分類號，從小到大排好。');
+  assert.equal(nodes.sortInstruction.classList.contains('hidden'), false);
   vm.runInContext('sortOrder = [...sortRounds[sortRoundIndex].books].sort(compareCallNumbers).reverse()', context);
   vm.runInContext('checkSort()', context);
   assert.match(nodes.sortFeedback.textContent, /再看看/);

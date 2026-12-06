@@ -105,6 +105,37 @@ async function main() {
       assert.equal(await evaluate(`document.querySelector('#sortIntroProgress').textContent`),'2／7','繼續聽應點一次前進一段');
       await wait(400);
       assert.equal(await evaluate(`document.querySelector('#sortIntroProgress').textContent`),'2／7','觸控後不應重複前進');
+      await evaluate(`show('sortLesson')`);
+      assert.equal(await evaluate(`document.querySelector('#sortVideo').controls`),false,'影片不可顯示原生控制列');
+      if (width===768) {
+        await wait(2300);
+        assert.equal(await evaluate(`document.querySelector('#sortVideo').paused`),false,'影片應在約 2 秒後自行播放');
+        await capture('preview-sort-video-768.png');
+      }
+      await evaluate(`startSortGame()`);
+      const tapSortButton = async id => {
+        const point=await evaluate(`(() => {const r=document.querySelector('#${id}').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+        await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+        await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        await wait(80);
+      };
+      for (let round=0;round<3;round++) {
+        assert.equal(await evaluate(`document.querySelector('#sortInstruction').textContent`),'先依第一行的分類號，從小到大排好。');
+        await evaluate(`sortOrder=[...sortRounds[sortRoundIndex].books].sort(compareCallNumbers);renderSortBooks()`);
+        await tapSortButton('checkSort');
+        assert.equal(await evaluate(`document.querySelector('#sortPassStamp').classList.contains('visible')`),true,`第 ${round+1} 輪確認順序需點一次通過`);
+        assert.equal(await evaluate(`document.querySelector('#nextSort').classList.contains('hidden')`),false);
+        await tapSortButton('nextSort');
+        if (round<2) assert.equal(await evaluate(`sortRoundIndex`),round+1,`第 ${round+1} 輪下一輪需點一次生效`);
+      }
+      assert.equal((await metrics()).screen,'reward','領取拼圖需點一次生效');
+      assert.equal(await evaluate(`document.querySelector('#nextSort').textContent`),'領取 3 片拼圖');
+      const newBooksScreen=await evaluate(`new Promise(resolve=>{startNewBooksMission();setTimeout(()=>resolve(document.querySelector('.screen.active').id),0)})`);
+      assert.equal(newBooksScreen,'newBooksIntro');
+      await evaluate(`observedNewBookTitle='新書';endingStep=1;renderEnding();show('ending')`);
+      const endingBox=await evaluate(`(() => {const r=document.querySelector('#ending .ending-dialogue').getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,top:r.top,bottom:r.bottom}})()`);
+      assert.ok(endingBox.width<=520 && endingBox.left>=0 && endingBox.right<=width && endingBox.bottom<=height,`結局對話框應縮窄且不裁切：${width}×${height}`);
+      if (width===768 || width===1024) await capture(`preview-ending-choda-${width}.png`);
       const clippedControls = await evaluate(`(() => {
         const ids=['rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
         return ids.flatMap(id => {

@@ -51,6 +51,7 @@ let openingIndex = 0;
 let sortLessonAutoplayTimer = null;
 let chodaScenesPrepared = false;
 const chodaSceneImages = [];
+let newBooksBackgroundReady = Promise.resolve();
 
 function prepareChodaScenes() {
   if (chodaScenesPrepared) return;
@@ -63,7 +64,8 @@ function prepareChodaScenes() {
   ]) {
     const image = new Image();
     image.src = src;
-    if (image.decode) image.decode().catch(() => {});
+    const decoded = image.decode ? image.decode().catch(() => {}) : Promise.resolve();
+    if (src === 'assets/new-books-display.webp') newBooksBackgroundReady = decoded;
     chodaSceneImages.push(image);
   }
 }
@@ -145,11 +147,11 @@ $('#dialogueNext').addEventListener('click', nextDialogue);
 $('#startMission').addEventListener('click', startMission);
 $('#quizForm').addEventListener('submit', checkAnswer);
 $('#nextQuestion').addEventListener('click', nextQuestion);
+let lastHandledTouchTap = 0;
 bindSortTap($('#sortIntroNext'), advanceCallNumberIntro);
 $('#startSortGame').addEventListener('click', startSortGame);
 function bindSortTap(button, action) {
   let touchStart = null;
-  let lastTouchTap = 0;
   button.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch') touchStart = {id:event.pointerId,x:event.clientX,y:event.clientY};
   });
@@ -157,13 +159,13 @@ function bindSortTap(button, action) {
     if (!touchStart || event.pointerId !== touchStart.id) return;
     const distance = Math.hypot(event.clientX-touchStart.x,event.clientY-touchStart.y);
     touchStart = null;
-    if (distance > 12) { lastTouchTap = Date.now(); return; }
-    lastTouchTap = Date.now();
+    if (distance > 20) return;
+    lastHandledTouchTap = Date.now();
     action();
   });
   button.addEventListener('pointercancel', () => { touchStart = null; });
   button.addEventListener('click', () => {
-    if (Date.now() - lastTouchTap < 700) return;
+    if (Date.now() - lastHandledTouchTap < 700) return;
     action();
   });
 }
@@ -607,7 +609,7 @@ function advanceCallNumberIntro() {
 
 const sortRounds = [
   {
-    instruction:'先依第一行的分類號，從小到大排好（按住書卡，拖到想放的位置）。',
+    instruction:'先依第一行的分類號，從小到大排好。',
     hint:'這一輪先比較分類號；小數點後只有一位，作者號暫時不用比。',
     books:[
       {id:'a',classification:'012.4',author:'527',barcode:'0011234'},
@@ -692,9 +694,8 @@ function renderSortRound() {
   sortDrag = null;
   sortLocked = false;
   $('#sortPassStamp').dataset.round = String(sortRoundIndex + 1);
-  $('#sortInstruction').textContent = sortRoundIndex === 0 ? round.instruction : '';
-  if (sortRoundIndex === 0) $('#sortInstruction').classList.remove('hidden');
-  else $('#sortInstruction').classList.add('hidden');
+  $('#sortInstruction').textContent = sortRounds[0].instruction;
+  $('#sortInstruction').classList.remove('hidden');
   $('#sortFeedback').textContent = '';
   $('#sortPassStamp').classList.remove('visible');
   $('#checkSort').classList.remove('hidden');
@@ -821,7 +822,8 @@ let endingStep = 0;
 function startNewBooksMission() {
   $('#newBookTitle').value = '';
   $('#newBookFeedback').textContent = '';
-  show('newBooksIntro');
+  prepareChodaScenes();
+  newBooksBackgroundReady.then(() => show('newBooksIntro'));
 }
 
 function completeNewBookMission(event) {

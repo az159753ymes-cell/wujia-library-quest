@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#211b48">
   <link rel="preload" as="image" href="assets/library-entrance-night.webp" fetchpriority="high">
   <title>五誥棧圖書館｜午夜飛書事件</title>
-  <link rel="stylesheet" href="styles.css?v=puzzle-touch-20261207">
-  <script src="script.js?v=puzzle-touch-20261207" defer></script>
+  <link rel="stylesheet" href="styles.css?v=sort-video-20261207">
+  <script src="script.js?v=sort-video-20261207" defer></script>
 </head>
 <body>
   <main id="app" data-screen="entrance" data-replay-ready="false">
@@ -128,11 +128,11 @@
     </section>
 
     <section class="screen" id="sortLesson" aria-label="任務二教學影片">
-      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><video id="sortVideo" controls playsinline muted preload="metadata" poster="assets/sort-lesson-poster.webp" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><button class="primary" id="startSortGame" type="button">開始排序挑戰</button></div>
+      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><video id="sortVideo" playsinline webkit-playsinline muted disablepictureinpicture disableremoteplayback preload="auto" poster="assets/sort-lesson-poster.webp" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><button class="primary" id="startSortGame" type="button">開始排序挑戰</button></div>
     </section>
 
     <section class="screen" id="sortGame" aria-labelledby="sortGameTitle">
-      <div class="sort-game-card paper"><div class="sort-heading"><h2 id="sortGameTitle">書架秩序戰</h2><span class="sort-pass-stamp" id="sortPassStamp" aria-hidden="true">通過</span></div><p id="sortInstruction">先依第一行的分類號，從小到大排好（按住書卡，拖到想放的位置）。</p><div class="sort-shelf" id="sortShelf" aria-label="待排序的書籍"></div><div class="sort-result-row"><p class="sort-feedback" id="sortFeedback" role="status" aria-live="polite"></p><div class="sort-actions"><button class="primary" id="checkSort" type="button">確認順序</button><button class="secondary hidden" id="nextSort" type="button">下一輪</button></div></div></div>
+      <div class="sort-game-card paper"><div class="sort-heading"><h2 id="sortGameTitle">書架秩序戰</h2><span class="sort-pass-stamp" id="sortPassStamp" aria-hidden="true">通過</span></div><p id="sortInstruction">先依第一行的分類號，從小到大排好。</p><div class="sort-shelf" id="sortShelf" aria-label="待排序的書籍"></div><div class="sort-result-row"><p class="sort-feedback" id="sortFeedback" role="status" aria-live="polite"></p><div class="sort-actions"><button class="primary" id="checkSort" type="button">確認順序</button><button class="secondary hidden" id="nextSort" type="button">下一輪</button></div></div></div>
     </section>
 
     <section class="screen" id="newBooksIntro" aria-labelledby="newBooksIntroTitle">
