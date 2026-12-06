@@ -378,23 +378,13 @@
 #reward.active{min-height:100svh}
 #reward .puzzle-message{position:absolute;width:1px;height:1px;min-height:0;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .puzzle-piece.dragging{z-index:10;cursor:grabbing;transition:none}
-.puzzle-workspace{display:grid;grid-template-columns:minmax(0,345px) 96px;align-items:center;justify-content:center;gap:20px;width:min(100%,461px);margin:15px auto 4px}
-.puzzle-workspace .puzzle-board{width:100%;margin:0}
-.puzzle-workspace .puzzle-tray{display:grid;grid-auto-rows:90px;align-content:center;justify-items:center;gap:12px;height:100%;min-height:0;margin:0}
-.puzzle-workspace .puzzle-tray:empty{display:none}
-.puzzle-workspace:has(.puzzle-tray:empty){grid-template-columns:minmax(0,345px);width:min(100%,345px)}
-.puzzle-workspace .puzzle-piece{display:grid;place-items:center}
-@media(max-width:720px){.puzzle-workspace{grid-template-columns:minmax(0,285px) 76px;gap:10px;width:min(100%,371px)}.puzzle-workspace .puzzle-tray{grid-auto-rows:72px;gap:8px}.puzzle-workspace:has(.puzzle-tray:empty){grid-template-columns:minmax(0,285px);width:min(100%,285px)}}
-@media (min-width:721px) and (max-height:760px){
-  .reward-card{padding:16px 28px}
-  .reward-card h2{font-size:32px;margin-bottom:4px}
-  .puzzle-workspace{grid-template-columns:minmax(0,250px) 70px;gap:12px;width:min(100%,332px);margin:5px auto 0}
-  .puzzle-workspace:has(.puzzle-tray:empty){grid-template-columns:minmax(0,250px);width:min(100%,250px)}
-  .puzzle-message{min-height:24px;margin:0 auto 3px;font-size:14px!important}
-  .puzzle-workspace .puzzle-tray{grid-auto-rows:66px;gap:8px}
-  .puzzle-piece{width:66px;height:66px}
-  .reward-card #nextMission,.reward-card #nextMission3,.reward-card #finishStory{margin:6px auto}
-}
+#reward.active{align-items:center;justify-content:center}
+#reward .reward-card{width:fit-content;max-width:100%;margin:auto;padding:clamp(12px,2vw,24px)}
+.puzzle-workspace{--puzzle-board-size:min(345px,48svh,calc(100vw - 80px));display:grid;grid-template-columns:var(--puzzle-board-size);grid-template-rows:auto auto;justify-content:center;align-items:center;gap:12px;width:var(--puzzle-board-size);margin:0}
+.puzzle-workspace .puzzle-board{grid-column:1;grid-row:1;width:100%;margin:0}
+.puzzle-workspace .puzzle-tray{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:6px;width:100%;height:clamp(60px,12svh,90px);min-height:0;margin:0}
+.puzzle-workspace .puzzle-piece{display:grid;place-items:center;width:min(90px,100%);height:clamp(60px,12svh,90px)}
+.puzzle-workspace .puzzle-piece.placed{visibility:hidden;pointer-events:none}
 #ending{height:calc(100svh - 72px);min-height:0;overflow:hidden;isolation:isolate;background:none}
 #ending::before{content:"";position:absolute;inset:-8px;z-index:-1;background:linear-gradient(90deg,#10383b4d,#10383b14),url('assets/school-library-night-v2.webp') center/cover no-repeat;filter:blur(5px);pointer-events:none}
 #ending .ending-stage{position:relative;width:100%;height:100%;min-height:0}
@@ -441,11 +431,6 @@ button{touch-action:manipulation}
 @media(max-width:900px){#ending [data-phase="librarian"] .ending-dialogue{width:min(58vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:42%}}
 @media(max-width:600px){#ending [data-phase="librarian"] .ending-dialogue{top:2%;width:min(88vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:37%}}
 
-/* 拼圖標題只對齊九宮格，待放拼圖片維持右側置中。 */
-.puzzle-workspace #rewardTitle{grid-column:1;grid-row:1;margin:0 0 8px;text-align:center}
-.puzzle-workspace .puzzle-board{grid-column:1;grid-row:2}
-.puzzle-workspace .puzzle-tray{grid-column:2;grid-row:1 / 3}
-
 /* 排序提示和操作按鈕並排，整張卡片在平板高度內呈現。 */
 #sortGame .sort-result-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:12px;min-height:60px}
 #sortGame .sort-feedback{min-height:0;margin:0;font-size:clamp(16px,1.6vw,21px);line-height:1.5}
@@ -460,3 +445,44 @@ button{touch-action:manipulation}
   #app .screen.active{overflow-y:hidden;overscroll-behavior:none}
   #sortGame .sort-shelf{touch-action:pan-x}
 }
+
+/* 館員緩緩現身；出場末幀與第一段對話的角色尺寸及站位相同。 */
+#arrival.active{display:block;height:calc(100svh - 72px);min-height:500px;padding:0;overflow:hidden;background:url('assets/school-library-night-v2.webp') center/cover no-repeat}
+#arrival .arrival-stage{position:relative;width:100%;height:100%;overflow:hidden}
+#arrival .arrival-scene-shade{position:absolute;inset:0;z-index:0;pointer-events:none;backdrop-filter:blur(3px) saturate(.95);-webkit-backdrop-filter:blur(3px) saturate(.95);background:linear-gradient(0deg,rgba(12,34,34,.32),transparent 47%),linear-gradient(90deg,rgba(15,34,34,.08),transparent 35%,transparent 65%,rgba(15,34,34,.08))}
+#arrival .arrival-librarian,#arrival .arrival-student{position:absolute;z-index:2;bottom:-7vh;height:75vh;width:auto;max-width:none;object-fit:contain;pointer-events:none}
+#arrival .arrival-librarian{left:clamp(-78px,-1.4vw,-18px);opacity:0;transform:translateX(-3vw) scale(1.02);filter:drop-shadow(10px 14px 8px rgba(11,28,27,.42))}
+#arrival .arrival-student{right:clamp(-78px,-1.4vw,-18px);transform:translateX(3%);filter:brightness(.8) drop-shadow(8px 13px 7px rgba(11,28,27,.38))}
+#arrival .arrival-stage.entering .arrival-librarian{animation:librarian-enter 2.2s ease-out both}
+@keyframes librarian-enter{from{opacity:0;transform:translateX(-3vw) scale(1.02)}to{opacity:1;transform:translateX(0) scale(1.02)}}
+@media(max-width:900px){#arrival.active{height:calc(100svh - 72px)}#arrival .arrival-librarian,#arrival .arrival-student{height:54vh;bottom:15vh}#arrival .arrival-librarian{left:-6vw}#arrival .arrival-student{right:-6vw}}
+@media(max-width:600px){#arrival.active{height:calc(100svh - 60px);min-height:550px}#arrival .arrival-librarian,#arrival .arrival-student{height:45vh;bottom:19vh}#arrival .arrival-librarian{left:-19vw}#arrival .arrival-student{right:-19vw}}
+@media(prefers-reduced-motion:reduce){#arrival .arrival-stage.entering .arrival-librarian{animation:none;opacity:1;transform:scale(1.02)}}
+
+/* 頂欄只在門口及休館結束後顯示；畫面依實際可視高度配置。 */
+#app{height:100svh;height:100dvh;min-height:0;--header-height:calc(72px + env(safe-area-inset-top,0px))}
+#app .topbar{display:none;height:var(--header-height);min-height:var(--header-height);padding-top:env(safe-area-inset-top,0px);overflow:visible}
+#app[data-screen="entrance"] .topbar,#app[data-screen="ending"][data-replay-ready="true"] .topbar{display:flex}
+#app .topbar .brand{min-height:1.4em;line-height:1.4;align-self:center}
+#app .screen.active{height:100%;min-height:0;max-height:100%}
+#app[data-screen="entrance"] #entrance.active,#app[data-screen="ending"][data-replay-ready="true"] #ending.active{height:calc(100% - var(--header-height))}
+@media(max-width:720px){#app{--header-height:calc(60px + env(safe-area-inset-top,0px))}}
+@media(any-pointer:coarse){html,body{height:100%;overflow:hidden;overscroll-behavior:none}#app{touch-action:pan-x}#app .screen.active{overflow-y:hidden;overscroll-behavior:none}}
+
+/* 館員現身完畢後，學生才淡入同一個對話站位。 */
+#arrival .arrival-student{opacity:0}
+#arrival .arrival-stage.entering .arrival-student{animation:student-enter .7s ease-out 2.2s both}
+@keyframes student-enter{from{opacity:0;transform:translateX(3%)}to{opacity:1;transform:translateX(3%)}}
+@media(prefers-reduced-motion:reduce){#arrival .arrival-stage.entering .arrival-student{animation:none;opacity:1}}
+
+/* 對話框依每段文字縮放，四角等圓，尖角另外指向說話者。 */
+#story .story-dialogue,#story[data-speaker="student"] .story-dialogue{box-sizing:border-box;width:max-content;max-width:min(54vw,680px);padding:18px 1em 20px;border-radius:28px;font-size:clamp(18px,1.55vw,23px)}
+#story .story-dialogue::after{content:'';width:22px;height:22px;left:-12px;right:auto;top:48%;background:#fffdf4;border:0;border-left:3px solid #45655d;border-bottom:3px solid #45655d;transform:rotate(45deg)}
+#story[data-speaker="student"] .story-dialogue::after{left:auto;right:-12px;top:48%;background:#f2faf8;border:0;border-top:3px solid #426777;border-right:3px solid #426777;transform:rotate(45deg)}
+@media(max-width:900px){
+  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{width:max-content;max-width:min(62vw,560px);padding:16px 1em 18px}
+  #story .story-dialogue::after{left:12%;right:auto;top:-12px;border:0;border-left:3px solid #45655d;border-top:3px solid #45655d;transform:rotate(45deg)}
+  #story[data-speaker="student"] .story-dialogue::after{left:auto;right:12%;top:-12px;border:0;border-right:3px solid #426777;border-top:3px solid #426777;transform:rotate(45deg)}
+}
+@media(max-width:600px){#story .story-dialogue,#story[data-speaker="student"] .story-dialogue{max-width:92vw;padding:13px 1em 15px}}
+@media(min-width:601px) and (max-width:900px) and (max-height:950px) and (orientation:portrait){#story .story-figure{bottom:19vh}#story .story-dialogue,#story[data-speaker="student"] .story-dialogue{bottom:2vh}}

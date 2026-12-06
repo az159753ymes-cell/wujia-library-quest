@@ -34,7 +34,8 @@ const introBlock = script.slice(script.indexOf('const callNumberIntro = ['),scri
 vm.runInContext(introBlock,context);
 vm.runInContext('startCallNumberIntro()',context);
 assert.equal(shown,'sortIntro');
-assert.equal(nodes.sortIntroNext.focused,true);
+assert.match(script,/bindSortTap\(\$\('#sortIntroNext'\), advanceCallNumberIntro\)/);
+assert.notEqual(nodes.sortIntroNext.focused,true);
 assert.equal(nodes.sortIntroProgress.textContent,'1／7');
 assert.equal(fields[0].classes.has('spotlight'),true);
 assert.match(nodes.sortIntroText.textContent,/R 是特藏號/);

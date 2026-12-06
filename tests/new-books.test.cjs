@@ -27,6 +27,7 @@ const nodes = {
   endingTitle: {textContent:''},
   endingNext: {textContent:'',hidden:false,classList:{toggle(name,hidden){this.hidden=hidden;}}},
   brandRestart: {disabled:true},
+  app: {dataset:{replayReady:'false'}},
 };
 let rewarded = 0;
 let shown = '';
@@ -62,4 +63,5 @@ assert.equal(nodes.endingStage.dataset.phase, 'librarian');
 assert.equal(nodes.endingBook.innerHTML, '要休館了，請把平板拿給<strong class="librarian-name">藍琳老師</strong>檢查！');
 assert.equal(nodes.endingNext.classList.hidden, true);
 assert.equal(nodes.brandRestart.disabled, false);
+assert.equal(nodes.app.dataset.replayReady, 'true');
 console.log('PASS: mission three and three-step finale with observed title');

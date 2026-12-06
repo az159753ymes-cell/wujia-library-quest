@@ -30,9 +30,10 @@ class Element {
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-assert.match(html, /class="puzzle-workspace"><h2 id="rewardTitle">取得三片拼圖！<\/h2><div class="puzzle-board"/);
+assert.match(html, /id="reward" aria-label="拼圖獎勵"[\s\S]*class="puzzle-workspace"><div class="puzzle-board"/);
+assert.doesNotMatch(html, /取得三片拼圖！/);
 const block = source.slice(source.indexOf('let selectedPiece = null;'));
-const nodes = {puzzleBoard: new Element(), puzzleTray: new Element(), puzzleMessage: new Element(), rewardTitle: new Element()};
+const nodes = {puzzleBoard: new Element(), puzzleTray: new Element(), puzzleMessage: new Element()};
 const all = selector => {
   if (selector === '.puzzle-piece') return nodes.puzzleTray.children;
   if (selector === '.puzzle-slot.placed') return nodes.puzzleBoard.children.filter(el => el.classList.contains('placed'));
@@ -78,9 +79,9 @@ for (const piece of pieces) {
   vm.runInContext(`placePiece(${piece.dataset.index})`, context);
 }
 assert.equal(all('.puzzle-slot.placed').length, 3);
-assert.equal(nodes.puzzleTray.children.length, 0);
+assert.equal(nodes.puzzleTray.children.length, 3);
+assert.ok(nodes.puzzleTray.children.every(piece => piece.classList.contains('placed')));
 assert.equal(nodes.puzzleMessage.textContent, '');
-assert.equal(nodes.rewardTitle.textContent, '取得三片拼圖！');
 assert.equal(typeof pendingAdvance, 'function');
 pendingAdvance();
 assert.deepEqual(visits, ['sortIntro']);
@@ -89,7 +90,6 @@ assert.equal(nodes.puzzleBoard.children.length, 9);
 assert.equal(nodes.puzzleTray.children.length, 3);
 assert.equal(all('.puzzle-slot.placed').length, 3);
 assert.equal(vm.runInContext('awardedPieces.size', context), 6);
-assert.equal(nodes.rewardTitle.textContent, '取得三片拼圖！');
 for (const piece of [...nodes.puzzleTray.children]) {
   piece.events.click();
   vm.runInContext(`placePiece(${piece.dataset.index})`, context);
@@ -107,7 +107,6 @@ for (const piece of [...nodes.puzzleTray.children]) {
   vm.runInContext(`placePiece(${piece.dataset.index})`, context);
 }
 assert.equal(all('.puzzle-slot.placed').length, 9);
-assert.equal(nodes.rewardTitle.textContent, '取得三片拼圖！');
 pendingAdvance();
 assert.deepEqual(visits, ['sortIntro','newBooksIntro','ending']);
 console.log('PASS: random rewards preserve placed pieces across all three missions, reaching 9 of 9');

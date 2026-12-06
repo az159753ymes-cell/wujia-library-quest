@@ -27,8 +27,8 @@ const BOOK_BANK = {
 };
 
 const $ = selector => document.querySelector(selector);
-const screens = ['entrance','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
-const chapterNames = { entrance:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'22 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
+const screens = ['entrance','arrival','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
+const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'22 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
 let gameTimer = null;
 let gameStart = 0;
 let ambushed = false;
@@ -83,9 +83,7 @@ function renderOpening() {
   $('#story').dataset.speaker = line.side;
   $('#storySpeaker').textContent = line.speaker;
   $('#storyTitle').textContent = line.title;
-  $('#storyText').textContent = openingIndex === 4
-    ? line.text.replace(/([。！])\s*(?=\S)/g,'$1\n')
-    : line.text;
+  $('#storyText').textContent = line.text.replace(/([。！])\s*(?=\S)/g,'$1\n');
   $('#storyProgress').textContent = `${openingIndex + 1}／${openingLines.length}`;
   $('#storyNext').classList.toggle('hidden', openingIndex === openingLines.length - 1);
   $('#storyReply').classList.toggle('hidden', openingIndex !== openingLines.length - 1);
@@ -98,6 +96,7 @@ function advanceOpening() {
 }
 
 function show(id) {
+  $('#app').dataset.screen = id;
   if (id === 'rules' || id === 'game') prepareChodaScenes();
   if (sortLessonAutoplayTimer !== null) {
     window.clearTimeout(sortLessonAutoplayTimer);
@@ -125,11 +124,16 @@ function enterLibrary() {
   prepareChodaScenes();
   introPlaying = true;
   $('#enterLibrary').disabled = true;
+  $('#app').dataset.screen = 'arrival';
   $('#entranceStage').classList.add('departing');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.setTimeout(() => {
-    show('story');
-    $('#storyNext').focus();
+    show('arrival');
+    $('#arrivalStage').classList.add('entering');
+    window.setTimeout(() => {
+      show('story');
+      $('#storyNext').focus();
+    }, reducedMotion ? 300 : 3000);
   }, reducedMotion ? 100 : 700);
 }
 
@@ -141,7 +145,7 @@ $('#dialogueNext').addEventListener('click', nextDialogue);
 $('#startMission').addEventListener('click', startMission);
 $('#quizForm').addEventListener('submit', checkAnswer);
 $('#nextQuestion').addEventListener('click', nextQuestion);
-$('#sortIntroNext').addEventListener('click', advanceCallNumberIntro);
+bindSortTap($('#sortIntroNext'), advanceCallNumberIntro);
 $('#startSortGame').addEventListener('click', startSortGame);
 function bindSortTap(button, action) {
   let touchStart = null;
@@ -578,7 +582,6 @@ function startCallNumberIntro() {
   callNumberIntroIndex = 0;
   renderCallNumberIntro();
   show('sortIntro');
-  $('#sortIntroNext').focus();
 }
 
 function renderCallNumberIntro() {
@@ -865,6 +868,7 @@ function renderEnding() {
   }
   next.classList.toggle('hidden', endingStep === 2);
   $('#brandRestart').disabled = endingStep !== 2;
+  $('#app').dataset.replayReady = String(endingStep === 2);
 }
 
 function advanceEnding() {
@@ -950,7 +954,6 @@ function renderPuzzleBoard() {
   const tray = $('#puzzleTray');
   board.replaceChildren();
   tray.replaceChildren();
-  $('#rewardTitle').textContent = '取得三片拼圖！';
   board.setAttribute('aria-label',`九片拼圖的拼圖板，目前已取得 ${puzzleStage*3} 片`);
   tray.setAttribute('aria-label',`已取得、尚未放好的拼圖`);
   $('#puzzleMessage').textContent = '點選拼圖，或拖到九宮格的正確位置。';
@@ -1038,7 +1041,13 @@ function placePiece(index) {
   slot.classList.add('placed');
   slot.innerHTML = pieceSvg(index);
   placedPieces.add(index);
-  document.querySelector(`.puzzle-piece[data-index="${index}"]`)?.remove();
+  const usedPiece = document.querySelector(`.puzzle-piece[data-index="${index}"]`);
+  if (usedPiece) {
+    usedPiece.classList.remove('selected');
+    usedPiece.classList.add('placed');
+    usedPiece.disabled = true;
+    usedPiece.setAttribute('aria-hidden','true');
+  }
   selectedPiece = null;
   const count = placedPieces.size;
   const goal = puzzleStage * 3;
