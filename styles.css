@@ -297,12 +297,12 @@
 
 /* 任務二：離線教學影片與觸控式索書號排序。 */
 #sortIntro{position:relative;height:calc(100svh - 72px);min-height:0;overflow-y:auto;isolation:isolate;padding:clamp(12px,2vw,24px);background:#243a38}
-#sortIntro::before{content:'';position:absolute;inset:-6px;z-index:-1;background:linear-gradient(90deg,#17312e8c,#17312e44),url('assets/school-library-night-v2.webp') center/cover no-repeat;filter:blur(3px) brightness(.83);pointer-events:none}
+#sortIntro::before{content:'';position:absolute;inset:-6px;z-index:-1;background:linear-gradient(90deg,#17312e8c,#17312e44),var(--bg-school-library,url('assets/school-library-night-v2.webp')) center/cover no-repeat;filter:blur(3px) brightness(.83);pointer-events:none}
 .sort-intro-stage{display:grid;grid-template-columns:minmax(84px,14%) minmax(0,880px) minmax(84px,14%);justify-content:center;align-items:end;gap:clamp(4px,1vw,18px);width:min(100%,1340px);min-height:100%;margin:auto}
 .sort-intro-choda,.sort-intro-student{display:block;max-width:100%;max-height:min(59svh,470px);object-fit:contain;object-position:bottom;filter:drop-shadow(3px 7px 5px #0b1a1b88)}
 .sort-intro-panel{display:grid;grid-template-columns:minmax(120px,31%) minmax(0,1fr);align-items:center;gap:clamp(12px,2.2vw,28px);width:100%;min-height:clamp(360px,70svh,540px);margin:auto 0;padding:clamp(18px,2.4vw,32px);border:4px solid #b58ed7;border-radius:25px;box-shadow:0 14px 30px #12162b88;background:#fff9eb}
 .sort-intro-visual{display:flex;justify-content:center;align-items:center;min-width:0;height:100%}
-.sort-intro-spine{position:relative;flex:none;height:clamp(300px,60svh,480px);aspect-ratio:724/2176;background:url('assets/call-number-spine.webp') center/contain no-repeat;filter:drop-shadow(5px 9px 7px #26352355)}
+.sort-intro-spine{position:relative;flex:none;height:clamp(300px,60svh,480px);aspect-ratio:724/2176;background:var(--bg-call-spine,url('assets/call-number-spine.webp')) center/contain no-repeat;filter:drop-shadow(5px 9px 7px #26352355)}
 .sort-intro-spine-lines{position:absolute;top:24%;right:18%;bottom:13%;left:18%;display:grid;grid-template-rows:repeat(7,1fr);align-items:center;text-align:center;color:#233442;font-size:clamp(17px,1.9vw,24px);font-weight:900;font-variant-numeric:tabular-nums}
 .sort-intro-spine-lines span{display:grid;place-items:center;min-height:26px;border-radius:7px;transition:background .2s,box-shadow .2s,transform .2s}
 .sort-intro-spine-lines .spotlight{background:#ffdf57d9;box-shadow:0 0 0 3px #fff9d5,0 0 12px #ffce46;transform:scale(1.1)}
@@ -314,8 +314,9 @@
 .sort-intro-speech button{align-self:flex-end;margin-top:20px;font-size:clamp(19px,1.8vw,23px);padding:12px 26px}
 @media(max-width:720px){#sortIntro{height:calc(100svh - 60px)}.sort-intro-stage{grid-template-columns:minmax(65px,12%) minmax(0,1fr) minmax(65px,12%)}.sort-intro-panel{grid-template-columns:minmax(100px,32%) minmax(0,1fr)}.sort-intro-spine{height:clamp(280px,51svh,390px)}.sort-intro-speech p{min-height:120px}}
 @media(max-width:560px){.sort-intro-stage{grid-template-columns:1fr 1fr;align-items:end;align-content:start;gap:6px}.sort-intro-choda,.sort-intro-student{grid-row:1;height:115px;max-height:115px}.sort-intro-choda{justify-self:start}.sort-intro-student{justify-self:end}.sort-intro-panel{grid-column:1/-1;grid-row:2;grid-template-columns:115px minmax(0,1fr);min-height:0;padding:14px;gap:8px}.sort-intro-spine{height:310px}.sort-intro-spine-lines{font-size:13px}.sort-intro-speech h2{margin:7px 0 12px;font-size:24px}.sort-intro-speech p{min-height:0;font-size:16px;line-height:1.55}.sort-intro-speech button{margin-top:10px;padding:10px 12px;font-size:15px}}
-#sortLesson,#sortGame{height:calc(100svh - 72px);min-height:0;overflow-y:auto;background:linear-gradient(90deg,#071b29b3,#071b296e),url('assets/choda-task-aisle.webp') center/cover no-repeat}
-#sortLesson .sort-lesson-card,#sortGame .sort-game-card{width:min(100%,1000px);margin:auto;padding:clamp(22px,3.5vw,42px)}
+#sortLesson,#sortGame{height:calc(100svh - 72px);min-height:0;overflow-y:auto;background:linear-gradient(90deg,#071b29b3,#071b296e),var(--bg-choda-aisle,url('assets/choda-task-aisle.webp')) center/cover no-repeat}
+#sortLesson .sort-lesson-card{width:min(96%,1160px);margin:auto;padding:clamp(14px,2vw,26px)}
+#sortGame .sort-game-card{width:min(100%,1000px);margin:auto;padding:clamp(22px,3.5vw,42px)}
 #sortGame .sort-game-card{position:relative}
 #sortLesson .sort-lesson-card{text-align:left}
 #sortLesson .sort-lesson-card p{margin-bottom:14px}
@@ -324,9 +325,10 @@
 .sort-pass-stamp{position:absolute;top:14px;right:20px;display:grid;place-items:center;width:96px;height:96px;border:6px double #b43d5a;border-radius:50%;color:#b43d5a;font-size:33px;font-weight:900;letter-spacing:.08em;transform:rotate(-13deg) scale(.5);opacity:0;transition:transform .25s,opacity .25s}
 .sort-pass-stamp.visible{transform:rotate(-13deg) scale(1);opacity:1}
 .sort-pass-stamp{top:calc(14px + 1cm);right:calc(20px + 1cm)}
-#sortVideo{display:block;width:min(100%,810px,85svh);max-height:48svh;aspect-ratio:16/9;margin:18px auto;border:4px solid #b991d6;border-radius:18px;background:#102534;box-shadow:0 10px 25px #160b3180}
+#sortVideo{display:block;width:min(100%,1060px,calc((var(--visible-height,100svh) - 165px) * 16 / 9));max-height:calc(var(--visible-height,100svh) - 165px);aspect-ratio:16/9;margin:10px auto 12px;border:4px solid #b991d6;border-radius:18px;background:#102534;box-shadow:0 10px 25px #160b3180}
 #sortLesson .sort-lesson-note{font-weight:800;color:#4d3974;text-align:center}
-#sortLesson #startSortGame{display:block;margin:5px 0 0 auto}
+#sortLesson #startSortGame{display:block;margin:6px 0 0 auto;transition:opacity .35s ease}
+#sortLesson #startSortGame.waiting-video{visibility:hidden;opacity:0;pointer-events:none}
 #sortGame .sort-instruction{margin-bottom:18px}
 .sort-shelf{display:flex;gap:12px;align-items:stretch;width:100%;min-height:310px;overflow-x:auto;padding:16px;border:4px solid #71508e;border-radius:16px;background:linear-gradient(180deg,#d6b78c,#9a7049 91%,#674227 91%);scrollbar-color:#8759ba #e8d0aa}
 .sort-book{position:relative;display:flex;flex:1 0 0;min-width:0;flex-direction:column;align-items:center;gap:8px;min-height:268px;padding:18px 5px 12px;border:5px solid #724390;border-radius:8px 8px 4px 4px;background:#fffef7;color:#221b38;box-shadow:5px 5px 0 #48295f88;touch-action:none;user-select:none;cursor:grab;transition:transform .15s,box-shadow .15s}
@@ -346,16 +348,16 @@
 .reward-card .mission-teaser{margin:10px 0;color:#5a347d;font-weight:800}
 @media(max-width:720px){#sortLesson,#sortGame{height:calc(100svh - 60px)}}
 @media(max-width:600px){#sortLesson .sort-lesson-card,#sortGame .sort-game-card{padding:20px}#sortLesson .sort-lesson-card h2,#sortGame .sort-game-card h2{font-size:28px}.sort-shelf{min-height:260px;gap:6px;padding:8px}.sort-book{flex:0 0 125px;min-height:232px}.sort-classification{font-size:25px}.sort-author{font-size:24px}.sort-pass-stamp{width:76px;height:76px;font-size:27px}}
-@media(max-height:700px){#sortLesson .sort-lesson-card,#sortGame .sort-game-card{padding:18px}.sort-shelf{min-height:246px}.sort-book{min-height:218px}#sortVideo{margin:10px auto;max-height:42svh}}
+@media(max-height:700px){#sortLesson .sort-lesson-card{padding:12px 18px}#sortGame .sort-game-card{padding:18px}.sort-shelf{min-height:246px}.sort-book{min-height:218px}#sortVideo{margin:8px auto 10px;width:min(100%,1060px,calc((var(--visible-height,100svh) - 150px) * 16 / 9));max-height:calc(var(--visible-height,100svh) - 150px)}}
 
 /* 巧達站在書箱旁，視線與掀箱動作連在一起。 */
 #game .return-zone .choda-ambush{left:auto;right:calc(50% + clamp(70px,9vw,100px) + 12px);top:auto;bottom:0;align-items:flex-end;z-index:8}
 @media(max-width:600px){#game .return-zone .choda-ambush{left:auto;right:calc(50% + 45px);bottom:2px}#game .return-zone .choda-ambush img{height:min(21vh,130px)}#game .return-zone .choda-ambush span{max-width:145px;padding:5px 8px;font-size:12px;line-height:1.3}}
 
 /* 任務三：看得見新書陳列區，但書名須由學生到現場尋找。 */
-#newBooksIntro,#newBooksGame{height:calc(100svh - 72px);min-height:0;overflow-y:auto;background:linear-gradient(90deg,#122c2845,#122c2815),url('assets/new-books-display.webp') center/cover no-repeat}
+#newBooksIntro,#newBooksGame{height:calc(100svh - 72px);min-height:0;overflow-y:auto;background:linear-gradient(90deg,#122c2845,#122c2815),var(--bg-new-books,url('assets/new-books-display.webp')) center/cover no-repeat}
 #newBooksIntro{position:relative;isolation:isolate;background:none}
-#newBooksIntro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#122c2830,#122c2810),url('assets/new-books-display.webp') center/cover no-repeat;filter:blur(3px)}
+#newBooksIntro::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#122c2830,#122c2810),var(--bg-new-books,url('assets/new-books-display.webp')) center/cover no-repeat;filter:blur(3px)}
 #newBooksIntro .new-books-stage{position:relative;display:grid;grid-template-columns:minmax(120px,1fr) minmax(390px,680px) minmax(120px,1fr);align-items:end;gap:clamp(8px,2vw,26px);width:100%;min-height:100%;margin:auto}
 #newBooksIntro .new-books-stage>img{display:block;width:100%;max-height:min(70vh,540px);object-fit:contain;object-position:bottom;filter:drop-shadow(5px 10px 8px #1b173e88)}
 #newBooksIntro .new-books-dialogue{align-self:center;padding:clamp(24px,3vw,40px);background:#fff9eaf2}
@@ -384,7 +386,7 @@
 .puzzle-workspace .puzzle-piece{display:grid;place-items:center;width:min(90px,100%);height:clamp(60px,12svh,90px)}
 .puzzle-workspace .puzzle-piece.placed{visibility:hidden;pointer-events:none}
 #ending{height:calc(100svh - 72px);min-height:0;overflow:hidden;isolation:isolate;background:none}
-#ending::before{content:"";position:absolute;inset:-8px;z-index:-1;background:linear-gradient(90deg,#10383b4d,#10383b14),url('assets/school-library-night-v2.webp') center/cover no-repeat;filter:blur(5px);pointer-events:none}
+#ending::before{content:"";position:absolute;inset:-8px;z-index:-1;background:linear-gradient(90deg,#10383b4d,#10383b14),var(--bg-school-library,url('assets/school-library-night-v2.webp')) center/cover no-repeat;filter:blur(5px);pointer-events:none}
 #ending .ending-stage{position:relative;width:100%;height:100%;min-height:0}
 #ending .ending-stage>img{position:absolute;bottom:-1%;max-height:73%;width:auto;object-fit:contain;filter:drop-shadow(5px 10px 6px #1b173e77);transition:opacity .8s ease,transform .8s ease}
 #ending .ending-choda{left:3%;height:68%}

@@ -69,20 +69,33 @@ const chodaSceneImages = [];
 let newBooksBackgroundReady = Promise.resolve();
 let snackDataUrlPromise = null;
 
-function prepareSnackDataUrl() {
-  if (snackDataUrlPromise || typeof fetch !== 'function' || typeof FileReader !== 'function') return;
-  snackDataUrlPromise = fetch('assets/snack.webp')
+function fetchAsDataUrl(src) {
+  if (typeof fetch !== 'function' || typeof FileReader !== 'function') return Promise.resolve(null);
+  return fetch(src)
     .then(response => response.ok ? response.blob() : null)
     .then(blob => blob ? new Promise(resolve => {
       const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') window.__snackImageHref = reader.result;
-        resolve();
-      };
-      reader.onerror = () => resolve();
+      reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+      reader.onerror = () => resolve(null);
       reader.readAsDataURL(blob);
     }) : null)
-    .catch(() => {});
+    .catch(() => null);
+}
+
+function prepareSnackDataUrl() {
+  if (snackDataUrlPromise) return snackDataUrlPromise;
+  snackDataUrlPromise = fetchAsDataUrl('assets/snack.webp').then(url => {
+    if (url) window.__snackImageHref = url;
+  });
+  return snackDataUrlPromise;
+}
+
+function inlineBackgroundVar(cssVar, src) {
+  return fetchAsDataUrl(src).then(url => {
+    if (url && typeof document !== 'undefined') {
+      document.documentElement.style.setProperty(cssVar, `url("${url}")`);
+    }
+  });
 }
 
 function warmDomImage(src) {
@@ -107,6 +120,13 @@ function prepareChodaScenes() {
   if (chodaScenesPrepared) return;
   chodaScenesPrepared = true;
   prepareSnackDataUrl();
+  const bgInlineJobs = [
+    ['--bg-school-library', 'assets/school-library-night-v2.webp'],
+    ['--bg-call-spine', 'assets/call-number-spine.webp'],
+    ['--bg-choda-aisle', 'assets/choda-task-aisle.webp'],
+    ['--bg-choda-night', 'assets/choda-library-night.webp'],
+    ['--bg-new-books', 'assets/new-books-display.webp']
+  ].map(([cssVar, src]) => inlineBackgroundVar(cssVar, src));
   const sceneAssets = [
     'assets/school-library-night-v2.webp','assets/librarian-cutout.webp','assets/student-cutout-v5.webp',
     'assets/choda-library-night.webp','assets/choda-task-aisle.webp','assets/new-books-display.webp',
@@ -119,8 +139,8 @@ function prepareChodaScenes() {
     if (src === 'assets/new-books-display.webp') newBooksBackgroundReady = decoded;
     return decoded;
   });
-  // 等主要場景與角色圖解碼完畢，再於背景預載 20 本書封與第二關教學影片，不卡住前期畫面。
-  Promise.all(allDecoded).then(() => {
+  // 等主要場景與角色圖解碼及內嵌完畢，再於背景預載 20 本書封與第二關教學影片，不卡住前期畫面。
+  Promise.all([...allDecoded, ...bgInlineJobs]).then(() => {
     for (const book of [...BOOK_BANK.easy, ...BOOK_BANK.hard]) {
       preloadBookCover(book);
     }
@@ -177,12 +197,21 @@ function show(id) {
   window.scrollTo(0, 0);
   if (id === 'sortLesson') {
     const video = $('#sortVideo');
+    const startBtn = $('#startSortGame');
+    startBtn.classList.add('waiting-video');
+    startBtn.disabled = true;
+    const revealStartBtn = () => {
+      startBtn.classList.remove('waiting-video');
+      startBtn.disabled = false;
+    };
+    video.onended = revealStartBtn;
+    video.onerror = revealStartBtn;
     video.pause();
     video.currentTime = 0;
     sortLessonAutoplayTimer = window.setTimeout(() => {
       sortLessonAutoplayTimer = null;
       if (!$('#sortLesson').classList.contains('active') || !video.paused) return;
-      video.play().catch(() => {});
+      video.play().catch(revealStartBtn);
     }, 2000);
   }
 }
