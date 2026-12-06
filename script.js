@@ -27,8 +27,8 @@ const BOOK_BANK = {
 };
 
 const $ = selector => document.querySelector(selector);
-const screens = ['entrance','arrival','story','rules','game','dialogue','missionIntro','quiz','reward','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
-const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'20 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
+const screens = ['entrance','arrival','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
+const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'20 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
 let gameTimer = null;
 let gameStart = 0;
 let ambushed = false;
@@ -109,7 +109,8 @@ $('#dialogueNext').addEventListener('click', nextDialogue);
 $('#startMission').addEventListener('click', startMission);
 $('#quizForm').addEventListener('submit', checkAnswer);
 $('#nextQuestion').addEventListener('click', nextQuestion);
-$('#nextMission').addEventListener('click', () => show('sortLesson'));
+$('#nextMission').addEventListener('click', startCallNumberIntro);
+$('#sortIntroNext').addEventListener('click', advanceCallNumberIntro);
 $('#nextMission3').addEventListener('click', startNewBooksMission);
 $('#startSortGame').addEventListener('click', startSortGame);
 $('#checkSort').addEventListener('click', checkSort);
@@ -502,6 +503,43 @@ function checkAnswer(event) {
 function nextQuestion() {
   if (quizIndex === 0) { quizIndex = 1; renderQuestion(); $('#answer').focus(); }
   else { renderPuzzle(); show('reward'); }
+}
+
+const callNumberIntro = [
+  {title:'書背上的密碼',text:'書背上的索書號像書的地址。這張書標最上面的 R 是特藏號，表示特別收藏；不是每本書都有。',fields:['special']},
+  {title:'先找分類號',text:'接下來的 855 才是分類號，告訴我們這本書屬於哪一類。有特藏號時，分類號會在下一行。',fields:['classification']},
+  {title:'再看作者號',text:'8966 是作者號。同一分類的書，還要看作者號，才能排出先後。',fields:['author']},
+  {title:'版本、冊次與複本',text:'有些書還會標年代版本號，這張示例沒有填。v.1 表示第一冊；c.2 表示第二本複本。',fields:['year','volume','copy']},
+  {title:'每本書的登錄號',text:'最下方的 0011234 是登錄號，方便圖書館辨認這一本書。',fields:['accession']},
+  {title:'準備進入第二關！',text:'第二關先比分類號，由小到大；相同時再比作者號。其他標記這一關先不用比。先看示範影片，再開始書架秩序戰！',fields:['classification','author']}
+];
+let callNumberIntroIndex = 0;
+
+function startCallNumberIntro() {
+  callNumberIntroIndex = 0;
+  renderCallNumberIntro();
+  show('sortIntro');
+  $('#sortIntroNext').focus();
+}
+
+function renderCallNumberIntro() {
+  const line = callNumberIntro[callNumberIntroIndex];
+  $('#sortIntroProgress').textContent = `${callNumberIntroIndex + 1}／${callNumberIntro.length}`;
+  $('#sortIntroTitle').textContent = line.title;
+  $('#sortIntroText').textContent = line.text.replace(/([。！？])\s*(?=\S)/g,'$1\n');
+  document.querySelectorAll('#sortIntro [data-call-field]').forEach(field => {
+    field.classList.toggle('spotlight',line.fields.includes(field.dataset.callField));
+  });
+  $('#sortIntroNext').textContent = callNumberIntroIndex === callNumberIntro.length - 1 ? '看示範影片　→' : '繼續聽　→';
+}
+
+function advanceCallNumberIntro() {
+  if (callNumberIntroIndex < callNumberIntro.length - 1) {
+    callNumberIntroIndex++;
+    renderCallNumberIntro();
+  } else {
+    show('sortLesson');
+  }
 }
 
 const sortRounds = [

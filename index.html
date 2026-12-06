@@ -106,6 +106,26 @@
       <div class="reward-card paper"><h2 id="rewardTitle">取得 3 片拼圖！</h2><div class="puzzle-board" id="puzzleBoard" aria-label="九片拼圖的拼圖板，目前可放入三片"></div><p class="puzzle-message" id="puzzleMessage" role="status">點選拼圖，再放到正確位置。</p><div class="puzzle-tray" id="puzzleTray" aria-label="已取得、尚未放好的拼圖"></div><button class="primary hidden" id="nextMission" type="button">前往任務二　→</button><button class="primary hidden" id="nextMission3" type="button">前往新書陳列區　→</button><button class="primary hidden" id="finishStory" type="button">把拼圖交給巧達　→</button></div>
     </section>
 
+    <section class="screen" id="sortIntro" aria-labelledby="sortIntroTitle">
+      <div class="sort-intro-stage">
+        <img class="sort-intro-choda" src="assets/choda-cutout.png" alt="巧達正在向學生介紹書背上的索書號">
+        <div class="sort-intro-panel paper" aria-live="polite">
+          <div class="sort-intro-visual">
+            <div class="sort-intro-spine" aria-hidden="true">
+              <div class="sort-intro-spine-lines"><span data-call-field="special">R</span><span data-call-field="classification">855</span><span data-call-field="author">8966</span><span data-call-field="year" class="empty"></span><span data-call-field="volume">v.1</span><span data-call-field="copy">c.2</span><span data-call-field="accession">0011234</span></div>
+            </div>
+          </div>
+          <div class="sort-intro-speech">
+            <div class="eyebrow" id="sortIntroProgress">1／6</div>
+            <h2 id="sortIntroTitle">書背上的密碼</h2>
+            <p id="sortIntroText">書背上的索書號像書的地址。</p>
+            <button class="primary" id="sortIntroNext" type="button">繼續聽　→</button>
+          </div>
+        </div>
+        <img class="sort-intro-student" src="assets/student-cutout-v5.png" alt="正在聽巧達說明的學生">
+      </div>
+    </section>
+
     <section class="screen" id="sortLesson" aria-labelledby="sortLessonTitle">
       <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><h2 id="sortLessonTitle">任務二：書架秩序戰</h2><p>先看教學影片，再把書依索書號從小到大排回書架。</p><video id="sortVideo" controls playsinline preload="metadata" poster="assets/sort-lesson-poster.png" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><p class="sort-lesson-note">先比分類號；相同時，再比第二行的號碼。</p><button class="primary" id="startSortGame" type="button">開始排序挑戰　→</button></div>
     </section>
