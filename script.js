@@ -55,7 +55,12 @@ const chodaSceneImages = [];
 function prepareChodaScenes() {
   if (chodaScenesPrepared) return;
   chodaScenesPrepared = true;
-  for (const src of ['assets/choda-library-night.png','assets/choda-task-aisle.png','assets/new-books-display.png','assets/snack.png','assets/call-number-spine.png']) {
+  for (const src of [
+    'assets/choda-library-night.webp','assets/choda-task-aisle.webp','assets/new-books-display.webp',
+    'assets/snack.webp','assets/call-number-spine.webp','assets/choda-cutout.webp',
+    'assets/story-loose-book.webp','assets/student-offering-snack.webp','assets/sort-lesson-poster.webp',
+    'assets/flying-book-combo.webp','assets/classification-shelf.webp','assets/book-return-box.webp'
+  ]) {
     const image = new Image();
     image.src = src;
     if (image.decode) image.decode().catch(() => {});
@@ -905,7 +910,7 @@ function pieceSvg(index, outlineOnly = false) {
   const clipId = `pieceClip${++puzzleSvgSerial}`;
   const row = Math.floor(index / 3);
   const col = index % 3;
-  return `<svg viewBox="-15 -15 130 130" aria-hidden="true" focusable="false"><defs><clipPath id="${clipId}"><path d="${path}"/></clipPath></defs>${outlineOnly ? `<path d="${path}" fill="#efe8f5" stroke="#b79ad0" stroke-width="2.5" stroke-dasharray="5 4"/>` : `<image href="assets/snack.png" x="${-col*100}" y="${-row*100}" width="300" height="300" preserveAspectRatio="none" clip-path="url(#${clipId})"/><path d="${path}" fill="none" stroke="#fff8d5" stroke-width="2.6"/>`}</svg>`;
+  return `<svg viewBox="-15 -15 130 130" aria-hidden="true" focusable="false"><defs><clipPath id="${clipId}"><path d="${path}"/></clipPath></defs>${outlineOnly ? `<path d="${path}" fill="#efe8f5" stroke="#b79ad0" stroke-width="2.5" stroke-dasharray="5 4"/>` : `<image href="assets/snack.webp" x="${-col*100}" y="${-row*100}" width="300" height="300" preserveAspectRatio="none" clip-path="url(#${clipId})"/><path d="${path}" fill="none" stroke="#fff8d5" stroke-width="2.6"/>`}</svg>`;
 }
 
 function renderPuzzle() {

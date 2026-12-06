@@ -47,8 +47,8 @@ assert.match(quiz, /class="answer-row"><label for="answer">分類號：<\/label>
 assert.doesNotMatch(quiz, /quizStage|quizProgress|quizTitle/);
 assert.match(script, /\$\('#bookTitle'\)\.textContent = `《\$\{book\.title\}》`;/);
 const css = fs.readFileSync(path.join(__dirname, '..', 'styles.css'), 'utf8');
-assert.match(css, /#missionIntro\{background:[^}]*choda-task-aisle\.png/);
-assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'choda-task-aisle.png')));
+assert.match(css, /#missionIntro\{background:[^}]*choda-task-aisle\.webp/);
+assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets', 'choda-task-aisle.webp')));
 
 for (const id of ['dialogue','speaker','dialogueTitle','dialogueText','dialogueNext']) {
   nodes[id] = {classes:new Set()};
