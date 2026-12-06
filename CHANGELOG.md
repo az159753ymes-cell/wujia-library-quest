@@ -1,5 +1,18 @@
 # 版本更新紀錄（CHANGELOG）
 
+## v1.2.1（2026-12-07）
+
+### 清理與瘦身
+- 移除 `assets/` 中 27 張未使用的舊版 PNG 圖片（48.83 MB）與 `assets/books/` 中 3 張已被 `-large.webp` 取代的舊書封。
+- 移除 `tools/sort-lesson-outro.html` 與 `backups/` 內大量舊版備份及測試暫存檔（共釋放約 1.51 GB 本機空間）。
+- 正式專案僅保留現役網頁程式、說明文件、測試檔、16 張 WebP 圖檔、1 支教學影片與 20 張現役書封（合計約 3.32 MB）。
+
+### 異動檔案清單
+- 刪除 `assets/*.png`（27 個檔案）
+- 刪除 `assets/books/0010331984.webp`、`0010491944.webp`、`0010755603.webp`
+- 刪除 `tools/sort-lesson-outro.html`
+- 更新 `CHANGELOG.md`
+
 ## v1.2.0（2026-12-07）
 
 ### 新增功能

@@ -14,7 +14,7 @@ assert.match(html,/data-call-field="year">2024<\/span>/);
 const lesson = html.slice(html.indexOf('id="sortLesson"'),html.indexOf('id="sortGame"'));
 assert.doesNotMatch(lesson,/先看教學影片，再把書依索書號從小到大排回書架/);
 assert.match(css,/#sortLesson \.sort-lesson-card\{text-align:left\}/);
-assert.ok(fs.statSync(path.join(root,'assets','call-number-spine.png')).size > 100000);
+assert.ok(fs.statSync(path.join(root,'assets','call-number-spine.webp')).size > 50000);
 
 const fields = ['special','classification','author','year','volume','copy','accession'].map(name => ({
   dataset:{callField:name},

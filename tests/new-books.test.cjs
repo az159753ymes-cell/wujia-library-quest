@@ -11,9 +11,9 @@ assert.match(html, /id="newBookForm"/);
 assert.doesNotMatch(html, /請先去圖書館的新書陳列區參觀。|我看到的新書是/);
 assert.match(html, /id="newBookTitle"[^>]*aria-label="新書名稱"/);
 assert.match(html, /id="endingNext"/);
-assert.ok(fs.statSync(path.join(root, 'assets', 'new-books-display.png')).size > 100000);
-for (const asset of ['snack-cutout.png','student-offering-snack.png']) {
-  assert.ok(fs.statSync(path.join(root, 'assets', asset)).size > 100000);
+assert.ok(fs.statSync(path.join(root, 'assets', 'new-books-display.webp')).size > 50000);
+for (const asset of ['snack.webp','student-offering-snack.webp']) {
+  assert.ok(fs.statSync(path.join(root, 'assets', asset)).size > 50000);
 }
 
 const source = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
