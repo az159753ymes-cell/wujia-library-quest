@@ -390,7 +390,7 @@
 #ending::before{content:"";position:absolute;inset:-8px;z-index:-1;background:linear-gradient(90deg,#10383b4d,#10383b14),var(--bg-school-library,url('assets/school-library-night-v2.webp')) center/cover no-repeat;filter:blur(5px);pointer-events:none}
 #ending .ending-stage{position:relative;width:100%;height:100%;min-height:0}
 #ending .ending-stage>img{position:absolute;bottom:-1%;max-height:73%;width:auto;object-fit:contain;filter:drop-shadow(5px 10px 6px #1b173e77);transition:opacity .8s ease,transform .8s ease}
-#ending .ending-choda{left:3%;height:68%}
+#ending .ending-choda{left:3%;height:52%}
 #ending .ending-student{right:3%;height:72%}
 #ending .ending-student-return{right:3%;height:72%;opacity:0}
 #ending .ending-librarian{left:3%;height:68%;opacity:0;transform:translateX(-45px)}
@@ -402,7 +402,8 @@
 #ending [data-phase="handover"] .ending-student-return,#ending [data-phase="choda"] .ending-student-return{visibility:hidden}
 #ending .ending-dialogue{position:absolute;top:12%;left:50%;transform:translateX(-50%);width:min(47vw,700px);padding:clamp(22px,2.5vw,36px);background:#fff9ecf5;box-shadow:0 12px 28px #0b242b61}
 #ending .ending-dialogue{left:auto;right:26%;transform:none;width:min(45vw,640px)}
-#ending [data-phase="choda"] .ending-dialogue,#ending [data-phase="librarian"] .ending-dialogue{left:30%;right:auto}
+#ending [data-phase="choda"] .ending-dialogue{left:26%;right:auto}
+#ending [data-phase="librarian"] .ending-dialogue{left:30%;right:auto}
 #ending .ending-dialogue::after{content:"";position:absolute;top:55%;right:-20px;border-width:20px 0 20px 22px;border-style:solid;border-color:transparent transparent transparent #f1cf89}
 #ending [data-phase="choda"] .ending-dialogue::after,#ending [data-phase="librarian"] .ending-dialogue::after{left:-20px;right:auto;border-width:20px 22px 20px 0;border-color:transparent #a764cf transparent transparent}
 #ending [data-phase="librarian"] .ending-dialogue::after{border-right-color:#8bb9a5}
@@ -412,8 +413,8 @@
 #ending .ending-dialogue .primary{display:block;margin-left:auto}
 #ending [data-phase="choda"] .ending-dialogue{border-color:#a764cf;background:#fbf2ff}
 #ending [data-phase="librarian"] .ending-dialogue{border-color:#8bb9a5;background:#f8fff9}
-@media(max-width:720px){#newBooksIntro,#newBooksGame,#ending{height:calc(100svh - 60px)}#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;align-content:start;gap:8px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;padding:22px;margin:12px auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;max-height:25vh}#newBooksGame .new-books-task{top:calc(16px + 1cm);right:16px;width:min(340px,calc(100% - 32px))}#ending .ending-stage>img{max-height:48%}#ending .ending-choda,#ending .ending-librarian{left:1%;height:44%}#ending .ending-student,#ending .ending-student-return{right:0;height:48%}#ending [data-phase="choda"] .ending-student{transform:translateX(-15vw)}#ending .ending-dialogue{top:5%;width:min(94%,540px);padding:20px}#ending .ending-dialogue p{font-size:18px}}
-@media(max-width:900px) and (orientation:portrait){#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-content:start;gap:12px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;width:min(92%,610px);margin:4vh auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;width:100%;max-height:38vh}#ending .ending-stage>img{max-height:47%}#ending .ending-choda,#ending .ending-librarian{left:2%;height:43%}#ending .ending-student,#ending .ending-student-return{right:2%;height:46%}#ending [data-phase="choda"] .ending-student{transform:translateX(-12vw)}#ending .ending-dialogue{top:5%;width:min(88%,620px);padding:clamp(20px,4vw,30px)}}
+@media(max-width:720px){#newBooksIntro,#newBooksGame,#ending{height:calc(100svh - 60px)}#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;align-content:start;gap:8px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;padding:22px;margin:12px auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;max-height:25vh}#newBooksGame .new-books-task{top:calc(16px + 1cm);right:16px;width:min(340px,calc(100% - 32px))}#ending .ending-stage>img{max-height:48%}#ending .ending-choda{left:1%;height:34%}#ending .ending-librarian{left:1%;height:44%}#ending .ending-student,#ending .ending-student-return{right:0;height:48%}#ending [data-phase="choda"] .ending-student{transform:translateX(-15vw)}#ending .ending-dialogue{top:5%;width:min(94%,540px);padding:20px}#ending .ending-dialogue p{font-size:18px}}
+@media(max-width:900px) and (orientation:portrait){#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-content:start;gap:12px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;width:min(92%,610px);margin:4vh auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;width:100%;max-height:38vh}#ending .ending-stage>img{max-height:47%}#ending .ending-choda{left:2%;height:34%}#ending .ending-librarian{left:2%;height:43%}#ending .ending-student,#ending .ending-student-return{right:2%;height:46%}#ending [data-phase="choda"] .ending-student{transform:translateX(-12vw)}#ending .ending-dialogue{top:5%;width:min(88%,620px);padding:clamp(20px,4vw,30px)}}
 @media(prefers-reduced-motion:reduce){#ending .ending-stage>img{transition:none}}
 @media(max-width:900px){#newBooksGame .new-books-task{right:16px;width:min(700px,calc(100% - 32px))}#ending .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue,#ending [data-phase="librarian"] .ending-dialogue{left:50%;right:auto;transform:translateX(-50%);width:min(88%,620px)}#ending .ending-dialogue::after{display:none}}
 @media(max-width:560px){#newBookForm .primary{font-size:15px;padding:10px 12px;min-height:56px}#newBookForm input{font-size:15px}}
@@ -510,9 +511,13 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavio
   #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{left:50%;right:auto;bottom:5%;max-width:min(86vw,620px);transform:translateX(-50%)}
 }
 
-/* 結局的學生與巧達對話採用開場對話的緊湊字級及寬度。 */
-#ending [data-phase="handover"] .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue{width:max-content;max-width:min(50vw,520px);padding:18px 1em}
-#ending [data-phase="handover"] .ending-dialogue h2,#ending [data-phase="choda"] .ending-dialogue h2{font-size:clamp(24px,2.6vw,34px)}
-#ending [data-phase="handover"] .ending-dialogue p,#ending [data-phase="choda"] .ending-dialogue p{font-size:18px;line-height:1.55}
-@media(max-width:900px){#ending [data-phase="handover"] .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue{max-width:min(62vw,520px)}}
+/* 結局的學生、巧達與館員對話加上角色標籤底色，並放大字級讓閱讀與前面一致。 */
+#ending .ending-dialogue .eyebrow{display:inline-block;margin-bottom:10px;padding:5px 16px;border-radius:999px;font-size:17px;font-weight:900;letter-spacing:.1em}
+#ending [data-phase="handover"] .ending-dialogue .eyebrow{background:#d5e9ee;color:#2a5362}
+#ending [data-phase="choda"] .ending-dialogue .eyebrow{background:#eadcf8;color:#5b2c8a}
+#ending [data-phase="librarian"] .ending-dialogue .eyebrow{background:#dbe9dc;color:#25473d}
+#ending [data-phase="handover"] .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue{width:max-content;max-width:min(52vw,520px);padding:20px 1.2em}
+#ending [data-phase="handover"] .ending-dialogue h2,#ending [data-phase="choda"] .ending-dialogue h2{font-size:clamp(26px,2.8vw,38px)}
+#ending [data-phase="handover"] .ending-dialogue p,#ending [data-phase="choda"] .ending-dialogue p{font-size:clamp(20px,1.9vw,25px);line-height:1.6}
+@media(max-width:900px){#ending [data-phase="handover"] .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue{max-width:min(68vw,520px)}}
 @media(max-width:600px){#ending [data-phase="handover"] .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue{max-width:88vw}}
