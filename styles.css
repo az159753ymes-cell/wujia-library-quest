@@ -497,11 +497,14 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavio
 #arrival .arrival-librarian,#arrival .arrival-student,#story .story-figure{height:63%;max-height:calc(100% - 24px);bottom:12px}
 #arrival .arrival-librarian,#story .story-librarian{left:0}
 #arrival .arrival-student,#story .story-student{right:0}
-#story .story-dialogue{left:34.5%;right:auto;bottom:calc(20% + 19px);max-width:min(35.5vw,520px)}
-#story[data-speaker="student"] .story-dialogue{left:auto;right:29%;bottom:36%;max-width:min(35.5vw,520px)}
+#story .story-dialogue{left:25.5%;right:auto;bottom:31%;max-width:min(45.5vw,600px)}
+#story[data-speaker="student"] .story-dialogue{left:auto;right:29%;bottom:36%;max-width:min(45.5vw,600px)}
+#story .story-dialogue h1{font-size:clamp(24px,2.5vw,38px)}
+#story .story-dialogue p{font-size:clamp(17px,1.55vw,22px)}
+@media(min-width:601px){#story .story-dialogue h1{white-space:nowrap}}
 @media(max-width:900px) and (orientation:portrait){
   #arrival .arrival-librarian,#arrival .arrival-student,#story .story-figure{height:44%;bottom:40%}
-  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{left:50%;right:auto;bottom:5%;max-width:min(76vw,560px);transform:translateX(-50%)}
+  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{left:50%;right:auto;bottom:5%;max-width:min(86vw,620px);transform:translateX(-50%)}
 }
 
 /* 結局的學生與巧達對話採用開場對話的緊湊字級及寬度。 */

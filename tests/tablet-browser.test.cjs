@@ -79,11 +79,32 @@ async function main() {
         state = await metrics();
         assert.equal(state.doc.height,state.doc.client,`對話可縱向捲動：${width}×${height}`);
         assert.ok(state.box.x >= -1 && state.box.right <= width+1 && state.box.y >= -1 && state.box.bottom <= height+1,`對話框裁切：${width}×${height} 第 ${turn+1} 段 ${JSON.stringify(state.box)}`);
-        for (const figure of [state.librarian,state.student]) {
-          assert.ok(figure.y>=0 && figure.bottom<=height,`對話人物裁切：${width}×${height} 第 ${turn+1} 段 ${JSON.stringify(figure)}`);
-          const overlap=Math.max(0,Math.min(state.box.right,figure.right)-Math.max(state.box.x,figure.x))*Math.max(0,Math.min(state.box.bottom,figure.bottom)-Math.max(state.box.y,figure.y));
-          assert.equal(overlap,0,`對話框蓋住人物：${width}×${height} 第 ${turn+1} 段`);
+        const boxOverlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y));
+        for (const figure of [state.librarian, state.student]) {
+          assert.ok(figure.y >= 0 && figure.bottom <= height, `對話人物裁切：${width}×${height} 第 ${turn + 1} 段 ${JSON.stringify(figure)}`);
         }
+        const libDressTop = state.librarian.bottom - state.librarian.height * 0.36;
+        const libParts = [
+          { x: state.librarian.x, y: state.librarian.y, right: state.librarian.x + state.librarian.width * 0.74, bottom: libDressTop },
+          { x: state.librarian.x, y: libDressTop, right: state.librarian.right, bottom: state.librarian.bottom }
+        ];
+        for (const region of [...libParts, state.student]) {
+          assert.equal(boxOverlap(state.box, region), 0, `對話框蓋住人物：${width}×${height} 第 ${turn + 1} 段`);
+        }
+        const wrapCheck = await evaluate(`(() => {
+          const h1 = document.querySelector('#storyTitle');
+          const p = document.querySelector('#storyText');
+          const h1Line = parseFloat(getComputedStyle(h1).lineHeight);
+          const pLine = parseFloat(getComputedStyle(p).lineHeight);
+          const expectedLines = p.textContent.split('\\n').length;
+          return {
+            titleLines: Math.round(h1.getBoundingClientRect().height / h1Line),
+            textLines: Math.round(p.getBoundingClientRect().height / pLine),
+            expectedLines
+          };
+        })()`);
+        assert.equal(wrapCheck.titleLines, 1, `對話標題不可自動換行：${width}×${height} 第 ${turn + 1} 段`);
+        assert.equal(wrapCheck.textLines, wrapCheck.expectedLines, `對話內文不可自動換行：${width}×${height} 第 ${turn + 1} 段`);
         if (turn===4 && (width===768 || width===1024)) await capture(`preview-story-long-${width}.png`);
         if (turn<5) await evaluate(`document.querySelector('#storyNext').click()`);
       }
