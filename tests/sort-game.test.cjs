@@ -6,6 +6,7 @@ const vm = require('node:vm');
 class Element {
   constructor() {
     this.children = [];
+    this.dataset = {};
     this.events = {};
     this.style = {};
     this.scrollLeft = 0;
@@ -98,9 +99,11 @@ assert.notEqual(vm.runInContext('sortOrder.map(book => book.id).join(",")', cont
 assert.equal(vm.runInContext('sortOrder[4].id', context), beforeDrag.split(',')[0]);
 
 for (let round=0;round<3;round++) {
+  assert.equal(nodes.sortPassStamp.dataset.round, String(round+1));
   vm.runInContext('sortOrder = [...sortRounds[sortRoundIndex].books].sort(compareCallNumbers).reverse()', context);
   vm.runInContext('checkSort()', context);
   assert.match(nodes.sortFeedback.textContent, /再看看/);
+  if (round === 2) assert.match(nodes.sortFeedback.textContent, /。\n第一行/);
   vm.runInContext('sortOrder = [...sortRounds[sortRoundIndex].books].sort(compareCallNumbers)', context);
   vm.runInContext('checkSort()', context);
   assert.equal(nodes.sortFeedback.textContent, '');

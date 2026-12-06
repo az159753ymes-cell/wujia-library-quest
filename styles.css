@@ -112,7 +112,7 @@
   #story .story-figure{height:66vh;bottom:13vh}
   #story .story-librarian{left:-13vw}
   #story .story-student{right:-13vw}
-  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{left:50%;right:auto;bottom:15vh;width:min(88vw,640px);transform:translateX(-50%);padding:22px}
+  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{left:50%;right:auto;bottom:4vh;width:min(62vw,560px);transform:translateX(-50%);padding:22px}
   #story .story-dialogue::after{left:8%;top:-17px;transform:rotate(135deg)}
   #story[data-speaker="student"] .story-dialogue::after{left:auto;right:8%;top:-17px;transform:rotate(-45deg)}
   #story .story-loose-book{right:24%;top:17%;width:150px}
@@ -122,7 +122,7 @@
   #story .story-figure{height:55vh;bottom:19vh}
   #story .story-librarian{left:-19vw}
   #story .story-student{right:-19vw}
-  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{bottom:10vh;width:92vw;padding:16px 18px}
+  #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{bottom:4vh;width:92vw;padding:16px 18px}
   #story .story-dialogue h1{font-size:clamp(23px,5vw,30px);margin-bottom:7px}
   #story .story-dialogue p{font-size:16px;line-height:1.5}
   #story .story-speaker{margin-bottom:7px;font-size:13px}
@@ -207,7 +207,7 @@
 @media(max-width:720px){#game .flight-area[data-phase="1"] .flying-book,#game .flight-area[data-phase="2"] .flying-book{width:52px;height:42px}#game .flight-area[data-phase="1"] .book-code,#game .flight-area[data-phase="2"] .book-code{font-size:14px}}
 @media(max-height:650px){#game .flight-area[data-phase="0"] .flying-book{height:48px;width:68px}#game .flight-area[data-phase="1"] .flying-book{height:46px;width:64px}#game .flight-area[data-phase="2"] .flying-book{height:39px;width:53px}}
 
-/* 規則頁使用現有手繪書與歸書箱，自動示範三本同號碼折線連擊。 */
+/* 規則頁使用現有手繪書與書箱，自動示範三本同號碼折線連擊。 */
 #rules .wide-panel{text-align:center}
 #rules .rules-demo{--demo-top:17%;position:relative;isolation:isolate;width:min(100%,800px);height:270px;margin:22px auto 16px;overflow:hidden;border:3px solid #cfb4e7;border-radius:24px;background:linear-gradient(#173d3bcc,#173d3bba),url('assets/school-library-night-v2.png') center/cover;box-shadow:inset 0 0 35px #112d36aa,0 12px 24px #291a4b36}
 #rules .demo-book{position:absolute;z-index:2;left:var(--demo-x);top:var(--demo-y);display:block;width:90px;height:68px;background:url('assets/flying-book-combo.png') center/contain no-repeat;filter:drop-shadow(3px 6px 3px #0c2727aa);animation:demo-book-return 6s ease-in-out infinite}
@@ -242,7 +242,7 @@
 #entrance .entrance-caption{bottom:calc(clamp(15px,3vh,35px) + 38px)}
 @media(max-width:900px){#entrance .entrance-caption{bottom:50px}}
 
-/* 三本同號碼飛書連起後送進歸書箱；巧達在 22 秒時搗亂。 */
+/* 三本同號碼飛書連起後送進書箱；巧達在 22 秒時搗亂。 */
 #game .return-zone{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;height:clamp(92px,15vh,132px);margin-top:3px}
 #game .return-box{position:relative;width:clamp(135px,18vw,198px);height:clamp(88px,12vh,130px);background:url('assets/book-return-box.png') center/100% 100% no-repeat;transition:filter .2s,transform .2s}
 #game .return-box strong{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);color:#2c4d40;font-size:clamp(16px,1.6vw,22px);white-space:nowrap}
@@ -269,31 +269,33 @@
 #game{isolation:isolate;background:none}
 #game::before{content:"";position:absolute;inset:-8px;z-index:-1;background:linear-gradient(90deg,rgba(15,35,34,.22),rgba(15,35,34,.02) 42%,rgba(15,35,34,.22)),url('assets/school-library-night-v2.png') center/cover no-repeat;filter:blur(6px) brightness(.82);pointer-events:none}
 
-/* 索書號題目：書封獨立顯示，右側三列置中。 */
+/* 索書號題目：書封獨立顯示，右側三列靠左對齊。 */
 #quiz .quiz-card{width:min(100%,880px)}
 #quiz .book-display{display:block;margin:18px 0 14px}
-#quiz .real-book{display:grid;grid-template-columns:minmax(190px,42%) minmax(0,1fr);align-items:stretch;gap:clamp(16px,3vw,30px);width:100%;min-height:350px;padding:0;border:0;background:transparent;box-shadow:none}
-#quiz .book-image-pane{display:grid;place-items:center;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#quiz .real-book{display:grid;grid-template-columns:minmax(190px,30%) minmax(0,1fr);align-items:stretch;gap:clamp(16px,3vw,30px);width:100%;min-height:350px;padding:0;border:0;background:transparent;box-shadow:none}
+#quiz .book-image-pane{display:grid;place-items:center;min-width:0;overflow:hidden;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #quiz .book-image-pane img{display:block;width:min(100%,260px);height:330px;object-fit:contain;border-radius:0;background:transparent;box-shadow:none;mix-blend-mode:multiply}
+#quiz .book-image-pane img.zoomed-cover{transform:scale(1.55)}
 #quiz .book-answer-pane{display:block;min-width:0}
 #quiz .book-answer-pane form{display:grid;grid-template-rows:1fr 1fr 1fr;align-items:center;width:100%;height:100%}
-#quiz #bookTitle{display:block;align-self:center;font-size:clamp(23px,2.8vw,34px);line-height:1.35;text-align:center;overflow-wrap:anywhere}
+#quiz #bookTitle{display:block;align-self:center;justify-self:start;width:100%;font-size:clamp(23px,2.8vw,34px);line-height:1.35;text-align:left;overflow-wrap:anywhere}
 #quiz .book-answer-pane .answer-row{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;align-self:center;gap:10px;margin:0}
 #quiz .book-answer-pane .answer-row label{font-size:clamp(17px,1.7vw,21px)}
 #quiz .book-answer-pane .answer-row input{width:100%;min-width:0}
-#quiz .book-answer-pane form .primary{display:block;align-self:center;width:100%;margin:0}
-@media(max-width:600px){#quiz .real-book{grid-template-columns:minmax(105px,40%) minmax(0,1fr);gap:10px;min-height:250px}#quiz .book-image-pane img{width:100%;height:245px}#quiz #bookTitle{font-size:clamp(18px,4vw,23px)}#quiz .book-answer-pane .answer-row{gap:4px}#quiz .book-answer-pane .answer-row label{font-size:14px}#quiz .book-answer-pane .answer-row input{min-height:48px;padding:4px;font-size:20px}#quiz .book-answer-pane form .primary{min-height:48px;padding:5px;font-size:15px}}
+#quiz .book-answer-pane form .primary{display:block;align-self:center;justify-self:start;width:min(100%,240px);margin:0}
+@media(max-width:600px){#quiz .real-book{grid-template-columns:minmax(105px,32%) minmax(0,1fr);gap:10px;min-height:250px}#quiz .book-image-pane img{width:100%;height:245px}#quiz #bookTitle{font-size:clamp(18px,4vw,23px)}#quiz .book-answer-pane .answer-row{gap:4px}#quiz .book-answer-pane .answer-row label{font-size:14px}#quiz .book-answer-pane .answer-row input{min-height:48px;padding:4px;font-size:20px}#quiz .book-answer-pane form .primary{min-height:48px;padding:5px;font-size:15px}}
 
 /* 答對提示與下一步按鈕同列，窄螢幕時自動換行。 */
 #quiz .quiz-result-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:10px 16px;min-height:62px;margin-top:12px}
 #quiz .quiz-result-row .quiz-feedback{display:flex;align-items:center;min-width:0;min-height:62px;margin:0;padding:0;line-height:1.45}
+#quiz .quiz-result-row .quiz-feedback.try-again{padding:8px 12px;border:2px solid #c67431;border-radius:12px;background:#fff0dd;color:#713b20}
 #quiz #nextQuestion{align-self:center;margin:0;white-space:nowrap}
 @media(max-width:600px){#quiz .quiz-result-row{grid-template-columns:1fr}#quiz .quiz-result-row .quiz-feedback{min-height:44px}#quiz #nextQuestion{justify-self:end}}
 
 /* 館員與學生的開場對白在句號、驚嘆號後分行。 */
 #story .story-dialogue p{white-space:pre-line}
 
-/* 巧達先掀動歸書箱，再讓已歸位的書帶著亮光飛回連線區。 */
+/* 巧達先掀動書箱，再讓已歸位的書帶著亮光飛回連線區。 */
 #game .return-box.ambush{z-index:5;animation:ambush-box-throw 1.65s cubic-bezier(.2,.7,.25,1) both;filter:drop-shadow(0 0 22px #ffd66d) drop-shadow(0 0 28px #c46bff)}
 #game .return-box.ambush::after{content:'';position:absolute;inset:-18px;border:5px solid #ffe986;border-radius:50%;box-shadow:0 0 22px 8px #bd69ffad;pointer-events:none;animation:ambush-box-ring 1.25s ease-out .32s both}
 #game .flying-book.box-released{z-index:8;filter:drop-shadow(0 0 16px #ffef9d) drop-shadow(0 0 20px #ba5fff)}
@@ -329,6 +331,9 @@
 .sort-heading h2{margin:0}
 .sort-pass-stamp{position:absolute;top:14px;right:20px;display:grid;place-items:center;width:96px;height:96px;border:6px double #b43d5a;border-radius:50%;color:#b43d5a;font-size:33px;font-weight:900;letter-spacing:.08em;transform:rotate(-13deg) scale(.5);opacity:0;transition:transform .25s,opacity .25s}
 .sort-pass-stamp.visible{transform:rotate(-13deg) scale(1);opacity:1}
+.sort-pass-stamp[data-round="1"]{top:calc(14px + 1cm);right:calc(20px + 1cm)}
+.sort-pass-stamp[data-round="2"],.sort-pass-stamp[data-round="3"]{left:50%;right:auto;translate:-50% 0;transform:rotate(-13deg) scale(.5)}
+.sort-pass-stamp[data-round="2"].visible,.sort-pass-stamp[data-round="3"].visible{transform:rotate(-13deg) scale(1)}
 #sortVideo{display:block;width:min(100%,810px,85svh);max-height:48svh;aspect-ratio:16/9;margin:18px auto;border:4px solid #b991d6;border-radius:18px;background:#102534;box-shadow:0 10px 25px #160b3180}
 #sortLesson .sort-lesson-note{font-weight:800;color:#4d3974;text-align:center}
 #sortLesson #startSortGame{display:block;margin:5px 0 0 auto}
@@ -345,7 +350,7 @@
 .sort-author{font-size:clamp(25px,2.7vw,33px);font-weight:800}
 .sort-volume{font-size:18px;font-weight:800}
 .sort-book small{margin-top:auto;font-size:clamp(11px,1.2vw,17px);color:#56506a}
-.sort-feedback{min-height:40px;margin:14px 0;color:#5a347d;font-weight:800}
+.sort-feedback{min-height:40px;margin:14px 0;color:#5a347d;font-weight:800;white-space:pre-line}
 .sort-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
 .reward-card #nextMission{display:block;margin:14px auto}
 .reward-card .mission-teaser{margin:10px 0;color:#5a347d;font-weight:800}
@@ -353,7 +358,7 @@
 @media(max-width:600px){#sortLesson .sort-lesson-card,#sortGame .sort-game-card{padding:20px}#sortLesson .sort-lesson-card h2,#sortGame .sort-game-card h2{font-size:28px}.sort-shelf{min-height:260px;gap:6px;padding:8px}.sort-book{flex:0 0 125px;min-height:232px}.sort-classification{font-size:25px}.sort-author{font-size:24px}.sort-pass-stamp{width:76px;height:76px;font-size:27px}}
 @media(max-height:700px){#sortLesson .sort-lesson-card,#sortGame .sort-game-card{padding:18px}.sort-shelf{min-height:246px}.sort-book{min-height:218px}#sortVideo{margin:10px auto;max-height:42svh}}
 
-/* 巧達站在歸書箱旁，視線與掀箱動作連在一起。 */
+/* 巧達站在書箱旁，視線與掀箱動作連在一起。 */
 #game .return-zone .choda-ambush{left:auto;right:calc(50% + clamp(70px,9vw,100px) + 12px);top:auto;bottom:0;align-items:flex-end;z-index:8}
 @media(max-width:600px){#game .return-zone .choda-ambush{left:auto;right:calc(50% + 45px);bottom:2px}#game .return-zone .choda-ambush img{height:min(21vh,130px)}#game .return-zone .choda-ambush span{max-width:145px;padding:5px 8px;font-size:12px;line-height:1.3}}
 
@@ -377,12 +382,20 @@
 .new-book-feedback{margin:8px 0 0;color:#914264;font-size:15px;font-weight:800}
 .new-book-feedback:empty{display:none}
 .reward-card #nextMission3,.reward-card #finishStory{display:block;margin:14px auto}
+.puzzle-workspace{display:grid;grid-template-columns:minmax(0,345px) 96px;align-items:center;justify-content:center;gap:20px;width:min(100%,461px);margin:15px auto 4px}
+.puzzle-workspace .puzzle-board{width:100%;margin:0}
+.puzzle-workspace .puzzle-tray{display:grid;grid-auto-rows:90px;align-content:center;justify-items:center;gap:12px;height:100%;min-height:0;margin:0}
+.puzzle-workspace .puzzle-tray:empty{display:none}
+.puzzle-workspace:has(.puzzle-tray:empty){grid-template-columns:minmax(0,345px);width:min(100%,345px)}
+.puzzle-workspace .puzzle-piece{display:grid;place-items:center}
+@media(max-width:720px){.puzzle-workspace{grid-template-columns:minmax(0,285px) 76px;gap:10px;width:min(100%,371px)}.puzzle-workspace .puzzle-tray{grid-auto-rows:72px;gap:8px}.puzzle-workspace:has(.puzzle-tray:empty){grid-template-columns:minmax(0,285px);width:min(100%,285px)}}
 @media (min-width:721px) and (max-height:760px){
   .reward-card{padding:16px 28px}
   .reward-card h2{font-size:32px;margin-bottom:4px}
-  .puzzle-board{width:min(100%,250px);margin:5px auto 0}
+  .puzzle-workspace{grid-template-columns:minmax(0,250px) 70px;gap:12px;width:min(100%,332px);margin:5px auto 0}
+  .puzzle-workspace:has(.puzzle-tray:empty){grid-template-columns:minmax(0,250px);width:min(100%,250px)}
   .puzzle-message{min-height:24px;margin:0 auto 3px;font-size:14px!important}
-  .puzzle-tray{min-height:70px;margin-bottom:3px;gap:8px}
+  .puzzle-workspace .puzzle-tray{grid-auto-rows:66px;gap:8px}
   .puzzle-piece{width:66px;height:66px}
   .reward-card #nextMission,.reward-card #nextMission3,.reward-card #finishStory{margin:6px auto}
 }

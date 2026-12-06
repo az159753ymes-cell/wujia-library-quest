@@ -49,6 +49,19 @@ let mistakes = 0;
 let solved = false;
 let openingIndex = 0;
 let sortLessonAutoplayTimer = null;
+let chodaScenesPrepared = false;
+const chodaSceneImages = [];
+
+function prepareChodaScenes() {
+  if (chodaScenesPrepared) return;
+  chodaScenesPrepared = true;
+  for (const src of ['assets/choda-library-night.png','assets/choda-task-aisle.png']) {
+    const image = new Image();
+    image.src = src;
+    if (image.decode) image.decode().catch(() => {});
+    chodaSceneImages.push(image);
+  }
+}
 
 const openingLines = [
   { speaker:'館員', side:'librarian', title:'「歡迎來圖書館！」', text:'咦，你們還在學校呀？今天想找什麼書？我可以幫你們。' },
@@ -80,6 +93,7 @@ function advanceOpening() {
 }
 
 function show(id) {
+  if (id === 'rules' || id === 'game') prepareChodaScenes();
   if (sortLessonAutoplayTimer !== null) {
     window.clearTimeout(sortLessonAutoplayTimer);
     sortLessonAutoplayTimer = null;
@@ -103,6 +117,7 @@ function show(id) {
 let introPlaying = false;
 function enterLibrary() {
   if (introPlaying) return;
+  prepareChodaScenes();
   introPlaying = true;
   $('#enterLibrary').disabled = true;
   $('#entranceStage').classList.add('departing');
@@ -366,7 +381,7 @@ function chodaAmbush() {
   const box = $('#returnBox');
   box.classList.remove('highlight');
   box.classList.add('ambush');
-  $('#waveLabel').textContent = '巧達打開了歸書箱！';
+  $('#waveLabel').textContent = '巧達打開了書箱！';
   $('#chodaAmbush').classList.add('show');
   $('#chodaAmbush').setAttribute('aria-hidden','false');
   ambushBurstTimer = setTimeout(() => {
@@ -488,6 +503,7 @@ function renderQuestion() {
   $('#bookTitle').textContent = `《${book.title}》`;
   $('#bookImage').src = `assets/books/${book.cover}.${book.coverExt || 'webp'}`;
   $('#bookImage').alt = `《${book.title}》的博客來書封`;
+  $('#bookImage').classList.toggle('zoomed-cover',book.cover === '0010435217');
   $('#answer').value = '';
   $('#answer').disabled = false;
   $('#quizForm button').disabled = false;
@@ -499,8 +515,10 @@ function renderQuestion() {
 function checkAnswer(event) {
   event.preventDefault();
   if (solved) return;
+  const answerInput = $('#answer');
+  answerInput.blur();
   const book = quizPair[quizIndex];
-  const value = $('#answer').value.trim().replace(/[０-９]/g, char => String(char.charCodeAt(0) - 65296));
+  const value = answerInput.value.trim().replace(/[０-９]/g, char => String(char.charCodeAt(0) - 65296));
   const feedback = $('#quizFeedback');
   if (!/^\d{3}$/.test(value)) {
     feedback.textContent = '請輸入 3 位數分類號，例如 780。';
@@ -520,7 +538,6 @@ function checkAnswer(event) {
     const hint = book.hints[Math.min(mistakes - 1,book.hints.length - 1)];
     feedback.textContent = `再想想！巧達提示：${hint}`;
     feedback.className = 'quiz-feedback try-again';
-    $('#answer').select();
   }
 }
 
@@ -654,6 +671,7 @@ function renderSortRound() {
   }
   sortDrag = null;
   sortLocked = false;
+  $('#sortPassStamp').dataset.round = String(sortRoundIndex + 1);
   $('#sortRound').textContent = `第 ${sortRoundIndex+1} 輪／${sortRounds.length}`;
   $('#sortInstruction').textContent = sortRoundIndex === 0 ? round.instruction : '';
   if (sortRoundIndex === 0) $('#sortInstruction').classList.remove('hidden');
@@ -763,7 +781,7 @@ function checkSort() {
     $('#nextSort').textContent = sortRoundIndex === sortRounds.length-1 ? '領取 3 片拼圖　→' : '下一輪　→';
     $('#nextSort').classList.remove('hidden');
   } else {
-    $('#sortFeedback').textContent = `再看看！${sortRounds[sortRoundIndex].hint}`;
+    $('#sortFeedback').textContent = `再看看！${sortRounds[sortRoundIndex].hint}`.replace(/。(?=\S)/g,'。\n');
   }
 }
 
