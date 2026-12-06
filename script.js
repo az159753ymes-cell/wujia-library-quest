@@ -6,7 +6,7 @@ const BOOK_BANK = {
     { title:'漫畫中國歷史關鍵時刻．3', answer:'610', category:'中國歷史', hints:['先看「中國歷史」，漫畫只是呈現方式。','找中國歷史相關分類。'], cover:'0010899030', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=85699' },
     { title:'漫畫成語故事（上）', answer:'802', category:'漢語、成語', hints:['這本書用漫畫介紹成語。','找語言文字中的漢語、成語。'], cover:'0010755603', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=8395' },
     { title:'了不起的人體', answer:'397', category:'人體學', hints:['這本書介紹我們的身體。','找自然科學中的人體相關分類。'], cover:'0010927864', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=91906' },
-    { title:'台灣史100件大事（上）戰前篇', answer:'673', category:'臺灣史', hints:['書名說的是臺灣過去發生的事。','找臺灣歷史相關分類。'], cover:'0010026978', source:'https://sso.nknu.edu.tw/Library/bookQuery/detail.aspx?record_num=1265341' },
+    { title:'宗教是怎麼改變世界的？', answer:'200', category:'宗教概論', hints:['書名直接說到「宗教」，先找宗教類。','它介紹多種宗教與世界的關係；找宗教概論。'], cover:'0010922303', coverExt:'jpg', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=87216' },
     { title:'藝術的故事', answer:'909', category:'藝術史', hints:['看書名中的「藝術」。','找藝術類。'], cover:'0011029348', source:'https://www.ntl.edu.tw/public/Attachment/64610483728.pdf' },
     { title:'圖解總體經濟學', answer:'551', category:'經濟學', hints:['看書名中的「經濟學」。','找經濟相關分類。'], cover:'0011039177', source:'https://library.kcislk.ntpc.edu.tw/webpac/bookDetail.do?id=79338' },
     { title:'神奇物理學', answer:'330', category:'物理學', hints:['看書名中的「物理學」。','找自然科學中的物理。'], cover:'0010934841', source:'https://www.nssh.ntpc.edu.tw/var/file/0/1000/img/24/100979526.pdf' },
@@ -450,8 +450,30 @@ function nextDialogue() {
 
 function pick(array) { return array[Math.floor(Math.random() * array.length)]; }
 
+const quizCoverageKey = 'wujia-quiz-category-coverage-v1';
+let quizCoverageQueue = null;
+
+function pickQuizPair() {
+  if (quizCoverageQueue === null) {
+    const pairs = [['3','0'],['2','5']];
+    if (Math.random() < .5) pairs.reverse();
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(quizCoverageKey));
+      quizCoverageQueue = Array.isArray(saved) && saved.every(pair =>
+        Array.isArray(pair) && pair.length === 2 && ['0','2','3','5'].includes(pair[0]) && ['0','2','3','5'].includes(pair[1]))
+        ? saved : pairs;
+    } catch { quizCoverageQueue = pairs; }
+  }
+  const target = quizCoverageQueue.shift();
+  try { sessionStorage.setItem(quizCoverageKey,JSON.stringify(quizCoverageQueue)); } catch {}
+  if (!target) return [pick(BOOK_BANK.easy),pick(BOOK_BANK.hard)];
+  const easy = BOOK_BANK.easy.filter(book => book.answer.startsWith(target[0]));
+  const hard = BOOK_BANK.hard.filter(book => book.answer.startsWith(target[1]));
+  return [pick(easy.length ? easy : BOOK_BANK.easy),pick(hard.length ? hard : BOOK_BANK.hard)];
+}
+
 function startMission() {
-  quizPair = [pick(BOOK_BANK.easy),pick(BOOK_BANK.hard)];
+  quizPair = pickQuizPair();
   quizIndex = 0;
   renderQuestion();
   show('quiz');
@@ -462,7 +484,7 @@ function renderQuestion() {
   mistakes = 0; solved = false;
   const book = quizPair[quizIndex];
   $('#bookTitle').textContent = `《${book.title}》`;
-  $('#bookImage').src = `assets/books/${book.cover}.webp`;
+  $('#bookImage').src = `assets/books/${book.cover}.${book.coverExt || 'webp'}`;
   $('#bookImage').alt = `《${book.title}》的博客來書封`;
   $('#answer').value = '';
   $('#answer').disabled = false;
@@ -509,7 +531,7 @@ const callNumberIntro = [
   {title:'書背上的密碼',text:'書背上的索書號像書的地址。這張書標最上面的 R 是特藏號，表示特別收藏；不是每本書都有。',fields:['special']},
   {title:'先找分類號',text:'接下來的 855 才是分類號，告訴我們這本書屬於哪一類。有特藏號時，分類號會在下一行。',fields:['classification']},
   {title:'再看作者號',text:'8966 是作者號。同一分類的書，還要看作者號，才能排出先後。',fields:['author']},
-  {title:'版本、冊次與複本',text:'有些書還會標年代版本號，這張示例沒有填。v.1 表示第一冊；c.2 表示第二本複本。',fields:['year','volume','copy']},
+  {title:'版本、冊次與複本',text:'這裡用 2024 示範年代版本號，實際標法要看館內書標。v.1 表示第一冊；c.2 表示第二本複本。',fields:['year','volume','copy']},
   {title:'每本書的登錄號',text:'最下方的 0011234 是登錄號，方便圖書館辨認這一本書。',fields:['accession']},
   {title:'準備進入第二關！',text:'第二關先比分類號，由小到大；相同時再比作者號。其他標記這一關先不用比。先看示範影片，再開始書架秩序戰！',fields:['classification','author']}
 ];

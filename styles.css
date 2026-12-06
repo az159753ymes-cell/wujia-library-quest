@@ -305,7 +305,6 @@
 .sort-intro-spine-lines{position:absolute;top:24%;right:21%;bottom:13%;left:21%;display:grid;grid-template-rows:repeat(7,1fr);align-items:center;text-align:center;color:#233442;font-size:clamp(14px,1.6vw,20px);font-weight:900;font-variant-numeric:tabular-nums}
 .sort-intro-spine-lines span{display:grid;place-items:center;min-height:23px;border-radius:7px;transition:background .2s,box-shadow .2s,transform .2s}
 .sort-intro-spine-lines .spotlight{background:#ffdf57d9;box-shadow:0 0 0 3px #fff9d5,0 0 12px #ffce46;transform:scale(1.1)}
-.sort-intro-spine-lines .empty.spotlight{height:18px;border:2px dashed #c38324;background:#fff4a8a6}
 .sort-intro-speech{display:flex;flex-direction:column;justify-content:center;min-width:0;height:100%}
 .sort-intro-speech .eyebrow{color:#7c4ab3}
 .sort-intro-speech h2{margin:12px 0 20px;font-size:clamp(25px,2.6vw,38px);line-height:1.25}

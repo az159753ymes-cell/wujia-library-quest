@@ -10,6 +10,7 @@ const css = fs.readFileSync(path.join(root,'styles.css'),'utf8');
 assert.match(html,/id="reward"[\s\S]*id="sortIntro"[\s\S]*id="sortLesson"/);
 assert.match(script,/\$\('#nextMission'\)\.addEventListener\('click', startCallNumberIntro\)/);
 assert.match(css,/#sortIntro[^{]*\{/);
+assert.match(html,/data-call-field="year">2024<\/span>/);
 const lesson = html.slice(html.indexOf('id="sortLesson"'),html.indexOf('id="sortGame"'));
 assert.doesNotMatch(lesson,/先看教學影片，再把書依索書號從小到大排回書架/);
 assert.match(css,/#sortLesson \.sort-lesson-card\{text-align:left\}/);
@@ -44,6 +45,7 @@ for (let index=1;index<expectedHighlights.length;index++) {
   vm.runInContext('advanceCallNumberIntro()',context);
   assert.equal(nodes.sortIntroProgress.textContent,`${index+1}／6`);
   assert.deepEqual(fields.filter(field => field.classes.has('spotlight')).map(field => field.dataset.callField),expectedHighlights[index]);
+  if (index === 3) assert.match(nodes.sortIntroText.textContent,/2024 示範年代版本號/);
 }
 assert.match(nodes.sortIntroText.textContent,/相同時再比作者號/);
 assert.equal(nodes.sortIntroNext.textContent,'看示範影片　→');
