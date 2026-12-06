@@ -8,7 +8,7 @@ const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
 const script = fs.readFileSync(path.join(root,'script.js'),'utf8');
 const css = fs.readFileSync(path.join(root,'styles.css'),'utf8');
 assert.match(html,/id="reward"[\s\S]*id="sortIntro"[\s\S]*id="sortLesson"/);
-assert.match(script,/\$\('#nextMission'\)\.addEventListener\('click', startCallNumberIntro\)/);
+assert.doesNotMatch(script,/\$\('#nextMission'\)\.addEventListener\('click', startCallNumberIntro\)/);
 assert.match(css,/#sortIntro[^{]*\{/);
 assert.match(html,/data-call-field="year">2024<\/span>/);
 const lesson = html.slice(html.indexOf('id="sortLesson"'),html.indexOf('id="sortGame"'));

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#211b48">
   <title>五誥棧圖書館｜午夜飛書事件</title>
-  <link rel="stylesheet" href="styles.css?v=tablet-20261206">
-  <script src="script.js?v=tablet-20261206" defer></script>
+  <link rel="stylesheet" href="styles.css?v=puzzle-20261206">
+  <script src="script.js?v=puzzle-20261206" defer></script>
 </head>
 <body>
   <main id="app">
@@ -70,7 +70,7 @@
         <div class="hud-stats"><span class="timer" id="timer" aria-live="off">22</span><span class="score">已歸位 <strong id="score">0</strong> 本</span></div>
       </div>
       <div class="flight-area" id="flightArea" aria-label="飛書連擊區"><svg class="combo-trail" id="comboTrail" aria-hidden="true"><polyline id="comboLine" points=""></polyline></svg><div class="combo-badge hidden" id="comboBadge" aria-hidden="true"></div><div class="game-over hidden" id="gameOver" role="status" aria-live="assertive">GAME OVER</div></div>
-      <div class="return-zone"><div class="return-box" id="returnBox" role="img" aria-label="書箱"><strong>書箱</strong></div><div class="choda-ambush" id="chodaAmbush" aria-hidden="true"><img src="assets/choda-cutout.png" alt=""><span>嘿嘿！全部飛起來吧！</span></div></div>
+      <div class="return-zone"><div class="return-box" id="returnBox" role="img" aria-label="書箱"><strong>書箱</strong></div><div class="choda-ambush" id="chodaAmbush" aria-hidden="true"><img src="assets/choda-cutout.png" alt=""></div></div>
     </section>
 
     <section class="screen" id="dialogue" aria-labelledby="dialogueTitle">
@@ -102,7 +102,7 @@
     </section>
 
     <section class="screen" id="reward" aria-labelledby="rewardTitle">
-      <div class="reward-card paper"><h2 id="rewardTitle">取得 3 片拼圖！</h2><div class="puzzle-workspace"><div class="puzzle-board" id="puzzleBoard" aria-label="九片拼圖的拼圖板，目前可放入三片"></div><div class="puzzle-tray" id="puzzleTray" aria-label="已取得、尚未放好的拼圖"></div></div><p class="puzzle-message" id="puzzleMessage" role="status">點選拼圖，再放到正確位置。</p><button class="primary hidden" id="nextMission" type="button">前往任務二</button><button class="primary hidden" id="nextMission3" type="button">前往新書陳列區　→</button><button class="primary hidden" id="finishStory" type="button">把拼圖交給巧達　→</button></div>
+      <div class="reward-card paper"><h2 id="rewardTitle">取得三片拼圖！</h2><div class="puzzle-workspace"><div class="puzzle-board" id="puzzleBoard" aria-label="九片拼圖的拼圖板，目前可放入三片"></div><div class="puzzle-tray" id="puzzleTray" aria-label="已取得、尚未放好的拼圖"></div></div><p class="puzzle-message" id="puzzleMessage" role="status">點選拼圖，或拖到九宮格的正確位置。</p></div>
     </section>
 
     <section class="screen" id="sortIntro" aria-labelledby="sortIntroTitle">

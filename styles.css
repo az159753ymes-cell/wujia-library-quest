@@ -11,7 +11,7 @@
 .puzzle-message{min-height:30px;margin:5px auto 8px;color:#5b397e;font-size:16px!important;font-weight:800;line-height:1.4!important}
 .puzzle-tray{display:flex;justify-content:center;gap:14px;min-height:96px;margin:0 auto 15px}
 .puzzle-tray:empty{min-height:0;margin-bottom:0}
-.puzzle-piece{width:90px;height:90px;padding:0;border:0;background:transparent;touch-action:manipulation;transition:transform .15s;cursor:grab}
+.puzzle-piece{width:90px;height:90px;padding:0;border:0;background:transparent;touch-action:none;transition:transform .15s;cursor:grab}
 .puzzle-piece:hover,.puzzle-piece.selected{transform:translateY(-8px) scale(1.05)}
 .puzzle-piece.selected svg{filter:drop-shadow(0 0 8px #e7a829)}
 @media(max-width:720px){.real-book{gap:13px;min-height:165px;padding:10px}.real-book img{width:108px;height:150px}.real-book strong{font-size:19px}.puzzle-board{width:min(100%,285px)}.puzzle-piece{width:72px;height:72px}.puzzle-tray{min-height:76px}}
@@ -83,7 +83,7 @@
 #story.active{display:block;height:calc(100svh - 72px);min-height:500px;padding:0;overflow:hidden;background:url('assets/school-library-night-v2.png') center/cover no-repeat}
 #story .story-stage{position:relative;width:100%;height:100%;overflow:hidden}
 #story .story-scene-shade{position:absolute;inset:0;z-index:0;pointer-events:none;backdrop-filter:blur(3px) saturate(.95);-webkit-backdrop-filter:blur(3px) saturate(.95);background:linear-gradient(0deg,rgba(12,34,34,.32),transparent 47%),linear-gradient(90deg,rgba(15,34,34,.08),transparent 35%,transparent 65%,rgba(15,34,34,.08))}
-#story .story-figure{position:absolute;z-index:2;bottom:-22vh;height:90vh;width:auto;max-width:none;object-fit:contain;pointer-events:none;filter:drop-shadow(10px 14px 8px rgba(11,28,27,.42));transition:filter .35s ease,transform .35s ease}
+#story .story-figure{position:absolute;z-index:2;bottom:-7vh;height:75vh;width:auto;max-width:none;object-fit:contain;pointer-events:none;filter:drop-shadow(10px 14px 8px rgba(11,28,27,.42));transition:filter .35s ease,transform .35s ease}
 #story .story-librarian{left:clamp(-78px,-1.4vw,-18px)}
 #story .story-student{right:clamp(-78px,-1.4vw,-18px)}
 #story[data-speaker="librarian"] .story-librarian{transform:translateX(0) scale(1.02)}
@@ -109,9 +109,9 @@
 #story[data-step="3"] .story-loose-book,#story[data-step="4"] .story-loose-book,#story[data-step="5"] .story-loose-book{opacity:1;animation:story-book-drift 2.5s ease-in-out infinite alternate}
 @keyframes story-book-drift{from{transform:translate(-20px,25px) rotate(-14deg)}to{transform:translate(15px,-17px) rotate(5deg)}}
 @media(max-width:900px){
-  #story .story-figure{height:66vh;bottom:13vh}
-  #story .story-librarian{left:-13vw}
-  #story .story-student{right:-13vw}
+  #story .story-figure{height:54vh;bottom:15vh}
+  #story .story-librarian{left:-6vw}
+  #story .story-student{right:-6vw}
   #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{left:50%;right:auto;bottom:4vh;width:min(62vw,560px);transform:translateX(-50%);padding:22px}
   #story .story-dialogue::after{left:8%;top:-17px;transform:rotate(135deg)}
   #story[data-speaker="student"] .story-dialogue::after{left:auto;right:8%;top:-17px;transform:rotate(-45deg)}
@@ -119,7 +119,7 @@
 }
 @media(max-width:600px){
   #story.active{height:calc(100svh - 60px);min-height:550px}
-  #story .story-figure{height:55vh;bottom:19vh}
+  #story .story-figure{height:45vh;bottom:19vh}
   #story .story-librarian{left:-19vw}
   #story .story-student{right:-19vw}
   #story .story-dialogue,#story[data-speaker="student"] .story-dialogue{bottom:4vh;width:92vw;padding:16px 18px}
@@ -160,7 +160,7 @@
 @media(max-width:900px){#entrance,#arrival{--arrival-height:max(500px,calc(100svh - 60px))}.entrance-caption{bottom:12px;padding:14px 17px}.arrival-librarian{height:66vh;bottom:13vh;left:-13vw}}
 @media(max-width:600px){.arrival-librarian{height:55vh;bottom:19vh;left:-19vw}}
 @media(prefers-reduced-motion:reduce){.entrance-stage{transition:none}.arrival-stage.entering .arrival-library,.arrival-stage.entering .arrival-librarian{animation:none}.arrival-stage.entering .arrival-librarian{opacity:1;transform:none}}
-@media(max-width:900px){#story[data-step="4"] .story-dialogue{bottom:22vh}}
+@media(max-width:900px){#story[data-step="4"] .story-dialogue{bottom:6vh}}
 
 /* 飛書連擊：手繪飛書、連線軌跡與巧達搗亂效果。 */
 #game .flight-area{min-height:260px;touch-action:none;isolation:isolate;border:2px solid rgba(255,248,218,.65);border-radius:20px;background:rgba(13,45,45,.25)}
@@ -282,7 +282,7 @@
 #quiz .book-answer-pane .answer-row{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;align-self:center;gap:10px;margin:0}
 #quiz .book-answer-pane .answer-row label{font-size:clamp(17px,1.7vw,21px)}
 #quiz .book-answer-pane .answer-row input{width:100%;min-width:0}
-#quiz .book-answer-pane form .primary{display:block;align-self:center;justify-self:start;width:min(100%,240px);margin:0}
+#quiz .book-answer-pane form .primary{display:block;align-self:center;justify-self:start;width:100%;margin:0}
 @media(max-width:600px){#quiz .real-book{grid-template-columns:minmax(105px,32%) minmax(0,1fr);gap:10px;min-height:250px}#quiz .book-image-pane img{width:100%;height:245px}#quiz #bookTitle{font-size:clamp(18px,4vw,23px)}#quiz .book-answer-pane .answer-row{gap:4px}#quiz .book-answer-pane .answer-row label{font-size:14px}#quiz .book-answer-pane .answer-row input{min-height:48px;padding:4px;font-size:20px}#quiz .book-answer-pane form .primary{min-height:48px;padding:5px;font-size:15px}}
 
 /* 答對提示與下一步按鈕同列，窄螢幕時自動換行。 */
@@ -291,6 +291,7 @@
 #quiz .quiz-result-row .quiz-feedback.try-again{padding:8px 12px;border:2px solid #c67431;border-radius:12px;background:#fff0dd;color:#713b20}
 #quiz #nextQuestion{align-self:center;margin:0;white-space:nowrap}
 @media(max-width:600px){#quiz .quiz-result-row{grid-template-columns:1fr}#quiz .quiz-result-row .quiz-feedback{min-height:44px}#quiz #nextQuestion{justify-self:end}}
+@media(max-height:650px) and (min-width:601px){#quiz .real-book{min-height:290px}#quiz .book-image-pane img{height:275px}#quiz .book-display{margin:8px 0}#quiz .quiz-result-row{margin-top:6px}}
 
 /* 館員與學生的開場對白在句號、驚嘆號後分行。 */
 #story .story-dialogue p{white-space:pre-line}
@@ -382,6 +383,10 @@
 .new-book-feedback{margin:8px 0 0;color:#914264;font-size:15px;font-weight:800}
 .new-book-feedback:empty{display:none}
 .reward-card #nextMission3,.reward-card #finishStory{display:block;margin:14px auto}
+#app:has(#reward.active) .topbar{display:none}
+#reward.active{min-height:100svh}
+#reward .puzzle-message{position:absolute;width:1px;height:1px;min-height:0;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.puzzle-piece.dragging{z-index:10;cursor:grabbing;transition:none}
 .puzzle-workspace{display:grid;grid-template-columns:minmax(0,345px) 96px;align-items:center;justify-content:center;gap:20px;width:min(100%,461px);margin:15px auto 4px}
 .puzzle-workspace .puzzle-board{width:100%;margin:0}
 .puzzle-workspace .puzzle-tray{display:grid;grid-auto-rows:90px;align-content:center;justify-items:center;gap:12px;height:100%;min-height:0;margin:0}

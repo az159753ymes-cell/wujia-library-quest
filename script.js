@@ -140,15 +140,12 @@ $('#dialogueNext').addEventListener('click', nextDialogue);
 $('#startMission').addEventListener('click', startMission);
 $('#quizForm').addEventListener('submit', checkAnswer);
 $('#nextQuestion').addEventListener('click', nextQuestion);
-$('#nextMission').addEventListener('click', startCallNumberIntro);
 $('#sortIntroNext').addEventListener('click', advanceCallNumberIntro);
-$('#nextMission3').addEventListener('click', startNewBooksMission);
 $('#startSortGame').addEventListener('click', startSortGame);
 $('#checkSort').addEventListener('click', checkSort);
 $('#nextSort').addEventListener('click', nextSortRound);
 $('#visitNewBooks').addEventListener('click', () => show('newBooksGame'));
 $('#newBookForm').addEventListener('submit', completeNewBookMission);
-$('#finishStory').addEventListener('click', finishStory);
 $('#endingNext').addEventListener('click', advanceEnding);
 $('#brandRestart').addEventListener('click', () => {
   if (endingStep !== 2 || !$('#ending').classList.contains('active')) return;
@@ -494,7 +491,6 @@ function startMission() {
   quizIndex = 0;
   renderQuestion();
   show('quiz');
-  $('#answer').focus();
 }
 
 function renderQuestion() {
@@ -542,7 +538,7 @@ function checkAnswer(event) {
 }
 
 function nextQuestion() {
-  if (quizIndex === 0) { quizIndex = 1; renderQuestion(); $('#answer').focus(); }
+  if (quizIndex === 0) { quizIndex = 1; renderQuestion(); }
   else { renderPuzzle(); show('reward'); }
 }
 
@@ -863,6 +859,7 @@ let placedPieces = new Set();
 let puzzleOrder = [];
 let puzzleStage = 1;
 let puzzleSvgSerial = 0;
+let puzzleAdvanceTimer = null;
 const rightTabs = [[1,-1],[-1,1],[1,-1]];
 const bottomTabs = [[1,-1,1],[-1,1,-1]];
 
@@ -924,18 +921,19 @@ function awardThirdPuzzle() {
 }
 
 function renderPuzzleBoard() {
+  if (puzzleAdvanceTimer !== null) {
+    window.clearTimeout(puzzleAdvanceTimer);
+    puzzleAdvanceTimer = null;
+  }
   selectedPiece = null;
   const board = $('#puzzleBoard');
   const tray = $('#puzzleTray');
   board.replaceChildren();
   tray.replaceChildren();
-  $('#rewardTitle').textContent = puzzleStage === 1 ? '取得 3 片拼圖！' : puzzleStage === 2 ? '再取得 3 片拼圖！' : '取得最後 3 片拼圖！';
+  $('#rewardTitle').textContent = '取得三片拼圖！';
   board.setAttribute('aria-label',`九片拼圖的拼圖板，目前已取得 ${puzzleStage*3} 片`);
   tray.setAttribute('aria-label',`已取得、尚未放好的拼圖`);
-  $('#nextMission').classList.add('hidden');
-  $('#nextMission3').classList.add('hidden');
-  $('#finishStory').classList.add('hidden');
-  $('#puzzleMessage').textContent = '點選拼圖，再放到正確位置。';
+  $('#puzzleMessage').textContent = '點選拼圖，或拖到九宮格的正確位置。';
   for (let index = 0; index < 9; index++) {
     const slot = document.createElement('button');
     slot.type = 'button';
@@ -945,28 +943,59 @@ function renderPuzzleBoard() {
     if (placedPieces.has(index)) slot.classList.add('placed');
     slot.innerHTML = pieceSvg(index,!placedPieces.has(index));
     slot.addEventListener('click', () => placePiece(index));
-    slot.addEventListener('dragover', event => { if (awardedPieces.has(index)) event.preventDefault(); });
-    slot.addEventListener('drop', event => {
-      event.preventDefault();
-      selectedPiece = Number(event.dataTransfer.getData('text/plain'));
-      placePiece(index);
-    });
     board.append(slot);
   }
   puzzleOrder.filter(index => awardedPieces.has(index) && !placedPieces.has(index)).forEach(index => {
     const piece = document.createElement('button');
     piece.type = 'button';
     piece.className = 'puzzle-piece';
-    piece.draggable = true;
     piece.dataset.index = String(index);
-    piece.setAttribute('aria-label', `拼圖第 ${index+1} 片，點選後選擇拼圖板位置`);
+    piece.setAttribute('aria-label', `拼圖第 ${index+1} 片，可點選後選位置，也可拖到九宮格`);
     piece.innerHTML = pieceSvg(index);
+    let drag = null;
+    let suppressClick = false;
+    piece.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      drag = {pointerId:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
+      piece.setPointerCapture?.(event.pointerId);
+    });
+    piece.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (Math.hypot(dx,dy) < 8 && !drag.moved) return;
+      drag.moved = true;
+      piece.classList.add('dragging');
+      piece.style.transform = `translate(${dx}px,${dy}px)`;
+    });
+    piece.addEventListener('pointerup', event => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const moved = drag.moved;
+      drag = null;
+      piece.style.pointerEvents = 'none';
+      const slot = moved ? document.elementFromPoint(event.clientX,event.clientY)?.closest('.puzzle-slot') : null;
+      piece.style.pointerEvents = '';
+      piece.style.transform = '';
+      piece.classList.remove('dragging');
+      if (!moved) return;
+      suppressClick = true;
+      window.setTimeout(() => { suppressClick = false; }, 350);
+      if (slot) {
+        selectedPiece = index;
+        placePiece(Number(slot.dataset.index));
+      }
+    });
+    piece.addEventListener('pointercancel', () => {
+      drag = null;
+      piece.style.transform = '';
+      piece.classList.remove('dragging');
+    });
     piece.addEventListener('click', () => {
+      if (suppressClick) return;
       selectedPiece = index;
       document.querySelectorAll('.puzzle-piece').forEach(el => el.classList.toggle('selected',el === piece));
       $('#puzzleMessage').textContent = '請選擇拼圖的位置。';
     });
-    piece.addEventListener('dragstart', event => event.dataTransfer.setData('text/plain',String(index)));
     tray.append(piece);
   });
 }
@@ -994,10 +1023,14 @@ function placePiece(index) {
   const count = placedPieces.size;
   const goal = puzzleStage * 3;
   $('#puzzleMessage').textContent = count === goal ? '' : `已放好 ${count} 片。`;
-  if (count === 3 && puzzleStage === 1) $('#nextMission').classList.remove('hidden');
-  if (count === 6 && puzzleStage === 2) $('#nextMission3').classList.remove('hidden');
-  if (count === 9 && puzzleStage === 3) {
-    $('#rewardTitle').textContent = '完整的零食圖案！';
-    $('#finishStory').classList.remove('hidden');
+  if (count === goal) {
+    const completedStage = puzzleStage;
+    puzzleAdvanceTimer = window.setTimeout(() => {
+      puzzleAdvanceTimer = null;
+      if (puzzleStage !== completedStage || placedPieces.size !== goal) return;
+      if (completedStage === 1) startCallNumberIntro();
+      else if (completedStage === 2) startNewBooksMission();
+      else finishStory();
+    }, 1200);
   }
 }
