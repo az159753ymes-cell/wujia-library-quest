@@ -67,10 +67,28 @@ let sortLessonAutoplayTimer = null;
 let chodaScenesPrepared = false;
 const chodaSceneImages = [];
 let newBooksBackgroundReady = Promise.resolve();
+let snackDataUrlPromise = null;
+
+function prepareSnackDataUrl() {
+  if (snackDataUrlPromise || typeof fetch !== 'function' || typeof FileReader !== 'function') return;
+  snackDataUrlPromise = fetch('assets/snack.webp')
+    .then(response => response.ok ? response.blob() : null)
+    .then(blob => blob ? new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') window.__snackImageHref = reader.result;
+        resolve();
+      };
+      reader.onerror = () => resolve();
+      reader.readAsDataURL(blob);
+    }) : null)
+    .catch(() => {});
+}
 
 function prepareChodaScenes() {
   if (chodaScenesPrepared) return;
   chodaScenesPrepared = true;
+  prepareSnackDataUrl();
   for (const src of [
     'assets/choda-library-night.webp','assets/choda-task-aisle.webp','assets/new-books-display.webp',
     'assets/snack.webp','assets/call-number-spine.webp','assets/choda-cutout.webp',
@@ -444,6 +462,7 @@ function chodaAmbush() {
     dialogueIndex = 0;
     renderDialogue();
     show('dialogue');
+    if (typeof prepareMissionBooks === 'function') prepareMissionBooks();
     finaleTimer = null;
   },4200);
 }
@@ -501,7 +520,7 @@ function renderDialogue() {
 
 function nextDialogue() {
   if (dialogueIndex < dialogue.length - 1) { dialogueIndex++; renderDialogue(); }
-  else show('missionIntro');
+  else { prepareMissionBooks(); show('missionIntro'); }
 }
 
 function pick(array) { return array[Math.floor(Math.random() * array.length)]; }
@@ -528,8 +547,33 @@ function pickQuizPair() {
   return [pick(easy.length ? easy : BOOK_BANK.easy),pick(hard.length ? hard : BOOK_BANK.hard)];
 }
 
+let pendingQuizPair = null;
+const preloadedBookCovers = new Map();
+
+function bookCoverSrc(book) {
+  return `assets/books/${book.cover}.${book.coverExt || 'webp'}`;
+}
+
+function preloadBookCover(book) {
+  if (!book || typeof Image !== 'function') return;
+  const src = bookCoverSrc(book);
+  if (preloadedBookCovers.has(src)) return;
+  const image = new Image();
+  image.decoding = 'async';
+  image.src = src;
+  if (image.decode) image.decode().catch(() => {});
+  preloadedBookCovers.set(src, image);
+}
+
+function prepareMissionBooks() {
+  if (!pendingQuizPair) pendingQuizPair = pickQuizPair();
+  pendingQuizPair.forEach(preloadBookCover);
+}
+
 function startMission() {
-  quizPair = pickQuizPair();
+  quizPair = pendingQuizPair || pickQuizPair();
+  pendingQuizPair = null;
+  quizPair.forEach(preloadBookCover);
   quizIndex = 0;
   renderQuestion();
   show('quiz');
@@ -539,9 +583,11 @@ function renderQuestion() {
   mistakes = 0; solved = false;
   const book = quizPair[quizIndex];
   $('#bookTitle').textContent = `《${book.title}》`;
-  $('#bookImage').src = `assets/books/${book.cover}.${book.coverExt || 'webp'}`;
-  $('#bookImage').alt = `《${book.title}》的博客來書封`;
-  $('#bookImage').classList.toggle('zoomed-cover',book.cover === '0010435217');
+  const bookImg = $('#bookImage');
+  bookImg.decoding = 'sync';
+  bookImg.src = bookCoverSrc(book);
+  bookImg.alt = `《${book.title}》的博客來書封`;
+  bookImg.classList.toggle('zoomed-cover',book.cover === '0010435217');
   $('#answer').value = '';
   $('#answer').disabled = false;
   $('#quizForm button').disabled = false;
@@ -931,7 +977,8 @@ function pieceSvg(index, outlineOnly = false) {
   const clipId = `pieceClip${++puzzleSvgSerial}`;
   const row = Math.floor(index / 3);
   const col = index % 3;
-  return `<svg viewBox="-15 -15 130 130" aria-hidden="true" focusable="false"><defs><clipPath id="${clipId}"><path d="${path}"/></clipPath></defs>${outlineOnly ? `<path d="${path}" fill="#efe8f5" stroke="#b79ad0" stroke-width="2.5" stroke-dasharray="5 4"/>` : `<image href="assets/snack.webp" x="${-col*100}" y="${-row*100}" width="300" height="300" preserveAspectRatio="none" clip-path="url(#${clipId})"/><path d="${path}" fill="none" stroke="#fff8d5" stroke-width="2.6"/>`}</svg>`;
+  const snackHref = (typeof window !== 'undefined' && window.__snackImageHref) || 'assets/snack.webp';
+  return `<svg viewBox="-15 -15 130 130" aria-hidden="true" focusable="false"><defs><clipPath id="${clipId}"><path d="${path}"/></clipPath></defs>${outlineOnly ? `<path d="${path}" fill="#efe8f5" stroke="#b79ad0" stroke-width="2.5" stroke-dasharray="5 4"/>` : `<image href="${snackHref}" x="${-col*100}" y="${-row*100}" width="300" height="300" preserveAspectRatio="none" clip-path="url(#${clipId})"/><path d="${path}" fill="none" stroke="#fff8d5" stroke-width="2.6"/>`}</svg>`;
 }
 
 function renderPuzzle() {
