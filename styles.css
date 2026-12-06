@@ -436,3 +436,16 @@
 @media(max-width:900px){#newBooksGame .new-books-task{right:16px;width:min(700px,calc(100% - 32px))}#ending .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue,#ending [data-phase="librarian"] .ending-dialogue{left:50%;right:auto;transform:translateX(-50%);width:min(88%,620px)}#ending .ending-dialogue::after{display:none}}
 @media(max-width:560px){#newBookForm .primary{font-size:15px;padding:10px 12px;min-height:56px}#newBookForm input{font-size:15px}}
 #ending [data-phase="choda"] .ending-student,#ending [data-phase="librarian"] .ending-student{transform:none}
+
+/* 平板點按排序操作時，避免觸控 hover 與頁面捲動吃掉第一次點按。 */
+button{touch-action:manipulation}
+@media(hover:none){button:hover{filter:none}.sort-book:hover:not(.dragging){transform:none}}
+#sortGame .sort-actions{position:sticky;bottom:0;z-index:8;padding:8px 0;background:#fff9e9}
+#sortGame .sort-actions button{touch-action:manipulation}
+@media(max-height:650px){#sortGame .sort-game-card{padding:14px}#sortGame .sort-heading{min-height:56px}#sortGame .sort-instruction{margin-bottom:8px}#sortGame .sort-shelf{min-height:210px;padding:10px}#sortGame .sort-book{min-height:185px;padding-top:10px}#sortGame .sort-feedback{min-height:30px;margin:7px 0}#sortGame .sort-actions{padding:4px 0}}
+
+/* 休館對話置於兩個角色之間，學生的臉留在對話框外。 */
+#ending [data-phase="librarian"] .ending-dialogue{top:4%;left:50%;right:auto;transform:translateX(-50%);width:min(42vw,500px)}
+#ending [data-phase="librarian"] .ending-student-return{right:0;height:58%}
+@media(max-width:900px){#ending [data-phase="librarian"] .ending-dialogue{width:min(58vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:42%}}
+@media(max-width:600px){#ending [data-phase="librarian"] .ending-dialogue{top:2%;width:min(88vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:37%}}

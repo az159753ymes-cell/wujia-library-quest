@@ -34,6 +34,21 @@ class Element {
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const bindTapSource = source.slice(source.indexOf('function bindSortTap('),source.indexOf("bindSortTap($('#checkSort')"));
+const touchButton = new Element();
+let touchActions = 0;
+let tapTime = 1000;
+vm.runInNewContext(`${bindTapSource} bindSortTap(button, () => { onAction(); });`, {
+  button: touchButton, onAction: () => { touchActions++; }, Date: {now: () => tapTime}, Math
+});
+touchButton.events.pointerdown({pointerType:'touch',pointerId:7,clientX:10,clientY:10});
+touchButton.events.pointerup({pointerType:'touch',pointerId:7,clientX:10,clientY:10});
+assert.equal(touchActions, 1, 'one touch must activate the sort button');
+touchButton.events.click();
+assert.equal(touchActions, 1, 'synthetic click must not activate it twice');
+tapTime = 1800;
+touchButton.events.click();
+assert.equal(touchActions, 2, 'keyboard and mouse clicks still activate once');
 assert.match(html, /id="sortVideo"[^>]*controls[^>]*playsinline/);
 assert.match(html, /src="assets\/sort-lesson\.mp4" type="video\/mp4"/);
 assert.ok(fs.statSync(path.join(__dirname, '..', 'assets', 'sort-lesson.mp4')).size > 100000);

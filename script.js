@@ -55,7 +55,7 @@ const chodaSceneImages = [];
 function prepareChodaScenes() {
   if (chodaScenesPrepared) return;
   chodaScenesPrepared = true;
-  for (const src of ['assets/choda-library-night.png','assets/choda-task-aisle.png']) {
+  for (const src of ['assets/choda-library-night.png','assets/choda-task-aisle.png','assets/new-books-display.png']) {
     const image = new Image();
     image.src = src;
     if (image.decode) image.decode().catch(() => {});
@@ -142,8 +142,28 @@ $('#quizForm').addEventListener('submit', checkAnswer);
 $('#nextQuestion').addEventListener('click', nextQuestion);
 $('#sortIntroNext').addEventListener('click', advanceCallNumberIntro);
 $('#startSortGame').addEventListener('click', startSortGame);
-$('#checkSort').addEventListener('click', checkSort);
-$('#nextSort').addEventListener('click', nextSortRound);
+function bindSortTap(button, action) {
+  let touchStart = null;
+  let lastTouchTap = 0;
+  button.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') touchStart = {id:event.pointerId,x:event.clientX,y:event.clientY};
+  });
+  button.addEventListener('pointerup', event => {
+    if (!touchStart || event.pointerId !== touchStart.id) return;
+    const distance = Math.hypot(event.clientX-touchStart.x,event.clientY-touchStart.y);
+    touchStart = null;
+    if (distance > 12) { lastTouchTap = Date.now(); return; }
+    lastTouchTap = Date.now();
+    action();
+  });
+  button.addEventListener('pointercancel', () => { touchStart = null; });
+  button.addEventListener('click', () => {
+    if (Date.now() - lastTouchTap < 700) return;
+    action();
+  });
+}
+bindSortTap($('#checkSort'), checkSort);
+bindSortTap($('#nextSort'), nextSortRound);
 $('#visitNewBooks').addEventListener('click', () => show('newBooksGame'));
 $('#newBookForm').addEventListener('submit', completeNewBookMission);
 $('#endingNext').addEventListener('click', advanceEnding);
@@ -454,7 +474,7 @@ function renderDialogue() {
   $('#speaker').textContent = line.speaker;
   $('#dialogueTitle').textContent = line.title;
   $('#dialogueText').textContent = line.text.replace(/([。！？])\s*(?=\S)/g,'$1\n');
-  $('#dialogueNext').textContent = dialogueIndex === dialogue.length - 1 ? '接受任務' : '繼續　→';
+  $('#dialogueNext').textContent = dialogueIndex === dialogue.length - 1 ? '接受任務' : '繼續';
 }
 
 function nextDialogue() {
@@ -527,7 +547,7 @@ function checkAnswer(event) {
     $('#quizForm button').disabled = true;
     feedback.textContent = `答對了！這本書在「${book.category}」相關分類。`;
     feedback.className = 'quiz-feedback good';
-    $('#nextQuestion').textContent = quizIndex === 0 ? '挑戰反差題　→' : '領取 3 片拼圖　→';
+    $('#nextQuestion').textContent = quizIndex === 0 ? '挑戰反差題' : '領取 3 片拼圖';
     $('#nextQuestion').classList.remove('hidden');
   } else {
     mistakes++;
@@ -569,7 +589,7 @@ function renderCallNumberIntro() {
   document.querySelectorAll('#sortIntro [data-call-field]').forEach(field => {
     field.classList.toggle('spotlight',line.fields.includes(field.dataset.callField));
   });
-  $('#sortIntroNext').textContent = callNumberIntroIndex === callNumberIntro.length - 1 ? '看示範影片　→' : '繼續聽　→';
+  $('#sortIntroNext').textContent = callNumberIntroIndex === callNumberIntro.length - 1 ? '看示範影片' : '繼續聽';
 }
 
 function advanceCallNumberIntro() {
@@ -774,7 +794,7 @@ function checkSort() {
     $('#sortFeedback').textContent = '';
     $('#sortPassStamp').classList.add('visible');
     $('#checkSort').classList.add('hidden');
-    $('#nextSort').textContent = sortRoundIndex === sortRounds.length-1 ? '領取 3 片拼圖　→' : '下一輪　→';
+    $('#nextSort').textContent = sortRoundIndex === sortRounds.length-1 ? '領取 3 片拼圖' : '下一輪';
     $('#nextSort').classList.remove('hidden');
   } else {
     $('#sortFeedback').textContent = `再看看！${sortRounds[sortRoundIndex].hint}`.replace(/。(?=\S)/g,'。\n');
@@ -832,12 +852,12 @@ function renderEnding() {
     speaker.textContent = '學生';
     title.textContent = '巧達，這是我們拼好的零食！';
     dialogue.textContent = '';
-    next.textContent = '交給巧達　→';
+    next.textContent = '交給巧達';
   } else if (endingStep === 1) {
     speaker.textContent = '巧達';
     title.textContent = '下次再來玩！';
     dialogue.textContent = `你在新書陳列區找到《${observedNewBookTitle}》，\n五誥棧圖書館還有許多好書供你閱覽，\n歡迎下次再來五誥棧圖書館找我玩喔！`;
-    next.textContent = '繼續　→';
+    next.textContent = '繼續';
   } else {
     speaker.textContent = '館員';
     title.textContent = '準備休館了';

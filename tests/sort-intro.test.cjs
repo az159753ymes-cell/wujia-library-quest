@@ -59,7 +59,7 @@ for (let index=1;index<expectedHighlights.length;index++) {
 }
 assert.equal(nodes.sortIntroText.textContent,'先看示範影片，再開始書架秩序戰。\n記住！先比分類號，由小到大；相同時再比作者號。');
 assert.equal(nodes.sortIntro.dataset.line,'final');
-assert.equal(nodes.sortIntroNext.textContent,'看示範影片　→');
+assert.equal(nodes.sortIntroNext.textContent,'看示範影片');
 vm.runInContext('advanceCallNumberIntro()',context);
 assert.equal(shown,'sortLesson');
 vm.runInContext('startCallNumberIntro()',context);
