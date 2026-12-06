@@ -105,9 +105,9 @@
 #story .story-reply span{display:block;font-size:14px;font-weight:800;color:#4d765f}
 #story .story-reply strong{display:block;font-size:22px}
 #story .story-progress{position:absolute;z-index:5;top:16px;left:50%;transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:rgba(20,47,45,.84);color:white;font-size:15px;font-weight:900;letter-spacing:.06em}
-#story .story-loose-book{position:absolute;z-index:1;right:26%;top:14%;width:clamp(130px,15vw,240px);height:auto;opacity:0;pointer-events:none}
+#story .story-loose-book{position:absolute;z-index:3;right:12%;top:6%;width:clamp(110px,12.5vw,195px);height:auto;opacity:0;pointer-events:none}
 #story[data-step="3"] .story-loose-book,#story[data-step="4"] .story-loose-book,#story[data-step="5"] .story-loose-book{opacity:1;animation:story-book-drift 2.5s ease-in-out infinite alternate}
-@keyframes story-book-drift{from{transform:translate(-20px,25px) rotate(-14deg)}to{transform:translate(15px,-17px) rotate(5deg)}}
+@keyframes story-book-drift{from{transform:translate(-8px,10px) rotate(-14deg)}to{transform:translate(10px,-8px) rotate(5deg)}}
 @media(max-width:900px){
   #story .story-figure{height:54vh;bottom:15vh}
   #story .story-librarian{left:-6vw}
