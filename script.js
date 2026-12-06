@@ -117,7 +117,6 @@ $('#nextSort').addEventListener('click', nextSortRound);
 $('#visitNewBooks').addEventListener('click', () => show('newBooksGame'));
 $('#newBookForm').addEventListener('submit', completeNewBookMission);
 $('#finishStory').addEventListener('click', finishStory);
-$('#restart').addEventListener('click', restartStory);
 $('#restartEnding').addEventListener('click', restartStory);
 function restartStory() {
   openingIndex = 0;
@@ -540,7 +539,7 @@ const sortRounds = [
 ];
 let sortRoundIndex = 0;
 let sortOrder = [];
-let selectedSortIndex = null;
+let sortDrag = null;
 let sortLocked = false;
 
 function compareCallNumbers(a,b) {
@@ -564,10 +563,10 @@ function renderSortRound() {
   if (sortOrder.every((book,index) => book.id === round.books[index].id)) {
     [sortOrder[0],sortOrder[1]] = [sortOrder[1],sortOrder[0]];
   }
-  selectedSortIndex = null;
+  sortDrag = null;
   sortLocked = false;
   $('#sortRound').textContent = `第 ${sortRoundIndex+1} 輪／${sortRounds.length}`;
-  $('#sortInstruction').textContent = `${round.instruction}點選兩本書即可交換位置。`;
+  $('#sortInstruction').textContent = `${round.instruction}按住書卡，拖到想放的位置。`;
   $('#sortFeedback').textContent = '';
   $('#checkSort').classList.remove('hidden');
   $('#nextSort').classList.add('hidden');
@@ -581,27 +580,82 @@ function renderSortBooks() {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'sort-book';
-    if (selectedSortIndex === index) card.classList.add('selected');
-    card.setAttribute('aria-label',`第 ${index+1} 本：分類號 ${book.classification}，第二行 ${book.author}。點選交換位置`);
+    card.setAttribute('aria-label',`第 ${index+1} 本：分類號 ${book.classification}，第二行 ${book.author}。按住拖曳排序；鍵盤可用左右方向鍵移動`);
     card.innerHTML = `<span class="sort-classification">${book.classification}</span><span class="sort-author">${book.author}</span>${book.volume ? `<span class="sort-volume">${book.volume}</span>` : ''}<small>${book.barcode}</small>`;
-    card.addEventListener('click', () => selectSortBook(index));
+    card.addEventListener('pointerdown', event => startSortDrag(event,index,card));
+    card.addEventListener('pointermove', event => moveSortDrag(event,card));
+    card.addEventListener('pointerup', event => finishSortDrag(event,card));
+    card.addEventListener('pointercancel', () => cancelSortDrag(card));
+    card.addEventListener('keydown', event => moveSortByKeyboard(event,index));
     shelf.append(card);
   });
 }
 
-function selectSortBook(index) {
-  if (sortLocked) return;
-  if (selectedSortIndex === null) {
-    selectedSortIndex = index;
-    $('#sortFeedback').textContent = '再點一本書，交換兩本的位置。';
-  } else if (selectedSortIndex === index) {
-    selectedSortIndex = null;
-  } else {
-    [sortOrder[selectedSortIndex],sortOrder[index]] = [sortOrder[index],sortOrder[selectedSortIndex]];
-    selectedSortIndex = null;
-    $('#sortFeedback').textContent = '位置已交換。排好後按「確認順序」。';
+function startSortDrag(event,index,card) {
+  if (sortLocked || sortDrag || event.button !== 0) return;
+  event.preventDefault();
+  const shelf = $('#sortShelf');
+  sortDrag = {pointerId:event.pointerId,index,startX:event.clientX,startY:event.clientY,startScroll:shelf.scrollLeft,targetIndex:null,moved:false};
+  card.setPointerCapture(event.pointerId);
+  card.classList.add('dragging');
+  card.setAttribute('aria-grabbed','true');
+  $('#sortFeedback').textContent = '拖到想放的位置，再放開書卡。';
+}
+
+function moveSortDrag(event,card) {
+  if (!sortDrag || sortDrag.pointerId !== event.pointerId) return;
+  const shelf = $('#sortShelf');
+  const dx = event.clientX - sortDrag.startX;
+  const dy = event.clientY - sortDrag.startY;
+  if (Math.hypot(dx,dy) > 5) sortDrag.moved = true;
+  if (!sortDrag.moved) return;
+  const shelfRect = shelf.getBoundingClientRect();
+  if (event.clientX < shelfRect.left + 36) shelf.scrollLeft -= 12;
+  if (event.clientX > shelfRect.right - 36) shelf.scrollLeft += 12;
+  card.style.transform = `translate(${dx + shelf.scrollLeft - sortDrag.startScroll}px,${dy}px)`;
+  const others = [...shelf.children].filter(item => item !== card);
+  others.forEach(item => item.classList.remove('drop-before','drop-after'));
+  if (event.clientX < shelfRect.left - 30 || event.clientX > shelfRect.right + 30 || event.clientY < shelfRect.top - 30 || event.clientY > shelfRect.bottom + 30) {
+    sortDrag.targetIndex = null;
+    return;
   }
+  const target = others.findIndex(item => event.clientX < item.getBoundingClientRect().left + item.getBoundingClientRect().width / 2);
+  sortDrag.targetIndex = target < 0 ? others.length : target;
+  if (target < 0) others[others.length-1]?.classList.add('drop-after');
+  else others[target].classList.add('drop-before');
+}
+
+function finishSortDrag(event,card) {
+  if (!sortDrag || sortDrag.pointerId !== event.pointerId) return;
+  moveSortDrag(event,card);
+  const {index,targetIndex,moved} = sortDrag;
+  cancelSortDrag(card);
+  if (!moved || targetIndex === null || targetIndex === index) return;
+  const [book] = sortOrder.splice(index,1);
+  sortOrder.splice(targetIndex,0,book);
+  $('#sortFeedback').textContent = '書已移到新位置。排好後按「確認順序」。';
   renderSortBooks();
+}
+
+function cancelSortDrag(card) {
+  if (!sortDrag) return;
+  card.style.transform = '';
+  card.classList.remove('dragging');
+  card.setAttribute('aria-grabbed','false');
+  [...$('#sortShelf').children].forEach(item => item.classList.remove('drop-before','drop-after'));
+  sortDrag = null;
+}
+
+function moveSortByKeyboard(event,index) {
+  if (sortLocked || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const target = index + (event.key === 'ArrowRight' ? 1 : -1);
+  if (target < 0 || target >= sortOrder.length) return;
+  const [book] = sortOrder.splice(index,1);
+  sortOrder.splice(target,0,book);
+  $('#sortFeedback').textContent = '書已移到新位置。排好後按「確認順序」。';
+  renderSortBooks();
+  $('#sortShelf').children[target].focus();
 }
 
 function checkSort() {
@@ -609,7 +663,7 @@ function checkSort() {
   const correct = [...sortRounds[sortRoundIndex].books].sort(compareCallNumbers);
   if (sortOrder.every((book,index) => book.id === correct[index].id)) {
     sortLocked = true;
-    selectedSortIndex = null;
+    sortDrag = null;
     renderSortBooks();
     $('#sortFeedback').textContent = '排序正確！書架又整齊了一排。';
     $('#checkSort').classList.add('hidden');

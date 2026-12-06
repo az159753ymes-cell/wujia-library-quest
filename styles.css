@@ -304,9 +304,12 @@
 #sortLesson #startSortGame{margin-top:5px}
 #sortGame .sort-instruction{margin-bottom:18px}
 .sort-shelf{display:flex;gap:12px;align-items:stretch;width:100%;min-height:310px;overflow-x:auto;padding:16px;border:4px solid #71508e;border-radius:16px;background:linear-gradient(180deg,#d6b78c,#9a7049 91%,#674227 91%);scrollbar-color:#8759ba #e8d0aa}
-.sort-book{display:flex;flex:0 0 clamp(132px,16vw,160px);flex-direction:column;align-items:center;gap:8px;min-height:268px;padding:18px 8px 12px;border:5px solid #724390;border-radius:8px 8px 4px 4px;background:#fffef7;color:#221b38;box-shadow:5px 5px 0 #48295f88;touch-action:manipulation;transition:transform .15s,box-shadow .15s}
-.sort-book:hover{transform:translateY(-5px)}
-.sort-book.selected{transform:translateY(-13px);border-color:#f1a71f;box-shadow:0 0 0 6px #ffdf70,5px 10px 0 #48295f88}
+.sort-book{position:relative;display:flex;flex:0 0 clamp(132px,16vw,160px);flex-direction:column;align-items:center;gap:8px;min-height:268px;padding:18px 8px 12px;border:5px solid #724390;border-radius:8px 8px 4px 4px;background:#fffef7;color:#221b38;box-shadow:5px 5px 0 #48295f88;touch-action:none;user-select:none;cursor:grab;transition:transform .15s,box-shadow .15s}
+.sort-book:hover:not(.dragging){transform:translateY(-5px)}
+.sort-book.dragging{z-index:5;cursor:grabbing;transition:none;box-shadow:0 0 0 5px #ffdf70,12px 16px 18px #2b174c77}
+.sort-book.drop-before::before,.sort-book.drop-after::after{content:'';position:absolute;top:4px;bottom:4px;width:8px;border-radius:8px;background:#f7ba2a;box-shadow:0 0 0 3px #fff5b0,0 0 16px #ffde70;pointer-events:none}
+.sort-book.drop-before::before{left:-13px}
+.sort-book.drop-after::after{right:-13px}
 .sort-classification{font-size:clamp(26px,2.8vw,35px);font-weight:900;color:#653d91}
 .sort-author{font-size:clamp(25px,2.7vw,33px);font-weight:800}
 .sort-volume{font-size:18px;font-weight:800}
