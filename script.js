@@ -85,22 +85,56 @@ function prepareSnackDataUrl() {
     .catch(() => {});
 }
 
+function warmDomImage(src) {
+  let cache = document.getElementById('assetWarmCache');
+  if (!cache) {
+    cache = document.createElement('div');
+    cache.id = 'assetWarmCache';
+    cache.setAttribute('aria-hidden', 'true');
+    cache.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:.001;pointer-events:none;overflow:hidden;z-index:-1';
+    document.body.append(cache);
+  }
+  const img = new Image();
+  img.decoding = 'async';
+  img.alt = '';
+  img.src = src;
+  img.style.cssText = 'width:1px;height:1px';
+  cache.append(img);
+  return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+}
+
 function prepareChodaScenes() {
   if (chodaScenesPrepared) return;
   chodaScenesPrepared = true;
   prepareSnackDataUrl();
-  for (const src of [
+  const sceneAssets = [
+    'assets/school-library-night-v2.webp','assets/librarian-cutout.webp','assets/student-cutout-v5.webp',
     'assets/choda-library-night.webp','assets/choda-task-aisle.webp','assets/new-books-display.webp',
     'assets/snack.webp','assets/call-number-spine.webp','assets/choda-cutout.webp',
     'assets/story-loose-book.webp','assets/student-offering-snack.webp','assets/sort-lesson-poster.webp',
     'assets/flying-book-combo.webp','assets/classification-shelf.webp','assets/book-return-box.webp'
-  ]) {
-    const image = new Image();
-    image.src = src;
-    const decoded = image.decode ? image.decode().catch(() => {}) : Promise.resolve();
+  ];
+  const allDecoded = sceneAssets.map(src => {
+    const decoded = warmDomImage(src);
     if (src === 'assets/new-books-display.webp') newBooksBackgroundReady = decoded;
-    chodaSceneImages.push(image);
-  }
+    return decoded;
+  });
+  // 等主要場景與角色圖解碼完畢，再於背景預載 20 本書封與第二關教學影片，不卡住前期畫面。
+  Promise.all(allDecoded).then(() => {
+    for (const book of [...BOOK_BANK.easy, ...BOOK_BANK.hard]) {
+      preloadBookCover(book);
+    }
+    const video = $('#sortVideo');
+    if (video && video.preload !== 'auto') {
+      video.preload = 'auto';
+      try { video.load(); } catch {}
+    }
+  });
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('load', () => {
+    setTimeout(prepareChodaScenes, 150);
+  });
 }
 
 const openingLines = [
