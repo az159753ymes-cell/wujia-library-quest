@@ -10,6 +10,9 @@ const css = fs.readFileSync(path.join(root,'styles.css'),'utf8');
 assert.match(html,/id="reward"[\s\S]*id="sortIntro"[\s\S]*id="sortLesson"/);
 assert.match(script,/\$\('#nextMission'\)\.addEventListener\('click', startCallNumberIntro\)/);
 assert.match(css,/#sortIntro[^{]*\{/);
+const lesson = html.slice(html.indexOf('id="sortLesson"'),html.indexOf('id="sortGame"'));
+assert.doesNotMatch(lesson,/先看教學影片，再把書依索書號從小到大排回書架/);
+assert.match(css,/#sortLesson \.sort-lesson-card\{text-align:left\}/);
 assert.ok(fs.statSync(path.join(root,'assets','call-number-spine.png')).size > 100000);
 
 const fields = ['special','classification','author','year','volume','copy','accession'].map(name => ({

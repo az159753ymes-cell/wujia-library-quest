@@ -50,7 +50,7 @@
 
     <section class="screen" id="rules" aria-labelledby="rulesTitle">
       <div class="wide-panel paper">
-        <h2 class="eyebrow" id="rulesTitle">20 秒飛書挑戰</h2>
+        <h2 class="eyebrow" id="rulesTitle">25 秒飛書挑戰</h2>
         <div class="rules-demo" role="img" aria-label="示範動畫：按住編號 300 的第一本書，劃過另外兩本 300，三本一起進入歸書箱。">
           <svg class="demo-trail" viewBox="0 0 1000 270" preserveAspectRatio="none" aria-hidden="true"><path d="M 190 65 L 810 90 L 190 185"></path></svg>
           <span class="demo-pointer" aria-hidden="true"></span>
@@ -67,7 +67,7 @@
     <section class="screen game-screen" id="game" aria-labelledby="gameTitle">
       <div class="game-hud">
         <div><div class="eyebrow" id="waveLabel">第 1 波｜3 種分類</div><h2 id="gameTitle">劃過相同號碼，挑戰三連擊！</h2></div>
-        <div class="hud-stats"><span class="timer" id="timer" aria-live="off">20</span><span class="score">已歸位 <strong id="score">0</strong> 本</span></div>
+        <div class="hud-stats"><span class="timer" id="timer" aria-live="off">25</span><span class="score">已歸位 <strong id="score">0</strong> 本</span></div>
       </div>
       <p class="game-message" id="gameMessage" role="status">連滿同號碼的 3 本書，就能送進歸書箱！</p>
       <div class="flight-area" id="flightArea" aria-label="飛書連擊區"><svg class="combo-trail" id="comboTrail" aria-hidden="true"><polyline id="comboLine" points=""></polyline></svg><div class="combo-badge hidden" id="comboBadge" aria-hidden="true"></div><div class="game-over hidden" id="gameOver" role="status" aria-live="assertive">GAME OVER</div></div>
@@ -127,7 +127,7 @@
     </section>
 
     <section class="screen" id="sortLesson" aria-labelledby="sortLessonTitle">
-      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><h2 id="sortLessonTitle">任務二：書架秩序戰</h2><p>先看教學影片，再把書依索書號從小到大排回書架。</p><video id="sortVideo" controls playsinline preload="metadata" poster="assets/sort-lesson-poster.png" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><p class="sort-lesson-note">先比分類號；相同時，再比第二行的號碼。</p><button class="primary" id="startSortGame" type="button">開始排序挑戰　→</button></div>
+      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><h2 id="sortLessonTitle">任務二：書架秩序戰</h2><video id="sortVideo" controls playsinline preload="metadata" poster="assets/sort-lesson-poster.png" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><p class="sort-lesson-note">先比分類號；相同時，再比第二行的號碼。</p><button class="primary" id="startSortGame" type="button">開始排序挑戰　→</button></div>
     </section>
 
     <section class="screen" id="sortGame" aria-labelledby="sortGameTitle">

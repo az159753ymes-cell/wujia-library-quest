@@ -28,7 +28,7 @@ const BOOK_BANK = {
 
 const $ = selector => document.querySelector(selector);
 const screens = ['entrance','arrival','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
-const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'20 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
+const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'25 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
 let gameTimer = null;
 let gameStart = 0;
 let ambushed = false;
@@ -405,7 +405,7 @@ function startGame() {
   $('#returnBox').classList.remove('ambush','highlight');
   flightArea.classList.remove('storm','ambushed');
   $('#timer').classList.remove('urgent');
-  $('#timer').textContent = '20';
+  $('#timer').textContent = '25';
   $('#score').textContent = '0';
   $('#gameMessage').textContent = '連滿同號碼的 3 本書，就能送進歸書箱！';
   score = 0; bookSerial = 0; activeStroke = null; ambushed = false;
@@ -419,10 +419,10 @@ function startGame() {
 
 function tick() {
   const elapsed = (performance.now() - gameStart) / 1000;
-  const remaining = Math.max(0,Math.ceil(20 - elapsed));
+  const remaining = Math.max(0,Math.ceil(25 - elapsed));
   $('#timer').textContent = String(remaining);
   $('#timer').classList.toggle('urgent',remaining <= 5);
-  if (elapsed >= 20) { chodaAmbush(); return; }
+  if (elapsed >= 25) { chodaAmbush(); return; }
   if (elapsed >= 6 && gamePhase === 0) setGamePhase(1);
 }
 
