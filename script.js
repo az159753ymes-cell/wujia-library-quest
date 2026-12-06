@@ -27,8 +27,8 @@ const BOOK_BANK = {
 };
 
 const $ = selector => document.querySelector(selector);
-const screens = ['entrance','arrival','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
-const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'22 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
+const screens = ['entrance','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
+const chapterNames = { entrance:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'22 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
 let gameTimer = null;
 let gameStart = 0;
 let ambushed = false;
@@ -55,7 +55,7 @@ const chodaSceneImages = [];
 function prepareChodaScenes() {
   if (chodaScenesPrepared) return;
   chodaScenesPrepared = true;
-  for (const src of ['assets/choda-library-night.png','assets/choda-task-aisle.png','assets/new-books-display.png']) {
+  for (const src of ['assets/choda-library-night.png','assets/choda-task-aisle.png','assets/new-books-display.png','assets/snack.png','assets/call-number-spine.png']) {
     const image = new Image();
     image.src = src;
     if (image.decode) image.decode().catch(() => {});
@@ -66,7 +66,7 @@ function prepareChodaScenes() {
 const openingLines = [
   { speaker:'館員', side:'librarian', title:'「歡迎來圖書館！」', text:'咦，你們還在學校呀？今天想找什麼書？我可以幫你們。' },
   { speaker:'學生', side:'student', title:'「我們想借幾本書。」', text:'謝謝館員！我們剛走到門口，就聽見裡面有翻頁的聲音。' },
-  { speaker:'館員', side:'librarian', title:'「你們也聽見了嗎？」', text:'我以為只有我聽到……剛才才把書排好，那邊的書架又傳來聲音。' },
+  { speaker:'館員', side:'librarian', title:'「你們也聽見了嗎？」', text:'我以為只有我聽到……剛才才把書排好，\n那邊的書架又傳來聲音。' },
   { speaker:'學生', side:'student', title:'「書……自己飛起來了？」', text:'等等！那本書沒有掉下來，它真的在空中飛！' },
   { speaker:'館員', side:'librarian', title:'「請幫我把書放回去！」', text:'最近每到半夜，圖書館的書就會飛起來。我剛才發現大門也打不開了！請幫我把書放回原位，不然我們可能會被困在這裡。' },
   { speaker:'學生', side:'student', title:'「我來幫忙！」', text:'我們一起把書放回書架。館員，教我怎麼做吧！' }
@@ -123,12 +123,8 @@ function enterLibrary() {
   $('#entranceStage').classList.add('departing');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.setTimeout(() => {
-    show('arrival');
-    $('#arrivalStage').classList.add('entering');
-    window.setTimeout(() => {
-      show('story');
-      $('#storyNext').focus();
-    }, reducedMotion ? 450 : 3600);
+    show('story');
+    $('#storyNext').focus();
   }, reducedMotion ? 100 : 700);
 }
 
@@ -688,7 +684,6 @@ function renderSortRound() {
   sortDrag = null;
   sortLocked = false;
   $('#sortPassStamp').dataset.round = String(sortRoundIndex + 1);
-  $('#sortRound').textContent = `第 ${sortRoundIndex+1} 輪／${sortRounds.length}`;
   $('#sortInstruction').textContent = sortRoundIndex === 0 ? round.instruction : '';
   if (sortRoundIndex === 0) $('#sortInstruction').classList.remove('hidden');
   else $('#sortInstruction').classList.add('hidden');

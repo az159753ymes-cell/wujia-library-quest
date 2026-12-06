@@ -29,6 +29,8 @@ class Element {
 }
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+assert.match(html, /class="puzzle-workspace"><h2 id="rewardTitle">取得三片拼圖！<\/h2><div class="puzzle-board"/);
 const block = source.slice(source.indexOf('let selectedPiece = null;'));
 const nodes = {puzzleBoard: new Element(), puzzleTray: new Element(), puzzleMessage: new Element(), rewardTitle: new Element()};
 const all = selector => {

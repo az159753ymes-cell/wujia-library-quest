@@ -141,25 +141,16 @@
 .topbar .brand:focus-visible{outline:3px solid #ffda6b;outline-offset:5px}
 
 /* 夜晚門口保留為靜態插畫；進館後才切到館內場景。 */
-#entrance,#arrival{--arrival-height:max(500px,calc(100svh - 72px))}
+#entrance{--arrival-height:max(500px,calc(100svh - 72px))}
 #entrance.active{display:block;height:var(--arrival-height);padding:0;overflow:hidden;background:url('assets/school-library-night-v2.png') center/cover no-repeat}
 .entrance-stage{position:relative;width:100%;height:100%;background:url('assets/library-entrance-night.png') center/100% 100% no-repeat;transition:opacity .7s ease}
 .entrance-stage.departing{opacity:0}
-#arrival.active{display:block;height:var(--arrival-height);padding:0;overflow:hidden}
-.arrival-stage{position:relative;width:100%;height:100%;overflow:hidden;background:#d8d2c4}
-.arrival-library{position:absolute;inset:0;background:url('assets/school-library-night-v2.png') center/cover no-repeat;transform:scale(1)}
-.arrival-stage.entering .arrival-library{animation:library-arrive 3.2s ease-out both}
-.arrival-librarian{position:absolute;z-index:2;left:clamp(-78px,-1.4vw,-18px);bottom:-22vh;height:90vh;width:auto;max-width:none;object-fit:contain;opacity:0;transform:translate(-12vw,3vh) scale(.9);filter:drop-shadow(10px 14px 8px rgba(11,28,27,.42))}
-.arrival-stage.entering .arrival-librarian{animation:librarian-glide 2.2s .95s ease-out both}
 .entrance-caption{position:absolute;z-index:3;left:50%;bottom:clamp(15px,3vh,35px);transform:translateX(-50%);width:min(92vw,620px);padding:16px 24px 19px;border:2px solid rgba(255,255,255,.75);border-radius:20px;background:rgba(18,47,45,.88);box-shadow:0 12px 30px rgba(5,23,24,.35);backdrop-filter:blur(5px);color:#fff;text-align:center}
 .entrance-caption p{margin:0 0 12px;font-size:clamp(15px,1.35vw,19px);line-height:1.5}
 .arrival-enter{min-height:52px;padding:9px 25px;border:2px solid #f9f2d1;border-radius:13px;background:#f9f2d1;color:#1c4d44;font-size:19px;font-weight:900;box-shadow:0 5px 0 #ad986f}
 .arrival-enter:hover{background:#fff9df;transform:translateY(-2px)}
-@keyframes library-arrive{from{filter:brightness(.98);transform:scale(1)}to{filter:brightness(1);transform:scale(1.04)}}
-@keyframes librarian-glide{from{opacity:0;transform:translate(-12vw,3vh) scale(.9)}to{opacity:1;transform:translate(0,0) scale(1)}}
-@media(max-width:900px){#entrance,#arrival{--arrival-height:max(500px,calc(100svh - 60px))}.entrance-caption{bottom:12px;padding:14px 17px}.arrival-librarian{height:66vh;bottom:13vh;left:-13vw}}
-@media(max-width:600px){.arrival-librarian{height:55vh;bottom:19vh;left:-19vw}}
-@media(prefers-reduced-motion:reduce){.entrance-stage{transition:none}.arrival-stage.entering .arrival-library,.arrival-stage.entering .arrival-librarian{animation:none}.arrival-stage.entering .arrival-librarian{opacity:1;transform:none}}
+@media(max-width:900px){#entrance{--arrival-height:max(500px,calc(100svh - 60px))}.entrance-caption{bottom:12px;padding:14px 17px}}
+@media(prefers-reduced-motion:reduce){.entrance-stage{transition:none}}
 @media(max-width:900px){#story[data-step="4"] .story-dialogue{bottom:6vh}}
 
 /* 飛書連擊：手繪飛書、連線軌跡與巧達搗亂效果。 */
@@ -449,3 +440,23 @@ button{touch-action:manipulation}
 #ending [data-phase="librarian"] .ending-student-return{right:0;height:58%}
 @media(max-width:900px){#ending [data-phase="librarian"] .ending-dialogue{width:min(58vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:42%}}
 @media(max-width:600px){#ending [data-phase="librarian"] .ending-dialogue{top:2%;width:min(88vw,500px)}#ending [data-phase="librarian"] .ending-student-return{height:37%}}
+
+/* 拼圖標題只對齊九宮格，待放拼圖片維持右側置中。 */
+.puzzle-workspace #rewardTitle{grid-column:1;grid-row:1;margin:0 0 8px;text-align:center}
+.puzzle-workspace .puzzle-board{grid-column:1;grid-row:2}
+.puzzle-workspace .puzzle-tray{grid-column:2;grid-row:1 / 3}
+
+/* 排序提示和操作按鈕並排，整張卡片在平板高度內呈現。 */
+#sortGame .sort-result-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;margin-top:12px;min-height:60px}
+#sortGame .sort-feedback{min-height:0;margin:0;font-size:clamp(16px,1.6vw,21px);line-height:1.5}
+#sortGame .sort-actions{position:static;padding:0;background:transparent;flex-wrap:nowrap}
+#sortGame .sort-actions button{white-space:nowrap}
+@media(max-height:650px){#sortGame .sort-result-row{margin-top:6px;min-height:52px}#sortGame .sort-actions{padding:0}}
+
+/* 10～11 吋平板鎖住縱向捲動，書架仍可左右捲動並拖曳書卡。 */
+@media(any-pointer:coarse) and (min-width:700px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  #app{height:100svh;min-height:0;touch-action:pan-x}
+  #app .screen.active{overflow-y:hidden;overscroll-behavior:none}
+  #sortGame .sort-shelf{touch-action:pan-x}
+}

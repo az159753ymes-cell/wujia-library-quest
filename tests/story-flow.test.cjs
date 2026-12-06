@@ -20,7 +20,8 @@ assert.equal(nodes.storyProgress.textContent, '1／6');
 assert.doesNotMatch(nodes.storyText.textContent, /\n/);
 for (let step = 0; step < 5; step++) {
   vm.runInContext('advanceOpening()', context);
-  if (step !== 3) assert.doesNotMatch(nodes.storyText.textContent, /\n/, 'only the pictured librarian line should break');
+  if (step !== 1 && step !== 3) assert.doesNotMatch(nodes.storyText.textContent, /\n/);
+  if (step === 1) assert.match(nodes.storyText.textContent, /排好，\n那邊的書架又傳來聲音/);
   if (step === 3) {
     assert.match(nodes.storyText.textContent, /起來。\n我剛才/);
     assert.match(nodes.storyText.textContent, /了！\n請幫我/);
@@ -36,6 +37,8 @@ vm.runInContext('advanceOpening()', context);
 assert.equal(nodes.storyProgress.textContent, '6／6');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+assert.doesNotMatch(html, /id="arrival"/);
+assert.match(script, /show\('story'\);\s*\$\('#storyNext'\)\.focus\(\);/);
 const quiz = html.slice(html.indexOf('<section class="screen" id="quiz"'), html.indexOf('<section class="screen" id="reward"'));
 assert.ok(quiz.indexOf('id="quizInstruction"') < quiz.indexOf('class="book-display"'));
 assert.ok(quiz.indexOf('id="bookImage"') < quiz.indexOf('id="bookTitle"'));
