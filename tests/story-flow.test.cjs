@@ -17,10 +17,11 @@ vm.runInContext(opening, context);
 vm.runInContext('renderOpening()', context);
 assert.equal(nodes.story.dataset.speaker, 'librarian');
 assert.equal(nodes.storyProgress.textContent, '1／6');
-assert.match(nodes.storyText.textContent, /書？我可以幫你們。$/);
+assert.match(nodes.storyText.textContent, /呀？\n今天想找什麼書？\n我可以幫你們。$/);
+assert.doesNotMatch(nodes.storyText.textContent, /[。！？](?!\n|$)/);
 for (let step = 0; step < 5; step++) {
   vm.runInContext('advanceOpening()', context);
-  assert.doesNotMatch(nodes.storyText.textContent, /[。！](?!\n|$)/, '每個句號與驚嘆號後都應換行');
+  assert.doesNotMatch(nodes.storyText.textContent, /[。！？](?!\n|$)/, '每個句號、驚嘆號與問號後都應換行');
   if (step === 1) assert.match(nodes.storyText.textContent, /排好，\n那邊的書架又傳來聲音/);
   if (step === 3) {
     assert.match(nodes.storyText.textContent, /起來。\n我剛才/);

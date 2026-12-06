@@ -36,7 +36,7 @@ async function main() {
     const title = document.querySelector('.brand');
     const box = document.querySelector('#storyDialogue');
     const rect = el => { const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}; };
-    return {screen:screen.id,viewport:{width:innerWidth,height:innerHeight},doc:{height:document.scrollingElement.scrollHeight,client:document.scrollingElement.clientHeight},app:rect(app),headerDisplay:getComputedStyle(header).display,title:rect(title),box:rect(box),tail:getComputedStyle(box,'::after').content,studentOpacity:getComputedStyle(document.querySelector('.arrival-student')).opacity,librarianOpacity:getComputedStyle(document.querySelector('.arrival-librarian')).opacity};
+    return {screen:screen.id,viewport:{width:innerWidth,height:innerHeight},doc:{height:document.scrollingElement.scrollHeight,client:document.scrollingElement.clientHeight,scrollY},app:rect(app),headerDisplay:getComputedStyle(header).display,title:rect(title),box:rect(box),librarian:rect(document.querySelector('.story-librarian')),student:rect(document.querySelector('.story-student')),arrivalLibrarian:rect(document.querySelector('.arrival-librarian')),arrivalStudent:rect(document.querySelector('.arrival-student')),tail:getComputedStyle(box,'::after').content,studentOpacity:getComputedStyle(document.querySelector('.arrival-student')).opacity,librarianOpacity:getComputedStyle(document.querySelector('.arrival-librarian')).opacity};
   })()`);
   const capture = async name => {
     const {data} = await send('Page.captureScreenshot',{format:'png'});
@@ -57,6 +57,8 @@ async function main() {
       assert.equal(state.headerDisplay,'flex');
       assert.ok(state.title.y >= 0 && state.title.bottom <= height,`館名裁切：${width}×${height} ${JSON.stringify(state.title)}`);
       assert.equal(state.doc.height,state.doc.client,`門口可縱向捲動：${width}×${height}`);
+      assert.equal(state.doc.scrollY,0,`門口頁面位移：${width}×${height}`);
+      assert.ok(state.app.y>=0 && state.app.bottom<=height && state.app.height>=height-1,`畫布未填滿可見範圍：${width}×${height}`);
       if (width===768 || width===1024) await capture(`preview-entrance-${width}.png`);
       await evaluate(`document.querySelector('#enterLibrary').click()`);
       await wait(900);
@@ -67,6 +69,7 @@ async function main() {
       await wait(2750);
       state = await metrics();
       assert.ok(Number(state.studentOpacity)>0.9,'學生應在進入對話前出現');
+      for (const figure of [state.arrivalLibrarian,state.arrivalStudent]) assert.ok(figure.y>=0 && figure.bottom<=height,`入場人物裁切：${width}×${height} ${JSON.stringify(figure)}`);
       await wait(250);
       state = await metrics();
       assert.equal(state.screen,'story');
@@ -76,6 +79,11 @@ async function main() {
         state = await metrics();
         assert.equal(state.doc.height,state.doc.client,`對話可縱向捲動：${width}×${height}`);
         assert.ok(state.box.x >= -1 && state.box.right <= width+1 && state.box.y >= -1 && state.box.bottom <= height+1,`對話框裁切：${width}×${height} 第 ${turn+1} 段 ${JSON.stringify(state.box)}`);
+        for (const figure of [state.librarian,state.student]) {
+          assert.ok(figure.y>=0 && figure.bottom<=height,`對話人物裁切：${width}×${height} 第 ${turn+1} 段 ${JSON.stringify(figure)}`);
+          const overlap=Math.max(0,Math.min(state.box.right,figure.right)-Math.max(state.box.x,figure.x))*Math.max(0,Math.min(state.box.bottom,figure.bottom)-Math.max(state.box.y,figure.y));
+          assert.equal(overlap,0,`對話框蓋住人物：${width}×${height} 第 ${turn+1} 段`);
+        }
         if (turn===4 && (width===768 || width===1024)) await capture(`preview-story-long-${width}.png`);
         if (turn<5) await evaluate(`document.querySelector('#storyNext').click()`);
       }

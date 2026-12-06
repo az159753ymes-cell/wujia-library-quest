@@ -29,6 +29,21 @@ const BOOK_BANK = {
 const $ = selector => document.querySelector(selector);
 const screens = ['entrance','arrival','story','rules','game','dialogue','missionIntro','quiz','reward','sortIntro','sortLesson','sortGame','newBooksIntro','newBooksGame','ending'];
 const chapterNames = { entrance:'走進圖書館', arrival:'走進圖書館', story:'故事開場', rules:'歸書規則', game:'22 秒挑戰', dialogue:'巧達現身', missionIntro:'索書號解碼', quiz:'索書號解碼', reward:'拼圖獎勵', sortIntro:'認識索書號', sortLesson:'書架秩序戰', sortGame:'書架秩序戰', newBooksIntro:'新書巡禮', newBooksGame:'新書巡禮', ending:'圖書館恢復原狀' };
+// iPad Safari 的工具列會改變實際可見高度；所有畫面共用同一個可見區域。
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function syncVisibleViewport() {
+  const viewport = window.visualViewport;
+  const height = viewport ? viewport.height : window.innerHeight;
+  const top = viewport ? viewport.offsetTop : 0;
+  document.documentElement.style.setProperty('--visible-height', `${Math.floor(height)}px`);
+  document.documentElement.style.setProperty('--visible-top', `${top}px`);
+  if (window.scrollY) window.scrollTo(0, 0);
+}
+syncVisibleViewport();
+window.visualViewport?.addEventListener('resize', syncVisibleViewport);
+window.visualViewport?.addEventListener('scroll', syncVisibleViewport);
+window.addEventListener('resize', syncVisibleViewport);
+window.addEventListener('orientationchange', () => requestAnimationFrame(syncVisibleViewport));
 let gameTimer = null;
 let gameStart = 0;
 let ambushed = false;
@@ -85,7 +100,7 @@ function renderOpening() {
   $('#story').dataset.speaker = line.side;
   $('#storySpeaker').textContent = line.speaker;
   $('#storyTitle').textContent = line.title;
-  $('#storyText').textContent = line.text.replace(/([。！])\s*(?=\S)/g,'$1\n');
+  $('#storyText').textContent = line.text.replace(/([。！？])\s*(?=\S)/g,'$1\n');
   $('#storyProgress').textContent = `${openingIndex + 1}／${openingLines.length}`;
   $('#storyNext').classList.toggle('hidden', openingIndex === openingLines.length - 1);
   $('#storyReply').classList.toggle('hidden', openingIndex !== openingLines.length - 1);
