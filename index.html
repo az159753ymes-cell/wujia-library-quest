@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#211b48">
   <link rel="preload" as="image" href="assets/library-entrance-night.webp" fetchpriority="high">
   <title>五誥棧圖書館｜午夜飛書事件</title>
-  <link rel="stylesheet" href="styles.css?v=sort-video-replay-20261210">
+  <link rel="stylesheet" href="styles.css?v=new-book-example-no-heading-20261210">
   <script src="script.js?v=sort-video-replay-20261210" defer></script>
 </head>
 <body>
@@ -140,7 +140,7 @@
     </section>
 
     <section class="screen" id="newBooksGame" aria-label="任務三：新書巡禮">
-      <div class="new-books-task paper"><div class="eyebrow">任務三：新書巡禮</div><h2>讀完封面與封底，你對這本書有什麼想法？</h2><form id="newBookForm" novalidate><label for="newBookTitle">你找到的新書名稱</label><input id="newBookTitle" name="newBookTitle" type="text" maxlength="80" autocomplete="off" placeholder="輸入一本新書名稱" aria-label="新書名稱" aria-describedby="newBookFeedback"><label for="newBookThought">你對這本書的一個想法</label><p class="new-book-example" id="newBookExample">例如：假設書名是《會走路的圖書館》，我會想：圖書館會不會自己去找想看書的人？讀完封底後，我更想知道它會去哪裡。</p><textarea id="newBookThought" name="newBookThought" maxlength="240" rows="3" placeholder="寫下你的想法、好奇或對故事的猜想" aria-describedby="newBookExample newBookFeedback"></textarea><button class="primary" type="submit">送出想法，領取拼圖</button></form><p class="new-book-feedback" id="newBookFeedback" role="status" aria-live="polite"></p></div>
+      <div class="new-books-task paper"><div class="eyebrow">任務三：新書巡禮</div><h2>讀完封面與封底，你對這本書有什麼想法？</h2><div class="new-book-example" id="newBookExample"><p>書名：《會走路的圖書館》</p><p>我在想圖書館會不會自己去找想看書的人呢？讀完封底後，我更想知道它會去哪裡。</p></div><form id="newBookForm" novalidate><label for="newBookTitle">你找到的新書名稱</label><input id="newBookTitle" name="newBookTitle" type="text" maxlength="80" autocomplete="off" aria-describedby="newBookFeedback"><label for="newBookThought">你對這本書的一個想法</label><textarea id="newBookThought" name="newBookThought" maxlength="240" rows="3" aria-describedby="newBookExample newBookFeedback"></textarea><button class="primary" type="submit">送出想法，領取拼圖</button></form><p class="new-book-feedback" id="newBookFeedback" role="status" aria-live="polite"></p></div>
     </section>
 
     <section class="screen" id="ending" aria-labelledby="endingTitle">

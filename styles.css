@@ -368,14 +368,16 @@
 #newBooksGame{position:relative;isolation:isolate;align-items:center;justify-content:center;background:none}
 #newBooksGame::before{content:"";position:absolute;inset:-8px;z-index:-1;background:linear-gradient(90deg,#122c2845,#122c2815),var(--bg-new-books,url('assets/new-books-display.webp')) center/cover no-repeat;filter:blur(5px);pointer-events:none}
 #newBooksGame .new-books-task{position:relative;width:min(700px,100%);max-height:100%;overflow-y:auto;margin:0;padding:20px 23px;background:#fff9eaf0;box-shadow:0 8px 24px #142a2740}
-#newBooksGame .new-books-task h2{font-size:clamp(23px,2vw,30px);margin:7px 0 14px}
+#newBooksGame .new-books-task h2{font-size:clamp(23px,2vw,30px);margin:7px 0 12px}
 #newBooksGame .new-books-task p{line-height:1.65}
-#newBookForm{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#newBooksGame .new-book-example{margin:0 0 14px;padding:10px 14px;border-left:4px solid #9d77c4;background:#f3ecf8;color:#382b53}
+#newBooksGame .new-book-example p{margin:0;font-size:16px;line-height:1.5}
+#newBooksGame .new-book-example p+p{margin-top:5px}
+#newBookForm{display:flex;flex-direction:column;align-items:stretch;gap:7px}
 #newBookForm label{font-size:17px;font-weight:800;color:#3b2860}
 #newBookForm input,#newBookForm textarea{width:100%;min-width:0;padding:8px 13px;border:3px solid #9d77c4;border-radius:12px;background:#fff;color:#2b2048;font:inherit;font-size:18px}
-#newBookForm input{min-height:52px}
-#newBookForm textarea{min-height:90px;resize:vertical;line-height:1.45}
-#newBookForm .new-book-example{margin:0;font-size:15px;line-height:1.5;color:#45395c}
+#newBookForm input{min-height:48px}
+#newBookForm textarea{min-height:84px;resize:vertical;line-height:1.45}
 #newBookForm .primary{align-self:flex-end;margin-top:4px;white-space:normal;text-align:center}
 .new-book-feedback{margin:8px 0 0;color:#914264;font-size:15px;font-weight:800}
 .new-book-feedback:empty{display:none}
