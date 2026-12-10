@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#211b48">
   <link rel="preload" as="image" href="assets/library-entrance-night.webp" fetchpriority="high">
   <title>五誥棧圖書館｜午夜飛書事件</title>
-  <link rel="stylesheet" href="styles.css?v=ending-handover-20261207j">
-  <script src="script.js?v=ending-handover-20261207j" defer></script>
+  <link rel="stylesheet" href="styles.css?v=sort-video-replay-20261210">
+  <script src="script.js?v=sort-video-replay-20261210" defer></script>
 </head>
 <body>
   <main id="app" data-screen="entrance" data-replay-ready="false">
@@ -128,7 +128,7 @@
     </section>
 
     <section class="screen" id="sortLesson" aria-label="任務二教學影片">
-      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><video id="sortVideo" playsinline webkit-playsinline muted disablepictureinpicture disableremoteplayback preload="metadata" poster="assets/sort-lesson-poster.webp" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><button class="primary" id="startSortGame" type="button">開始排序挑戰</button></div>
+      <div class="sort-lesson-card paper"><div class="eyebrow">巧達的第二個考驗</div><video id="sortVideo" playsinline webkit-playsinline muted disablepictureinpicture disableremoteplayback preload="metadata" poster="assets/sort-lesson-poster.webp" aria-label="索書號排序教學影片"><source src="assets/sort-lesson.mp4" type="video/mp4">此裝置無法播放影片。</video><div class="sort-lesson-actions"><button class="secondary" id="replaySortVideo" type="button">再看一次</button><button class="primary" id="startSortGame" type="button">開始排序挑戰</button></div></div>
     </section>
 
     <section class="screen" id="sortGame" aria-labelledby="sortGameTitle">
@@ -136,15 +136,15 @@
     </section>
 
     <section class="screen" id="newBooksIntro" aria-labelledby="newBooksIntroTitle">
-      <div class="new-books-stage"><img class="new-books-choda" src="assets/choda-cutout.webp" alt="巧達站在新書陳列區旁"><div class="new-books-dialogue paper"><div class="eyebrow">巧達的最後一個任務</div><h2 id="newBooksIntroTitle">這次來了好多新書！</h2><p>圖書館最近進了不少新書。<br>去新書區逛一逛，告訴我你看到的新書名稱。<br>要寫正確！我才會把最後 3 片拼圖給你。</p><button class="primary" id="visitNewBooks" type="button">去看看新書</button></div><img class="new-books-student" src="assets/student-cutout-v5.webp" alt="準備參觀新書的學生"></div>
+      <div class="new-books-stage"><img class="new-books-choda" src="assets/choda-cutout.webp" alt="巧達站在新書陳列區旁"><div class="new-books-dialogue paper"><div class="eyebrow">巧達的最後一個任務</div><h2 id="newBooksIntroTitle">這次來了好多新書！</h2><p>去新書區找到一本新書，仔細讀完封面和封底。<br>回來告訴我書名，再留下你對這本書的一個想法，才能拿到最後 3 片拼圖！</p><button class="primary" id="visitNewBooks" type="button">去看看新書</button></div><img class="new-books-student" src="assets/student-cutout-v5.webp" alt="準備參觀新書的學生"></div>
     </section>
 
     <section class="screen" id="newBooksGame" aria-label="任務三：新書巡禮">
-      <div class="new-books-task paper"><div class="eyebrow">任務三：新書巡禮</div><form id="newBookForm" novalidate><input id="newBookTitle" name="newBookTitle" type="text" maxlength="80" autocomplete="off" placeholder="輸入一本新書名稱" aria-label="新書名稱" aria-describedby="newBookFeedback"><button class="primary" type="submit">告訴巧達</button></form><p class="new-book-feedback" id="newBookFeedback" role="status" aria-live="polite"></p></div>
+      <div class="new-books-task paper"><div class="eyebrow">任務三：新書巡禮</div><h2>讀完封面與封底，你對這本書有什麼想法？</h2><form id="newBookForm" novalidate><label for="newBookTitle">你找到的新書名稱</label><input id="newBookTitle" name="newBookTitle" type="text" maxlength="80" autocomplete="off" placeholder="輸入一本新書名稱" aria-label="新書名稱" aria-describedby="newBookFeedback"><label for="newBookThought">你對這本書的一個想法</label><p class="new-book-example" id="newBookExample">例如：假設書名是《會走路的圖書館》，我會想：圖書館會不會自己去找想看書的人？讀完封底後，我更想知道它會去哪裡。</p><textarea id="newBookThought" name="newBookThought" maxlength="240" rows="3" placeholder="寫下你的想法、好奇或對故事的猜想" aria-describedby="newBookExample newBookFeedback"></textarea><button class="primary" type="submit">送出想法，領取拼圖</button></form><p class="new-book-feedback" id="newBookFeedback" role="status" aria-live="polite"></p></div>
     </section>
 
     <section class="screen" id="ending" aria-labelledby="endingTitle">
-      <div class="ending-stage" id="endingStage" data-phase="handover"><img class="ending-choda" src="assets/choda-cutout.webp" alt="巧達等待學生送來零食"><img class="ending-student" src="assets/student-offering-snack.webp" alt="學生拿著去背的零食包裝，遞給巧達"><img class="ending-student-return" src="assets/student-cutout-v5.webp" alt="學生聽館員提醒休館"><img class="ending-librarian" src="assets/librarian-cutout.webp" alt="館員走來提醒大家休館"><div class="ending-dialogue paper" aria-live="polite"><div class="eyebrow" id="endingSpeaker">學生</div><h2 id="endingTitle">零食送到了！</h2><p id="endingBook">巧達，這是我們拼好的零食！</p><button class="primary" id="endingNext" type="button">交給巧達</button></div></div>
+      <div class="ending-stage" id="endingStage" data-phase="handover"><img class="ending-choda" src="assets/choda-cutout.webp" alt="巧達等待學生送來零食"><img class="ending-student" src="assets/student-offering-snack.webp" alt="學生拿著去背的零食包裝，遞給巧達"><img class="ending-student-return" src="assets/student-cutout-v5.webp" alt="學生聽館員提醒休館"><img class="ending-librarian" src="assets/librarian-cutout.webp" alt="館員走來提醒大家休館"><div class="ending-dialogue paper" aria-live="polite"><div class="eyebrow" id="endingSpeaker">學生</div><h2 id="endingTitle">零食送到了！</h2><p id="endingBook">巧達，這是我們拼好的零食！</p><div class="ending-review" id="endingReview" hidden><span>新書名稱</span><p id="endingReviewTitle"></p><span>讀完封面與封底的想法</span><p id="endingReviewThought"></p></div><button class="primary" id="endingNext" type="button">交給巧達</button></div></div>
     </section>
   </main>
 </body>

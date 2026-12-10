@@ -140,10 +140,31 @@ async function main() {
       assert.equal(await evaluate(`document.querySelector('#sortIntroProgress').textContent`),'2／7','觸控後不應重複前進');
       await evaluate(`show('sortLesson')`);
       assert.equal(await evaluate(`document.querySelector('#sortVideo').controls`),false,'影片不可顯示原生控制列');
+      assert.equal(await evaluate(`document.querySelector('#replaySortVideo').disabled`),true,'影片未看完前不可重播');
       if (width===768) {
         await wait(2300);
         assert.equal(await evaluate(`document.querySelector('#sortVideo').paused`),false,'影片應在約 2 秒後自行播放');
         await capture('preview-sort-video-768.png');
+      }
+      const videoActions=await evaluate(`(() => {
+        document.querySelector('#sortVideo').onended();
+        const replay=document.querySelector('#replaySortVideo');
+        const start=document.querySelector('#startSortGame');
+        const left=replay.getBoundingClientRect(),right=start.getBoundingClientRect();
+        return {replayDisabled:replay.disabled,startDisabled:start.disabled,replayRight:left.right,startLeft:right.left,visibleBottom:Math.max(left.bottom,right.bottom)};
+      })()`);
+      assert.equal(videoActions.replayDisabled,false,'影片播完後應可重播');
+      assert.equal(videoActions.startDisabled,false,'影片播完後應可開始挑戰');
+      assert.ok(videoActions.replayRight<videoActions.startLeft,'重播按鈕應位於開始按鈕左側');
+      assert.ok(videoActions.visibleBottom<=height,'影片按鈕應完整顯示於平板內');
+      if (width===768) {
+        await wait(450);
+        await capture('preview-sort-video-actions-768.png');
+        await evaluate(`document.querySelector('#replaySortVideo').click()`);
+        assert.equal(await evaluate(`document.querySelector('#sortVideo').paused`),false,'重播應從頭播放影片');
+        assert.equal(await evaluate(`document.querySelector('#startSortGame').disabled`),true,'重播期間應收起挑戰按鈕');
+        await evaluate(`document.querySelector('#sortVideo').onended()`);
+        assert.equal(await evaluate(`document.querySelector('#startSortGame').disabled`),false,'重播結束後應能開始挑戰');
       }
       await evaluate(`startSortGame()`);
       const tapSortButton = async id => {

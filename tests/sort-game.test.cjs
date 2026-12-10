@@ -34,7 +34,7 @@ class Element {
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const bindTapSource = source.slice(source.indexOf('let lastHandledTouchTap = 0;'),source.indexOf("bindSortTap($('#checkSort')")).replace("bindSortTap($('#sortIntroNext'), advanceCallNumberIntro);",'').replace("$('#startSortGame').addEventListener('click', startSortGame);",'');
+const bindTapSource = source.slice(source.indexOf('let lastHandledTouchTap = 0;'),source.indexOf("bindSortTap($('#checkSort')")).replace("bindSortTap($('#sortIntroNext'), advanceCallNumberIntro);",'').replace("$('#startSortGame').addEventListener('click', startSortGame);",'').replace("$('#replaySortVideo').addEventListener('click', replaySortLesson);",'');
 const touchButton = new Element();
 const nextButton = new Element();
 let touchActions = 0;
@@ -65,12 +65,29 @@ assert.equal(touchActions, 4, 'a browser click after finger movement must not be
 assert.match(html, /id="sortVideo"[^>]*playsinline[^>]*muted[^>]*disablepictureinpicture/);
 assert.doesNotMatch(html, /id="sortVideo"[^>]*\scontrols(?:\s|>)/);
 assert.match(html, /src="assets\/sort-lesson\.mp4" type="video\/mp4"/);
+assert.match(html, /id="replaySortVideo"[^>]*>再看一次<\/button><button class="primary" id="startSortGame"/);
 assert.ok(fs.statSync(path.join(__dirname, '..', 'assets', 'sort-lesson.mp4')).size > 100000);
 assert.doesNotMatch(html, /id="restart"/);
 assert.match(html, /先依第一行的分類號，從小到大排好。/);
 assert.doesNotMatch(html, /按住書卡，拖到想放的位置/);
 assert.doesNotMatch(html, /id="sortRound"/);
 assert.match(html, /class="sort-result-row"><p class="sort-feedback"[^>]*><\/p><div class="sort-actions">/);
+const replaySource = source.slice(source.indexOf('function setSortLessonActionsReady'),source.indexOf('function show(id)'));
+const replayButtons = Object.fromEntries(['replaySortVideo','startSortGame'].map(id => [id, {
+  disabled:false, waiting:false, classList:{toggle(name,on){this.owner.waiting=on;}}
+}]));
+for (const button of Object.values(replayButtons)) button.classList.owner = button;
+const replayVideo = {currentTime:12, paused:false, pause(){this.paused=true;}, play(){this.paused=false;return Promise.resolve();}};
+const replayContext = vm.createContext({$: selector => selector === '#sortVideo' ? replayVideo : replayButtons[selector.slice(1)]});
+vm.runInContext(replaySource, replayContext);
+vm.runInContext('setSortLessonActionsReady(true)', replayContext);
+assert.equal(replayButtons.replaySortVideo.disabled, false);
+assert.equal(replayButtons.startSortGame.disabled, false);
+vm.runInContext('replaySortLesson()', replayContext);
+assert.equal(replayVideo.currentTime, 0);
+assert.equal(replayVideo.paused, false);
+assert.equal(replayButtons.replaySortVideo.waiting, true);
+assert.equal(replayButtons.startSortGame.disabled, true);
 const block = source.slice(source.indexOf('const sortRounds = ['), source.indexOf('let selectedPiece = null;'));
 const ids = ['sortVideo','sortInstruction','sortFeedback','sortPassStamp','checkSort','nextSort','sortShelf'];
 const nodes = Object.fromEntries(ids.map(id => [id,new Element()]));

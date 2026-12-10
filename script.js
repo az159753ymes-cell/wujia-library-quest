@@ -184,6 +184,22 @@ function advanceOpening() {
   renderOpening();
 }
 
+function setSortLessonActionsReady(ready) {
+  for (const selector of ['#replaySortVideo', '#startSortGame']) {
+    const button = $(selector);
+    button.classList.toggle('waiting-video', !ready);
+    button.disabled = !ready;
+  }
+}
+
+function replaySortLesson() {
+  const video = $('#sortVideo');
+  setSortLessonActionsReady(false);
+  video.pause();
+  video.currentTime = 0;
+  video.play().catch(() => setSortLessonActionsReady(true));
+}
+
 function show(id) {
   $('#app').dataset.screen = id;
   if (id === 'rules' || id === 'game') prepareChodaScenes();
@@ -197,21 +213,16 @@ function show(id) {
   window.scrollTo(0, 0);
   if (id === 'sortLesson') {
     const video = $('#sortVideo');
-    const startBtn = $('#startSortGame');
-    startBtn.classList.add('waiting-video');
-    startBtn.disabled = true;
-    const revealStartBtn = () => {
-      startBtn.classList.remove('waiting-video');
-      startBtn.disabled = false;
-    };
-    video.onended = revealStartBtn;
-    video.onerror = revealStartBtn;
+    setSortLessonActionsReady(false);
+    const revealActions = () => setSortLessonActionsReady(true);
+    video.onended = revealActions;
+    video.onerror = revealActions;
     video.pause();
     video.currentTime = 0;
     sortLessonAutoplayTimer = window.setTimeout(() => {
       sortLessonAutoplayTimer = null;
       if (!$('#sortLesson').classList.contains('active') || !video.paused) return;
-      video.play().catch(revealStartBtn);
+      video.play().catch(revealActions);
     }, 2000);
   }
 }
@@ -246,6 +257,7 @@ $('#nextQuestion').addEventListener('click', nextQuestion);
 let lastHandledTouchTap = 0;
 bindSortTap($('#sortIntroNext'), advanceCallNumberIntro);
 $('#startSortGame').addEventListener('click', startSortGame);
+$('#replaySortVideo').addEventListener('click', replaySortLesson);
 function bindSortTap(button, action) {
   let touchStart = null;
   button.addEventListener('pointerdown', event => {
@@ -941,11 +953,15 @@ function nextSortRound() {
 }
 
 let observedNewBookTitle = '';
+let observedNewBookThought = '';
 let endingStep = 0;
 
 function startNewBooksMission() {
   $('#newBookTitle').value = '';
+  $('#newBookThought').value = '';
   $('#newBookFeedback').textContent = '';
+  observedNewBookTitle = '';
+  observedNewBookThought = '';
   prepareChodaScenes();
   newBooksBackgroundReady.then(() => show('newBooksIntro'));
 }
@@ -953,12 +969,20 @@ function startNewBooksMission() {
 function completeNewBookMission(event) {
   event.preventDefault();
   const title = $('#newBookTitle').value.trim();
+  const thought = $('#newBookThought').value.trim();
   if (!title) {
     $('#newBookFeedback').textContent = '先到新書陳列區看看，再輸入一本你看到的新書名稱。';
     $('#newBookTitle').focus();
     return;
   }
+  if (!thought) {
+    $('#newBookFeedback').textContent = '讀完這本書的封面與封底後，請寫下一個你自己的想法。';
+    $('#newBookThought').focus();
+    return;
+  }
   observedNewBookTitle = title;
+  observedNewBookThought = thought;
+  $('#newBookFeedback').textContent = '';
   awardThirdPuzzle();
   show('reward');
 }
@@ -976,7 +1000,9 @@ function renderEnding() {
   const title = $('#endingTitle');
   const dialogue = $('#endingBook');
   const next = $('#endingNext');
+  const review = $('#endingReview');
   stage.dataset.phase = ['handover','choda','librarian'][endingStep];
+  review.hidden = endingStep !== 2;
   if (endingStep === 0) {
     speaker.textContent = '學生';
     title.textContent = '巧達，這是我們拼好的零食！';
@@ -991,6 +1017,8 @@ function renderEnding() {
     speaker.textContent = '館員';
     title.textContent = '準備休館了';
     dialogue.innerHTML = '要休館了，請把平板拿給<strong class="librarian-name">藍琳老師</strong>檢查！';
+    $('#endingReviewTitle').textContent = observedNewBookTitle;
+    $('#endingReviewThought').textContent = observedNewBookThought;
   }
   next.classList.toggle('hidden', endingStep === 2);
   $('#brandRestart').disabled = endingStep !== 2;

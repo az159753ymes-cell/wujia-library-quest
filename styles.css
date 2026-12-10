@@ -327,8 +327,10 @@
 .sort-pass-stamp{top:calc(14px + 1cm);right:calc(20px + 1cm)}
 #sortVideo{display:block;width:min(100%,1060px,calc((var(--visible-height,100svh) - 165px) * 16 / 9));max-height:calc(var(--visible-height,100svh) - 165px);aspect-ratio:16/9;margin:10px auto 12px;border:4px solid #b991d6;border-radius:18px;background:#102534;box-shadow:0 10px 25px #160b3180}
 #sortLesson .sort-lesson-note{font-weight:800;color:#4d3974;text-align:center}
-#sortLesson #startSortGame{display:block;margin:6px 0 0 auto;transition:opacity .35s ease}
-#sortLesson #startSortGame.waiting-video{visibility:hidden;opacity:0;pointer-events:none}
+#sortLesson .sort-lesson-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;margin-top:6px}
+#sortLesson .sort-lesson-actions button{transition:opacity .35s ease,transform .12s,box-shadow .12s}
+#sortLesson .sort-lesson-actions button.waiting-video{visibility:hidden;opacity:0;pointer-events:none}
+@media(max-width:560px){#sortLesson .sort-lesson-actions{gap:8px}#sortLesson .sort-lesson-actions button{font-size:15px;padding:10px 12px}}
 #sortGame .sort-instruction{margin-bottom:18px}
 .sort-shelf{display:flex;gap:12px;align-items:stretch;width:100%;min-height:310px;overflow-x:auto;padding:16px;border:4px solid #71508e;border-radius:16px;background:linear-gradient(180deg,#d6b78c,#9a7049 91%,#674227 91%);scrollbar-color:#8759ba #e8d0aa}
 .sort-book{position:relative;display:flex;flex:1 0 0;min-width:0;flex-direction:column;align-items:center;gap:8px;min-height:268px;padding:18px 5px 12px;border:5px solid #724390;border-radius:8px 8px 4px 4px;background:#fffef7;color:#221b38;box-shadow:5px 5px 0 #48295f88;touch-action:none;user-select:none;cursor:grab;transition:transform .15s,box-shadow .15s}
@@ -363,14 +365,18 @@
 #newBooksIntro .new-books-dialogue{align-self:center;padding:clamp(24px,3vw,40px);background:#fff9eaf2}
 #newBooksIntro .new-books-dialogue p{line-height:1.7}
 #newBooksIntro .new-books-dialogue .primary{display:block;margin-left:auto}
-#newBooksGame{position:relative}
-#newBooksGame .new-books-task{position:absolute;top:calc(clamp(18px,4vh,38px) + 1cm);right:calc(clamp(20px,7vw,130px) + 4cm);width:clamp(500px,44vw,700px);max-width:calc(100% - 32px);margin:0;padding:20px 23px;background:#fff9eaf0;box-shadow:0 8px 24px #142a2740}
+#newBooksGame{position:relative;isolation:isolate;align-items:center;justify-content:center;background:none}
+#newBooksGame::before{content:"";position:absolute;inset:-8px;z-index:-1;background:linear-gradient(90deg,#122c2845,#122c2815),var(--bg-new-books,url('assets/new-books-display.webp')) center/cover no-repeat;filter:blur(5px);pointer-events:none}
+#newBooksGame .new-books-task{position:relative;width:min(700px,100%);max-height:100%;overflow-y:auto;margin:0;padding:20px 23px;background:#fff9eaf0;box-shadow:0 8px 24px #142a2740}
 #newBooksGame .new-books-task h2{font-size:clamp(23px,2vw,30px);margin:7px 0 14px}
 #newBooksGame .new-books-task p{line-height:1.65}
-#newBookForm{display:flex;align-items:center;gap:9px}
-#newBookForm input{flex:1;min-width:0;min-height:56px;padding:8px 13px;border:3px solid #9d77c4;border-radius:12px;background:#fff;color:#2b2048;font-size:18px}
-#newBookForm .primary{justify-self:end}
-#newBookForm .primary{flex:none;white-space:nowrap}
+#newBookForm{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#newBookForm label{font-size:17px;font-weight:800;color:#3b2860}
+#newBookForm input,#newBookForm textarea{width:100%;min-width:0;padding:8px 13px;border:3px solid #9d77c4;border-radius:12px;background:#fff;color:#2b2048;font:inherit;font-size:18px}
+#newBookForm input{min-height:52px}
+#newBookForm textarea{min-height:90px;resize:vertical;line-height:1.45}
+#newBookForm .new-book-example{margin:0;font-size:15px;line-height:1.5;color:#45395c}
+#newBookForm .primary{align-self:flex-end;margin-top:4px;white-space:normal;text-align:center}
 .new-book-feedback{margin:8px 0 0;color:#914264;font-size:15px;font-weight:800}
 .new-book-feedback:empty{display:none}
 .reward-card #nextMission3,.reward-card #finishStory{display:block;margin:14px auto}
@@ -413,10 +419,18 @@
 #ending .ending-dialogue .primary{display:block;margin-left:auto}
 #ending [data-phase="choda"] .ending-dialogue{border-color:#a764cf;background:#fbf2ff}
 #ending [data-phase="librarian"] .ending-dialogue{border-color:#8bb9a5;background:#f8fff9}
-@media(max-width:720px){#newBooksIntro,#newBooksGame,#ending{height:calc(100svh - 60px)}#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;align-content:start;gap:8px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;padding:22px;margin:12px auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;max-height:25vh}#newBooksGame .new-books-task{top:calc(16px + 1cm);right:16px;width:min(340px,calc(100% - 32px))}#ending .ending-stage>img{max-height:48%}#ending .ending-choda{left:1%;height:34%}#ending .ending-librarian{left:1%;height:44%}#ending .ending-student,#ending .ending-student-return{right:0;height:48%}#ending [data-phase="choda"] .ending-student{transform:translateX(-15vw)}#ending .ending-dialogue{top:5%;width:min(94%,540px);padding:20px}#ending .ending-dialogue p{font-size:18px}}
+#ending [data-phase="librarian"] .ending-dialogue{max-height:calc(100% - 12% - 18px);overflow-y:auto}
+#ending .ending-review[hidden]{display:none}
+#ending .ending-review{padding:12px 14px;border-radius:12px;background:#e8f5ee;border:2px solid #8bb9a5;overflow-wrap:anywhere}
+#ending .ending-review span{display:block}
+#ending .ending-review span{font-size:14px;font-weight:800;color:#355d4e}
+#ending .ending-review p{margin:2px 0 10px;font-size:18px;line-height:1.45;white-space:pre-wrap}
+#ending .ending-review p:last-child{margin-bottom:0}
+@media(max-width:720px){#newBooksIntro,#newBooksGame,#ending{height:calc(100svh - 60px)}#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;align-content:start;gap:8px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;padding:22px;margin:12px auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;max-height:25vh}#ending .ending-stage>img{max-height:48%}#ending .ending-choda{left:1%;height:34%}#ending .ending-librarian{left:1%;height:44%}#ending .ending-student,#ending .ending-student-return{right:0;height:48%}#ending [data-phase="choda"] .ending-student{transform:translateX(-15vw)}#ending .ending-dialogue{top:5%;width:min(94%,540px);padding:20px}#ending .ending-dialogue p{font-size:18px}}
 @media(max-width:900px) and (orientation:portrait){#newBooksIntro .new-books-stage{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-content:start;gap:12px}#newBooksIntro .new-books-dialogue{grid-column:1/-1;grid-row:1;width:min(92%,610px);margin:4vh auto 0}#newBooksIntro .new-books-stage>img{grid-row:2;width:100%;max-height:38vh}#ending .ending-stage>img{max-height:47%}#ending .ending-choda{left:2%;height:34%}#ending .ending-librarian{left:2%;height:43%}#ending .ending-student,#ending .ending-student-return{right:2%;height:46%}#ending [data-phase="choda"] .ending-student{transform:translateX(-12vw)}#ending .ending-dialogue{top:5%;width:min(88%,620px);padding:clamp(20px,4vw,30px)}}
 @media(prefers-reduced-motion:reduce){#ending .ending-stage>img{transition:none}}
-@media(max-width:900px){#newBooksGame .new-books-task{right:16px;width:min(700px,calc(100% - 32px))}#ending .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue,#ending [data-phase="librarian"] .ending-dialogue{left:50%;right:auto;transform:translateX(-50%);width:min(88%,620px)}#ending .ending-dialogue::after{display:none}}
+@media(max-width:900px){#ending .ending-dialogue,#ending [data-phase="choda"] .ending-dialogue,#ending [data-phase="librarian"] .ending-dialogue{left:50%;right:auto;transform:translateX(-50%);width:min(88%,620px)}#ending .ending-dialogue::after{display:none}}
+#ending [data-phase="librarian"] .ending-review p{font-size:18px}
 @media(max-width:560px){#newBookForm .primary{font-size:15px;padding:10px 12px;min-height:56px}#newBookForm input{font-size:15px}}
 #ending [data-phase="choda"] .ending-student,#ending [data-phase="librarian"] .ending-student{transform:none}
 
